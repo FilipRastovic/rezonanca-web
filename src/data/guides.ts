@@ -1888,6 +1888,90 @@ export const GUIDES: Guide[] = [
       { q: 'How is a Mandelbox different from the Mandelbrot set?', a: 'The Mandelbrot set squares complex numbers on a plane. The Mandelbox works on points in space and uses folds and a scale instead of squaring.' },
     ],
   },
+  {
+    slug: 'koch-snowflake',
+    series: '',
+    shop: ['vitica', 'perje', 'drvo-signala', 'mandelbrotov-skup', 'dolina-morskih-konjica', 'lorenc'],
+    title: 'Koch Snowflake: Perimeter, Area and Construction',
+    desc: 'The Koch snowflake has infinite perimeter but finite area. See how it is built, the perimeter and area formulas, and why the area is 8/5 of the triangle.',
+    h1: 'Koch snowflake: perimeter, area and construction',
+    kicker: 'Guide // Fractal curves',
+    lead: 'The Koch snowflake is a fractal shape made by repeatedly adding smaller triangles to the edges of an equilateral triangle, so its outline grows without limit while the area it encloses stays finite. This page shows the construction, derives the perimeter and the area, and explains why both facts hold at once.',
+    updated: '2026-11-29',
+    sections: [
+      {
+        h: 'Where the shape comes from',
+        p: [
+          'The curve was described by the Swedish mathematician Helge von Koch in 1904. He was looking for a curve that is continuous everywhere but has no tangent line at any point, something that had seemed strange until then. A construction that can be explained in one sentence turned out to do it.',
+          'The snowflake is the closed version: the same rule applied to all three sides of a triangle. The open version, applied to one line segment, is called the Koch curve.',
+        ],
+      },
+      {
+        h: 'The construction, step by step',
+        p: [
+          'Start with an equilateral triangle. Take every edge, cut out its middle third, and put in its place two segments of the same length as the piece you removed, leaning together like the sides of a small equilateral triangle. The triangle becomes a six-pointed star with 12 edges.',
+          'Now repeat the rule on each of those 12 edges, then on the 48 edges that result, and so on. Every step multiplies the number of edges by 4 and divides the length of each edge by 3. The snowflake is the shape this process approaches.',
+        ],
+        f: 'edges: Nₙ = 3 · 4ⁿ\nedge length: sₙ = s₀ / 3ⁿ',
+      },
+      {
+        h: 'Why the perimeter is infinite',
+        p: [
+          'Multiply the number of edges by their length. With a starting side of 1, the perimeter after one step is 3 · 4 · (1/3) = 4, and after two steps it is 16/3. Each step multiplies the perimeter by 4/3.',
+          'Because 4/3 is greater than 1, repeated multiplication grows past any number you name. The limit of the outline is infinite, even though the curve never leaves a small region of the page.',
+        ],
+        f: 'Pₙ = 3 · s₀ · (4/3)ⁿ   →   ∞',
+      },
+      {
+        h: 'Why the area is finite',
+        p: [
+          'The area behaves differently, because the new triangles get small quickly. Take the starting triangle to have area A. The first step adds 3 triangles, each with one ninth of the area, so it adds A/3. The next step adds 12 triangles, each one ninth of the previous size, and so on.',
+          'The areas added form a geometric series with ratio 4/9, which is less than 1, so the sum settles to a fixed number. The total is 8/5 of the starting triangle. For a triangle with side 1 that is 2√3/5, about 0.693, and the whole snowflake fits inside a circle through the three original corners.',
+        ],
+        f: 'A∞ = A · (1 + (1/3) · 1 / (1 − 4/9)) = 8A / 5',
+      },
+      {
+        h: 'The dimension of the edge',
+        p: [
+          'Each side of the curve is made of 4 copies of itself at one third of the size. The scaling rule then gives a dimension between 1 and 2, which fits a curve that is more than a line but never fills a region. The fractal dimension guide explains the formula and the box counting method in full.',
+          'The number also explains the two results above. Length grows as the ruler shrinks because the dimension is above 1, and the area stays finite because the curve is still far from a surface.',
+        ],
+        f: 'D = log 4 / log 3 ≈ 1.262',
+      },
+      {
+        h: 'A different kind of infinite edge',
+        p: [
+          'The Koch curve is exactly self-similar, so one rule built from straight pieces describes all of it. Nature and the plane of complex numbers offer edges that are rougher and less regular. The boundary of the Mandelbrot set is one, and the piece below is a window onto it.',
+          'In the Koch curve every part is an exact scaled copy of the whole. In the Mandelbrot boundary, small copies of the whole set appear but each is distorted. For the full story, see the Mandelbrot set guide.',
+        ],
+        f: 'zₙ₊₁ = zₙ² + c',
+        piece: 'vitica',
+        caption: 'Snowflake: a window 0.006 wide on the Mandelbrot boundary, centred at −0.1012 + 0.9563i, 517× zoom, 1,200 steps per pixel. It is not a Koch curve, but its edge also shows new detail at every scale.',
+      },
+      {
+        h: 'Other ways to draw a shape from copies of itself',
+        p: [
+          'The snowflake is built by replacing pieces with smaller pieces. A second approach is to play a set of maps on a point again and again, which is how the Barnsley fern and the fractal flame below are drawn. The chaos game and the iterated function system behind it are introduced in the fractal flame guide.',
+          'Both approaches give a shape with detail at every scale, and both are easy to run on a computer. The Koch curve needs a few lines of code, since each step only splits segments, while a flame needs millions of points before the shape appears.',
+        ],
+        piece: 'perje',
+        caption: 'Feathers: a fractal flame, about 10,000,000 particles, seed 1.',
+      },
+      {
+        h: 'Our posters and the snowflake',
+        p: [
+          'We do not sell a Koch snowflake poster. The related pieces in the shop are drawn by a program from other equations, and each product page lists the numbers behind it. If you like shapes whose edge never smooths out, the Mandelbrot and fractal flame pieces are the closest relatives.',
+          'Every image on the site is the exact image that is printed. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is the Koch snowflake?', a: 'It is a fractal made by repeatedly replacing the middle third of each edge of a triangle with two edges of the same length, leaning together like a small triangle.' },
+      { q: 'Why does the Koch snowflake have infinite perimeter but finite area?', a: 'Each step multiplies the perimeter by 4/3, so it grows without limit. The added triangles shrink fast enough that their areas sum to a fixed 8/5 of the starting triangle.' },
+      { q: 'What is the fractal dimension of the Koch snowflake?', a: 'It is log 4 / log 3, about 1.262, because each edge is made of 4 copies at one third size.' },
+      { q: 'Who invented the Koch snowflake?', a: 'The Swedish mathematician Helge von Koch described the curve in 1904.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

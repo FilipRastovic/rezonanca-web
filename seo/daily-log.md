@@ -15,3 +15,4 @@
 2026-11-26 | mandelbrot-zoom | Mandelbrot Zoom: How Deep Zooms Work and Where They End | ~980 words | published
 2026-11-27 | barnsley-fern | Barnsley Fern: Four Maps That Draw a Fern | ~930 words | published
 2026-11-28 | mandelbox | Mandelbox Fractal: Formula, Folds and Scale Explained | ~1,000 words | published
+2026-11-29 | koch-snowflake | Koch Snowflake: Perimeter, Area and Construction | ~940 words | published
