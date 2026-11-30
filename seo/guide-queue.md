@@ -23,7 +23,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] barnsley-fern | barnsley fern, iterated function system | perje, ruza | four affine maps draw a fern - DONE 2026-11-27 https://rezonanca.art/guide/barnsley-fern/
 - [x] mandelbox | mandelbox, mandelbox fractal, mandelbox formula, 3d fractal | diskont pieces (series slug mandelbox in src/data/products.js) | box fold + sphere fold + scale, what the scale parameter does, why it is a 3D fractal, how it differs from the Mandelbrot set; link to /journal/mandelbox/ (how the prints were made) and the Diskont collection; also the landing page for Reddit fractal posts. Never name any software, say 'one shader'. - DONE 2026-11-28 https://rezonanca.art/guide/mandelbox/
 - [x] koch-snowflake | koch snowflake | vitica | the first fractal curve, perimeter vs area - DONE 2026-11-29 https://rezonanca.art/guide/koch-snowflake/
-- [ ] complex-numbers-mandelbrot | complex numbers explained, complex plane | mandelbrotov-skup, spirala | the arithmetic behind z² + c
+- [x] complex-numbers-mandelbrot | complex numbers explained, complex plane | mandelbrotov-skup, spirala | the arithmetic behind z² + c - DONE 2026-11-30 https://rezonanca.art/guide/complex-numbers-mandelbrot/
 - [ ] benoit-mandelbrot | benoit mandelbrot | mandelbrotov-skup | life, IBM, the 1982 book
 - [ ] flow-field-art | flow field art (Etsy), flow field, vector field art | aurora, svila, vodopad | vector field, particles following it, noise-driven fields; link to Perlin noise guide
 - [ ] de-jong-attractor | peter de jong attractor, de jong attractor | de-zong, klifordov-veo | the map, parameters, how it differs from Clifford
