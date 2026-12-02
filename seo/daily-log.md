@@ -17,3 +17,4 @@
 2026-11-28 | mandelbox | Mandelbox Fractal: Formula, Folds and Scale Explained | ~1,000 words | published
 2026-11-29 | koch-snowflake | Koch Snowflake: Perimeter, Area and Construction | ~940 words | published
 2026-11-30 | complex-numbers-mandelbrot | Complex Numbers Explained: The Math Behind Mandelbrot | ~1,000 words | published
+2026-12-02 | benoit-mandelbrot | Benoit Mandelbrot: Life, IBM and Fractal Geometry | ~940 words | published

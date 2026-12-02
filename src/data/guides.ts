@@ -2064,6 +2064,96 @@ export const GUIDES: Guide[] = [
       { q: 'Why does the Mandelbrot set need complex numbers?', a: 'The rule z² + c is applied to points of a plane, and complex arithmetic gives every point a square and a sum, so each pixel can be tested with the same two operations.' },
     ],
   },
+  {
+    slug: 'benoit-mandelbrot',
+    series: '',
+    shop: ['mandelbrotov-skup', 'dolina-morskih-konjica', 'spirala', 'mali-mandelbrot', 'morska-zvezda', 'vitica'],
+    title: 'Benoit Mandelbrot: Life, IBM and Fractal Geometry',
+    desc: 'Benoit Mandelbrot (1924-2010) was the mathematician who coined the word fractal. His life, his years at IBM, the coastline paper and the 1982 book.',
+    h1: 'Benoit Mandelbrot: life, IBM and fractal geometry',
+    kicker: 'Guide // Benoit Mandelbrot',
+    lead: 'Benoit Mandelbrot (1924-2010) was a Polish-born French and American mathematician who coined the word "fractal" in 1975 and showed that rough shapes such as coastlines follow measurable rules. This page follows his life, his work at IBM, the coastline paper, the 1982 book and the set that carries his name.',
+    updated: '2026-12-02',
+    sections: [
+      {
+        h: 'Warsaw, Paris and an unusual education',
+        p: [
+          'Mandelbrot was born in Warsaw on 20 November 1924. His family moved to France in 1936, and he later studied at the Ecole Polytechnique in Paris. He received his doctorate from the University of Paris in 1952.',
+          'His uncle Szolem Mandelbrojt was a well known mathematician in Paris. Mandelbrot himself said he preferred to think in pictures and shapes rather than in long chains of symbols, a habit that shaped everything he did later.',
+        ],
+      },
+      {
+        h: 'IBM and the study of rough data',
+        p: [
+          'In 1958 Mandelbrot joined the IBM research centre in New York State, where he worked for decades and became an IBM Fellow in 1974. Working in a company lab let him move between fields: he studied the variation of cotton prices, the noise in telephone lines and the distribution of incomes.',
+          'In each case the data was rough at every scale. A graph of prices over a day looked statistically like a graph over a year. This repeating roughness is the idea he later named, and it is the link between his early work and the pictures that made him famous.',
+        ],
+      },
+      {
+        h: 'How long is the coast of Britain?',
+        p: [
+          'In 1967 Mandelbrot published a paper in the journal Science with the title "How Long Is the Coast of Britain?". He built on measurements by Lewis Fry Richardson, who had found that the measured length of a border depends on the ruler. A shorter ruler follows more inlets, so the total grows.',
+          'Mandelbrot read this as a property of the shape, not an error: a coastline has a dimension between 1 and 2. For the west coast of Britain the exponent from Richardson\'s data gives a dimension of about 1.25. The fractal dimension guide shows how to measure it by box counting.',
+        ],
+        f: 'L(ε) ∝ ε^(1 − D)\nL = measured length, ε = ruler size, D = dimension',
+      },
+      {
+        h: 'The word fractal and the 1982 book',
+        p: [
+          'In 1975 Mandelbrot introduced the word "fractal" in a French book, taking it from the Latin fractus, meaning broken. An English version followed in 1977, and the expanded edition The Fractal Geometry of Nature appeared in 1982.',
+          'The book collected examples of shapes that are rough at every scale, from the Koch snowflake to clouds, mountains and river networks, and gave them one language. Self-similar shapes such as the Koch curve have a dimension that follows from how many copies appear at what scale.',
+        ],
+        f: 'D = log N / log(1/r)\nKoch curve: N = 4, r = 1/3, D = log 4 / log 3 ≈ 1.2619',
+      },
+      {
+        h: 'The set that carries his name',
+        p: [
+          'Around 1980 Mandelbrot used IBM computers to draw the set of complex numbers c for which the rule below stays bounded. His interest came partly from the earlier work of Gaston Julia and Pierre Fatou on iterating functions, which had been hard to picture before computers could plot them.',
+          'The mathematicians Adrien Douady and John Hubbard studied the set in detail and named it after him. The Mandelbrot set guide covers the escape test, and the complex numbers guide does the arithmetic by hand.',
+        ],
+        f: 'zₙ₊₁ = zₙ² + c,   z₀ = 0\nc is in the set if |zₙ| never exceeds 2',
+      },
+      {
+        h: 'Reading the picture',
+        p: [
+          'The Brot poster shows the whole set, centred at −0.6986 + 0.0016i in a window 3.1 units wide. Each of its 1,533,070 pixels is one value of c, tested for up to 400 steps. In the data, 15.07 percent of the pixels never escape, and the others escape after 5.9 steps on average.',
+          'The set is a single rule applied to a plane, yet its edge has structure at every scale. That is the property Mandelbrot had described in coastlines and prices, now drawn by a program.',
+        ],
+        piece: 'mandelbrotov-skup',
+        caption: 'Brot: centred at −0.6986 + 0.0016i, 3.1 wide, 400 steps per pixel, 15.07 percent of pixels inside.',
+      },
+      {
+        h: 'Yale and later years',
+        p: [
+          'Mandelbrot left IBM and became a professor of mathematics at Yale University in 1987, and he received the Wolf Prize in Physics in 1993. He kept writing about fractals, markets and roughness, including a book on financial markets in 2004 and an autobiography, The Fractalist, published in 2012.',
+          'He died on 14 October 2010 in Cambridge, Massachusetts, at the age of 85.',
+          'His central claim stayed the same throughout: smooth shapes are the exception in nature, and roughness can be measured with a number. Fractal methods are now used to describe terrain, signals, networks and market data, as well as to make images.',
+        ],
+      },
+      {
+        h: 'A window he could not have drawn by hand',
+        p: [
+          'Zooming into the set shows how much a computer adds. Seahorse Valley is a window 0.0065 wide centred at −0.7454 + 0.1127i, about 477 times closer than the full view, and it needs 900 steps per pixel. Only 5.44 percent of its pixels stay inside, and the rest take 156.3 steps on average to escape.',
+          'The Mandelbrot zoom guide explains why such windows need more steps, and the Seahorse Valley guide gives the coordinates.',
+        ],
+        piece: 'dolina-morskih-konjica',
+        caption: 'Seahorse Valley: centred at −0.7454 + 0.1127i, 476.9× zoom, 900 steps per pixel, 5.44 percent of pixels inside.',
+      },
+      {
+        h: 'How our posters relate to his work',
+        p: [
+          'Every Mandelbrot poster in the shop is one window on the complex plane, drawn by a program written in JavaScript from the rule above. The product page lists the centre, the width and the step limit, so the picture can be checked against the equation. The /play/ page lets you try a related rule yourself.',
+          'What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Who was Benoit Mandelbrot?', a: 'He was a mathematician born in Warsaw in 1924 who worked at IBM and later at Yale. He coined the word fractal and wrote The Fractal Geometry of Nature. He died in 2010.' },
+      { q: 'What did Benoit Mandelbrot discover?', a: 'He did not discover one theorem but a way of seeing: shapes that are rough at every scale have a measurable dimension. He named them fractals and made the first detailed computer pictures of the set that carries his name.' },
+      { q: 'When did Mandelbrot write The Fractal Geometry of Nature?', a: 'It was published in 1982, an expanded version of his earlier books from 1975 in French and 1977 in English.' },
+      { q: 'Why is the Mandelbrot set named after him?', a: 'He made the first detailed computer images of it around 1980, and the mathematicians Adrien Douady and John Hubbard named it in his honour when they studied its properties.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
