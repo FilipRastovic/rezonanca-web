@@ -25,7 +25,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] koch-snowflake | koch snowflake | vitica | the first fractal curve, perimeter vs area - DONE 2026-11-29 https://rezonanca.art/guide/koch-snowflake/
 - [x] complex-numbers-mandelbrot | complex numbers explained, complex plane | mandelbrotov-skup, spirala | the arithmetic behind z² + c - DONE 2026-11-30 https://rezonanca.art/guide/complex-numbers-mandelbrot/
 - [x] benoit-mandelbrot | benoit mandelbrot | mandelbrotov-skup | life, IBM, the 1982 book - DONE 2026-12-02 https://rezonanca.art/guide/benoit-mandelbrot/
-- [ ] flow-field-art | flow field art (Etsy), flow field, vector field art | aurora, svila, vodopad | vector field, particles following it, noise-driven fields; link to Perlin noise guide
+- [x] flow-field-art | flow field art (Etsy), flow field, vector field art | aurora, svila, vodopad | vector field, particles following it, noise-driven fields; link to Perlin noise guide - DONE 2026-12-03 https://rezonanca.art/guide/flow-field-art/
 - [ ] de-jong-attractor | peter de jong attractor, de jong attractor | de-zong, klifordov-veo | the map, parameters, how it differs from Clifford
 - [ ] physics-posters | physics poster (Etsy), physics wall art, physics art | lorenc, chaos-1, snop, metropola | real physics behind each: convection, pendulum, 3-sphere, sound
 - [ ] cyberpunk-wall-art | cyberpunk art, cyberpunk city (Etsy), cyberpunk wall art | metropola, orbitalni-grad, ponoc, predajnik, galaksija | neon on dark, city skylines from spectrograms; how to style a room

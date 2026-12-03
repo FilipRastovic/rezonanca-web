@@ -18,3 +18,4 @@
 2026-11-29 | koch-snowflake | Koch Snowflake: Perimeter, Area and Construction | ~940 words | published
 2026-11-30 | complex-numbers-mandelbrot | Complex Numbers Explained: The Math Behind Mandelbrot | ~1,000 words | published
 2026-12-02 | benoit-mandelbrot | Benoit Mandelbrot: Life, IBM and Fractal Geometry | ~940 words | published
+2026-12-03 | flow-field-art | Flow Field Art: Vector Fields, Noise and Particles | ~1,020 words | published

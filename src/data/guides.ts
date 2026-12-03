@@ -2154,6 +2154,114 @@ export const GUIDES: Guide[] = [
       { q: 'Why is the Mandelbrot set named after him?', a: 'He made the first detailed computer images of it around 1980, and the mathematicians Adrien Douady and John Hubbard named it in his honour when they studied its properties.' },
     ],
   },
+  {
+    slug: 'flow-field-art',
+    series: '',
+    shop: ['aurora', 'svila', 'vodopad', 'drvo-signala', 'metropola', 'klifordov-veo'],
+    title: 'Flow Field Art: Vector Fields, Noise and Particles',
+    desc: 'Flow field art explained: a vector field gives every point a direction, particles follow it, and noise makes the paths curve. The maths and the code.',
+    h1: 'Flow field art: vector fields, noise and particles',
+    kicker: 'Guide // Flow fields',
+    lead: 'A flow field is a rule that gives every point of the plane a direction, and flow field art is made by letting thousands of particles follow those directions and drawing the paths they leave. This page explains the vector field, the stepping rule, how noise shapes the curves and where our own ribbon posters differ.',
+    updated: '2026-12-03',
+    sections: [
+      {
+        h: 'A direction at every point',
+        p: [
+          'A vector field assigns one vector, an arrow with a direction and a length, to every point of a space. Weather maps use the idea for wind: at each place on the map there is an arrow showing where the air is moving and how fast.',
+          'For drawing, only the direction matters most of the time. The field is a function that takes a position and returns an angle, and everything else follows from that one function.',
+        ],
+        f: 'F(x, y) = (cos θ(x, y), sin θ(x, y))\nθ(x, y) = angle of the arrow at the point (x, y)',
+      },
+      {
+        h: 'From arrows to paths',
+        p: [
+          'A particle placed in the field moves in the direction of the arrow under it. The path it traces is called a streamline, and it solves a differential equation: the velocity of the particle equals the field at its position.',
+          'Computers cannot follow a curve continuously, so the program takes small steps. Each step reads the field at the current position and moves a short distance along it. This is the Euler method, the simplest way to solve such an equation, and it is enough for drawing.',
+        ],
+        f: 'dp/dt = F(p)\npₙ₊₁ = pₙ + h·F(pₙ)\nh = step length',
+      },
+      {
+        h: 'Why the lines never cross',
+        p: [
+          'Where the field is smooth, one position has exactly one arrow, so two streamlines cannot cross. They can run side by side, bunch together or spread apart, but they do not intersect. This is why such pictures look like combed hair or flowing water rather than a tangle.',
+          'Near a point where the field is not smooth, or where the arrows spin around a centre, lines can spiral or collect. The look of the final image depends mostly on how the angle function is built.',
+        ],
+      },
+      {
+        h: 'Noise as the angle',
+        p: [
+          'The usual choice is to feed position into a noise function and turn the result into an angle. Because noise changes smoothly, nearby points get similar angles, and the paths bend gently instead of jumping. The Perlin noise guide explains how that smoothness is made from gradients and octaves.',
+          'The scale of the noise sets the mood of the picture. A small scale gives many tight swirls, a large scale gives long, slow curves. Adding octaves puts fine wiggles on top of the broad sweep.',
+        ],
+        f: 'θ(x, y) = 2π · noise(s·x, s·y)\ns = noise scale, noise in [0, 1]',
+      },
+      {
+        h: 'Fields without divergence',
+        p: [
+          'A field built straight from noise has a quirk: particles pile up in some places and thin out in others, which leaves bright knots and empty patches. For fluid-like images a different construction is common. Take a smooth scalar noise function ψ and use its rotated gradient as the field. This is called curl noise, and Robert Bridson and colleagues described it for animated fluids in 2007.',
+          'Such a field has zero divergence, which means particles neither gather nor spread on average, so the density of lines stays even across the image.',
+        ],
+        f: 'F(x, y) = (∂ψ/∂y, −∂ψ/∂x)\ndiv F = ∂²ψ/∂x∂y − ∂²ψ/∂y∂x = 0',
+      },
+      {
+        h: 'Simple fields you can write in one line',
+        p: [
+          'Noise is not required. A field can be any function of position, and a few plain ones already give clear pictures. The rotation field turns every point around the origin, so the streamlines are circles. A field that points away from the origin gives straight rays. Adding two or three sine waves of different frequencies gives tidy, wavy lattices.',
+          'Mixing a simple field with noise is common: the simple part sets the large layout and the noise adds irregularity. The same idea of one rule plus one source of variation appears in the strange attractor guide, where a short formula is applied again and again.',
+        ],
+        f: 'rotation: F(x, y) = (−y, x)\nradial: F(x, y) = (x, y)\nwaves: θ(x, y) = sin(a·x) + cos(b·y)',
+      },
+      {
+        h: 'Step length and line count',
+        p: [
+          'Two numbers control the drawing quality. The step length h sets how closely a path follows the true curve: large steps cut corners and make the lines look angular, small steps are smooth but cost more computation. The number of steps sets how long each line becomes.',
+          'The number of particles sets the density. Too few and the field is hard to read, too many and the lines merge into a flat tone. Most programs choose these values by eye, then keep them fixed so the result can be repeated exactly.',
+        ],
+      },
+      {
+        h: 'Drawing the picture',
+        p: [
+          'A typical program starts many particles at random or regular positions, moves each for a few hundred steps and draws a thin line through the positions. Using low opacity lets overlapping lines add up into soft density. Colour can come from the angle, the speed or the starting point.',
+          'Everything is determined by the field and the seed of the random starting positions, so the same program always draws the same image. That is a useful property when the result is going to be printed.',
+        ],
+      },
+      {
+        h: 'How our ribbon posters differ',
+        p: [
+          'Our Flux series is related but not the same thing. Each piece is a ribbon: one centre curve with 150 lines (210 for three ribbons on Waterfall) drawn around it, and the twist of the ribbon is perturbed by noise, with the term 1.4·noise(3t) in its equation. There are no free particles following a field.',
+          'Aurora has one ribbon of 150 lines and 2.376 twists, sampled 105,150 times. The noise decides how the ribbon turns along its length, which is the same job noise does in a field of arrows, applied to one curve.',
+        ],
+        f: 'θ(t) = 2π·k·t + θ₀ + 1.4·noise(3t)',
+        piece: 'aurora',
+        caption: 'Aurora: one ribbon, 150 lines, 2.376 twists, 105,150 samples.',
+      },
+      {
+        h: 'Two more ribbons, two more settings',
+        p: [
+          'Silk uses the same equations with other numbers: 150 lines, 2.094 twists and a peak of 0.41. Waterfall has three ribbons side by side, 210 lines in total, 1.841 twists and 147,210 samples.',
+          'Changing these parameters changes the picture while the rule stays the same. The Clifford attractor guide shows a different way of getting a drawing from a short rule, by repeating a map instead of following a field, and /play/ lets you try one live.',
+        ],
+        piece: 'vodopad',
+        caption: 'Waterfall: three ribbons, 210 lines, 1.841 twists, 147,210 samples.',
+      },
+      {
+        h: 'Where our posters fit',
+        p: [
+          'This kind of art and our prints share a method: write a short rule, let a program apply it thousands of times and draw what it produces. The Silk poster is the simplest example, a single ribbon, with the equation printed on its product page.',
+          'What you see is exactly the print you get, fine art matte paper.',
+        ],
+        piece: 'svila',
+        caption: 'Silk: one ribbon, 150 lines, 2.094 twists, peak 0.41.',
+      },
+    ],
+    faq: [
+      { q: 'What is a flow field in art made with code?', a: 'It is a function that gives every point of the plane a direction. Particles move along those directions in small steps, and the lines they leave make the picture.' },
+      { q: 'How do you make a vector field picture with noise?', a: 'Pick a noise function, use its value at each point as an angle, then move many particles a short step along that angle again and again, drawing each path as a thin line.' },
+      { q: 'What is the difference between a vector field and its streamlines?', a: 'The vector field is the rule, an arrow at every point. Streamlines are the paths a particle traces when it follows those arrows.' },
+      { q: 'What is curl noise?', a: 'It is a vector field made from the rotated gradient of a noise function. It has zero divergence, so particles stay evenly spread and the lines look like fluid.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
