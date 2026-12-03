@@ -35,7 +35,7 @@ ${GROUPS.map((g) => `- [${g.h1}: ${g.series.map((k) => (t.series as Record<strin
 - [In a room: the posters in interiors](${u(interiorsHref())})
 - [Guides: the maths behind the art](${u(guideHref())})
 - [How a Mandelbox is made: the 3D fractal behind the Diskont collection](${u('/journal/mandelbox/')})
-- [Free strange attractor phone wallpapers](${u('/wallpapers/')})
+- [Free Mandelbrot and strange attractor phone wallpapers](${u('/wallpapers/')})
 - [Play with the equation: Clifford attractor drawn live](${u('/play/')})
 - [About Filip Rastović, the artist](${u('/about/')})
 - [Press kit: images, logos, facts, contact](${u('/press/')})

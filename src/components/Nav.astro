@@ -18,8 +18,8 @@ import { GROUPS } from '../data/groups';
 ---
 <header class="nav" id="nav">
   <div class="status" aria-hidden="true"><div class="wrap status-in">
-    <span class="live">Programmer Art // online</span>
-    <span>45.2671°N 19.8335°E · Novi Sad</span>
+    <span class="live">Procedural, parametric, pragmatic, algorithmic, programmatic</span>
+    <span class="coords">45.2671°N 19.8335°E · Novi Sad</span>
     <span class="hide-s">{PRODUCTS.length} prints · {SERIES.filter((s) => PRODUCTS.some((p) => p.style === s.key)).length} series</span>
     <span class="hide-s" data-clock>00:00:00 UTC</span>
   </div></div>
@@ -97,6 +97,9 @@ import { GROUPS } from '../data/groups';
   .status-in { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 28px; white-space: nowrap; overflow: hidden; }
   .live::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; vertical-align: 1px; background: var(--amber); animation: rz-blink 1.6s steps(1) infinite; }
   .open .status { visibility: hidden; }
+  /* The tagline is long: drop the counters below 1100px and the coordinates below 900px so nothing gets clipped. */
+  @media (max-width: 1100px) { .hide-s { display: none; } }
+  @media (min-width: 761px) and (max-width: 900px) { .coords { display: none; } }
   @media (max-width: 760px) { .hide-s, .live { display: none; } .status-in { justify-content: center; height: 26px; } }
   @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
   .inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }

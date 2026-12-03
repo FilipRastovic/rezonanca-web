@@ -20,7 +20,7 @@ const BARS = Array.from({ length: 140 }, (_, i) => Math.round(20 + 80 * Math.abs
   <div class="wrap grid">
     <div>
       <Logo size={18} tag={lang === 'sr' ? 'принтови нацртани кодом · Нови Сад' : 'prints made with code · Novi Sad'} />
-      <p>{t.tagline}</p>
+      <p class="tagline">{t.tagline}</p>
     </div>
     <div class="contact mono">
       <span class="k">{T[lang].nav.collection}</span>
@@ -71,6 +71,7 @@ const BARS = Array.from({ length: 140 }, (_, i) => Math.round(20 + 80 * Math.abs
   @media (max-width: 500px) { footer :global(.tag) { white-space: normal; line-height: 1.4; } footer :global(.logo) { align-items: flex-start; } }
   .grid > div:first-child { margin-right: auto; }
   p { color: var(--muted); margin: 16px 0 0; }
+  .tagline { white-space: pre-line; max-width: 38ch; }
   .contact { display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-sm); }
   .contact .k { color: var(--cyan); font-size: var(--fs-2xs); letter-spacing: var(--track-label); text-transform: uppercase; }
   .contact a:hover { color: var(--cyan); }

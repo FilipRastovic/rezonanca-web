@@ -1,23 +1,28 @@
 ---
 // Free phone wallpapers (Marketing, 2026-11-11): six attractors in ice blue, 1440x3120, no email gate.
-// Files in public/wallpapers/ (from marketing/wallpapers-2026-11/phone/). Only veil-01 is a product.
+// Files in public/wallpapers/ (veil-*: marketing/wallpapers-2026-11/phone/; mandel-*: marketing/reddit-mandelbrot-2026-11/phone/, 2026-12-03).
+// Items with `print` link to their poster.
 import Base from '../../layouts/Base.astro';
 import { homeHref, productHref, collectionHref } from '../../i18n';
 const site = Astro.site!;
+const ICE = 'light blue lines on a deep navy ground';
 const WALLS = [
+  { file: 'mandel-01-snowflake', name: 'Snowflake', eq: 'Mandelbrot set, c = -0.10119049 + 0.95628956i, width 0.006', print: productHref('en', 'vitica'), alt: 'ice blue snowflake branches on a deep navy ground' },
+  { file: 'mandel-02-seahorse-valley', name: 'Seahorse Valley', eq: 'Mandelbrot set, c = -0.74540197 + 0.11270331i, width 0.0065', print: productHref('en', 'dolina-morskih-konjica'), alt: 'violet spirals on a deep indigo ground' },
+  { file: 'mandel-03-far-out-there', name: 'Far Out There', eq: 'Mandelbrot set, c = -0.76162891 - 0.08475782i, width 0.0035', print: productHref('en', 'spirala'), alt: 'teal spirals on a deep green ground' },
   { file: 'veil-01-clifford', name: 'Cup', eq: 'Clifford map, a = 1.7, b = 1.7, c = 0.6, d = 1.2', print: productHref('en', 'klifordov-veo') },
   { file: 'veil-02-clifford', name: 'Clifford attractor', eq: 'Clifford map, a = -1.4, b = 1.6, c = 1.0, d = 0.7' },
   { file: 'veil-03-clifford', name: 'Clifford attractor', eq: 'Clifford map, a = -1.7, b = 1.3, c = -0.1, d = -1.2' },
   { file: 'veil-04-de-jong', name: 'De Jong attractor', eq: 'De Jong map, a = -2.0184, b = -1.9901, c = -1.1959, d = 2.0221' },
   { file: 'veil-05-de-jong', name: 'De Jong attractor', eq: 'De Jong map, a = 1.3817, b = -2.2838, c = 2.382, d = -2.0753' },
   { file: 'veil-06-thomas', name: 'Thomas attractor', eq: 'Thomas system, b = 0.18' },
-] as { file: string; name: string; eq: string; print?: string }[];
+] as { file: string; name: string; eq: string; print?: string; alt?: string }[];
 const full = (f: string) => `/wallpapers/${f}-1440x3120.jpg`;
-const title = 'Free Strange Attractor Phone Wallpapers | Rezonanca';
-const desc = 'Six strange attractor phone wallpapers made with code: Clifford, De Jong and Thomas in ice blue. Free download, 1440x3120, fits any phone.';
+const title = 'Free Mandelbrot and Attractor Phone Wallpapers | Rezonanca';
+const desc = 'Nine phone wallpapers made with code: Mandelbrot set close-ups and Clifford, De Jong and Thomas attractors. Free download, 1440x3120.';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', homeHref()], ['Wallpapers', '/wallpapers/']].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href, site).href })) },
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free strange attractor phone wallpapers', description: desc, url: new URL('/wallpapers/', site).href,
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free Mandelbrot and strange attractor phone wallpapers', description: desc, url: new URL('/wallpapers/', site).href,
     hasPart: WALLS.map((w) => ({ '@type': 'ImageObject', name: `${w.name} phone wallpaper`, contentUrl: new URL(full(w.file), site).href, thumbnailUrl: new URL(`/wallpapers/${w.file}-720.webp`, site).href, creator: { '@type': 'Organization', name: 'Rezonanca' } })) },
 ];
 ---
@@ -27,8 +32,8 @@ const jsonLd = [
     <div class="wrap">
       <nav class="crumbs mono" aria-label="Breadcrumb"><a href={homeHref()}>Home</a><span>/</span><span aria-current="page">Wallpapers</span></nav>
       <p class="label">Free download</p>
-      <h1>Strange attractor phone wallpapers</h1>
-      <p class="lead">Six chaotic systems in ice blue, each one equation followed for millions of steps and made with code. Free for your phone: 1440x3120, fits every iPhone and most Android phones. No sign-up.</p>
+      <h1>Mandelbrot and strange attractor phone wallpapers</h1>
+      <p class="lead">Three close-ups of the Mandelbrot set and six chaotic systems in ice blue, each one equation computed millions of times and made with code. Free for your phone: 1440x3120, fits every iPhone and most Android phones. No sign-up.</p>
     </div>
   </section>
   <section class="list">
@@ -36,7 +41,7 @@ const jsonLd = [
       {WALLS.map((w, i) => (
         <article class="card">
           <a class="shot" href={full(w.file)} target="_blank" rel="noopener">
-            <img src={`/wallpapers/${w.file}-360.webp`} srcset={`/wallpapers/${w.file}-360.webp 360w, /wallpapers/${w.file}-720.webp 720w`} sizes="(max-width: 560px) 90vw, (max-width: 900px) 45vw, 30vw" alt={`${w.name} phone wallpaper, light blue lines on a deep navy ground`} width="720" height="1560" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={`/wallpapers/${w.file}-360.webp`} srcset={`/wallpapers/${w.file}-360.webp 360w, /wallpapers/${w.file}-720.webp 720w`} sizes="(max-width: 560px) 90vw, (max-width: 900px) 45vw, 30vw" alt={`${w.name} phone wallpaper, ${w.alt ?? ICE}`} width="720" height="1560" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
           </a>
           <span class="k mono">{String(i + 1).padStart(2, '0')}</span>
           <h2>{w.name}</h2>

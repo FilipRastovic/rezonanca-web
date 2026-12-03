@@ -592,7 +592,7 @@ const en: typeof sr = {
     settings: 'Cookies',
   },
   footer: {
-    tagline: 'Programmer Art. Written in code, shipped worldwide.',
+    tagline: 'Procedural, parametric, pragmatic, algorithmic, programmatic.\nDigital art by Filip Rastovic.\nPrints ship worldwide.',
     rights: 'All rights reserved.',
     contact: 'Contact',
   },
