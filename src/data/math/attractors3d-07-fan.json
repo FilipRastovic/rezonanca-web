@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = 0.2x + yz",
+    "dy/dt = 0.01x - 0.4y - xz",
+    "dz/dt = -z - xy"
+  ],
+  "params": [
+    [
+      "system",
+      "Four-Wing"
+    ],
+    [
+      "rosette",
+      "4 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "wide"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}

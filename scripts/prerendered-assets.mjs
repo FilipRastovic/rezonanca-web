@@ -23,7 +23,7 @@ const DIRS = readdirSync(ROOT).filter((d) => d.startsWith('SPREMNO-')).sort().re
 const FOCUS = { 'chaos-1': [0.62, 0.3], 'chaos-2': [0.62, 0.3], 'chaos-3': [0.36, 0.5], 'inversion-1': [0.5, 0.5], 'inversion-2': [0.5, 0.5], 'inversion-3': [0.5, 0.5] };
 // Collections released with release/release.mjs: close-up focus from the manifest (series.focus), maths written by
 // release/web-codegen.mjs, so this script leaves their src/data/math files alone.
-const MANIFESTS = existsSync('../collections') ? readdirSync('../collections').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync('../collections/' + f, 'utf8'))) : [];
+const MANIFESTS = existsSync('../collections') ? readdirSync('../collections').filter((f) => /^[a-z0-9-]+.json$/.test(f)).map((f) => JSON.parse(readFileSync('../collections/' + f, 'utf8'))) : [];
 const RELEASED = new Set();
 for (const m of MANIFESTS) for (const pc of m.pieces) {
   const slug = `${m.name}-${pc.n}-${pc.key}`; RELEASED.add(slug);
@@ -55,7 +55,7 @@ for (const p of list) {
   writeFileSync(`src/data/math/${p.slug}.json`, JSON.stringify(m, null, 2));
 }
 
-run(homedir() + '/.venvs/rezonanca-mockup/bin/python', ['scripts/render-rooms.py', ...keys]);
+run(homedir() + (process.platform === 'win32' ? '/.venvs/rezonanca-mockup/Scripts/python.exe' : '/.venvs/rezonanca-mockup/bin/python'), ['scripts/render-rooms.py', ...keys]);
 run('node', ['scripts/og-images.mjs']);
 run('node', ['scripts/swatches.mjs']);
 console.log('✓', keys.join(' '));

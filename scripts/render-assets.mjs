@@ -201,7 +201,7 @@ async function room(scene, frames, file) {
 // Per-product room shot for the product gallery + card hover: the approved black-frame mockup scenes
 // (scripts/render-rooms.py, scenes in ../social/mockups/scenes). Needs the posters above to exist first.
 {
-  const PY = path.join(process.env.HOME, '.venvs/rezonanca-mockup/bin/python');
+  const PY = path.join(process.env.HOME || process.env.USERPROFILE, process.platform === 'win32' ? '.venvs/rezonanca-mockup/Scripts/python.exe' : '.venvs/rezonanca-mockup/bin/python');
   const keys = [...new Set(sets.map((x) => x.key))];
   try { execFileSync(PY, [path.join(ROOT, 'scripts/render-rooms.py'), ...keys], { cwd: ROOT, stdio: 'inherit' }); }
   catch (e) { console.warn('room shots NOT rendered (run scripts/render-rooms.py with the mockup venv):', e.message); }
@@ -209,7 +209,7 @@ async function room(scene, frames, file) {
 
 // Homepage interiors (mockup scenes) + light share images, from the fresh posters and room shots.
 if (!only && !tonesOnly) {
-  const PY = path.join(process.env.HOME, '.venvs/rezonanca-mockup/bin/python');
+  const PY = path.join(process.env.HOME || process.env.USERPROFILE, process.platform === 'win32' ? '.venvs/rezonanca-mockup/Scripts/python.exe' : '.venvs/rezonanca-mockup/bin/python');
   try { execFileSync(PY, [path.join(ROOT, 'scripts/render-rooms.py'), '--interiors'], { cwd: ROOT, stdio: 'inherit' }); }
   catch (e) { console.warn('interiors NOT rendered:', e.message); }
 }

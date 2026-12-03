@@ -3,10 +3,11 @@
 // ../print-files/gelato/SPREMNO-*/<key>-30x40.jpg (300 DPI, 4 mm bleed) → trim the bleed →
 //   public/posters/<key>-en-lg.webp (1440×1920, product page) + <key>-en.webp (900×1200, cards, cart)
 import sharp from 'sharp';
+import { fileURLToPath } from 'node:url';
 import { readdirSync, existsSync } from 'node:fs';
 import { PRODUCTS } from '../src/data/products.js';
 
-const ROOT = new URL('../../print-files/gelato/', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../../print-files/gelato/', import.meta.url));
 // Each key's sheet from whichever SPREMNO-* set has it (newest first).
 const DIRS = readdirSync(ROOT).filter((d) => d.startsWith('SPREMNO-')).sort().reverse().map((d) => ROOT + d + '/');
 const dirOf = (k) => DIRS.find((d) => existsSync(d + `${k}-30x40.jpg`));

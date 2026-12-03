@@ -73,6 +73,14 @@ const en: typeof sr = {
       seo: { title: 'Mandelbox Posters - 3D Fractal Art Prints', h1: 'Mandelbox fractal posters', desc: 'Mandelbox posters: a 3D fractal folded into a box and turned inside out twelve times, made with code. 3D fractal art prints, free shipping worldwide.', noun: 'Mandelbox Fractal Poster' },
     },
     // @release:diskont:end
+    // @release:attractors3d:begin (generated from collections/attractors3d.json, edit it there)
+    attractor3d: {
+      name: 'Strange Attractors 3D',
+      code: 'SERIES M // STRANGE ATTRACTORS 3D',
+      desc: 'Chaos in three dimensions. Each piece follows one strange attractor, a path that never repeats and never escapes, and draws it as a band of eight metal tubes. The band is turned three to eight times around the centre into a rosette and lit like a studio. Twelve wide views and ten close-ups.',
+      seo: { title: '3D Strange Attractor Posters - Chaos Theory Art Prints', h1: '3D strange attractor posters', desc: '3D strange attractor posters: Lorenz, Aizawa, Chen and more, drawn as metal tubes in rosettes. Made with code. Chaos theory art prints, free shipping worldwide.', noun: '3D Strange Attractor Poster' },
+    },
+    // @release:attractors3d:end
     object: {
       name: 'Objects',
       code: 'SERIES G // HEX OBJECTS',
@@ -80,7 +88,7 @@ const en: typeof sr = {
       seo: { title: 'Sci-Fi Planet Posters - Particle Art Prints', h1: 'Sci-fi planet posters', desc: 'Sci-fi planet posters: worlds built from millions of points of light, with hexagonal shells, rings and moons. Made with code, free shipping worldwide.', noun: 'Sci-Fi Planet Poster' },
     },
     label: '01 // SERIES',
-    title: 'Thirteen series. Seventy-seven signals.',
+    title: 'Fourteen series. Ninety-nine signals.',
     structure: {
       name: 'Structure',
       code: 'SERIES C // RECURSIVE RULES',
@@ -301,6 +309,13 @@ const en: typeof sr = {
     },
   },
   seriesMath: {
+    // @release:attractors3d:begin (generated from collections/attractors3d.json, edit it there)
+    attractor3d: [
+      { t: 'A path that never repeats', d: 'Three equations say how a point moves through space at every moment. Follow it step by step (Runge-Kutta, 4th order) and it circles forever inside a bounded shape without ever landing on the same spot twice.', f: 'dx/dt = f(x, y, z)' },
+      { t: 'A band of tubes', d: 'The path is swept into eight parallel tubes, side by side like a ribbon, grooved and turned along the way so the band twists as the path does.', f: '8 tubes along the path' },
+      { t: 'Turned into a rosette', d: 'The whole band is copied 3 to 8 times around the view axis, each petal in its own colour, then rendered with path tracing: a key light, soft shadows and a deep navy ground.', f: 'rotate 360°/n, n = 3 … 8' },
+    ],
+    // @release:attractors3d:end
     // @release:diskont:begin (generated from collections/diskont.json, edit it there)
     mandelbox: [
       { t: 'Fold into a box', d: 'Every point of space is reflected back into the cube from −1 to 1: the same move as folding a sheet of paper until it fits, but in three dimensions.', f: 'x, y, z → fold into [−1, 1]' },
@@ -407,6 +422,13 @@ const en: typeof sr = {
     ],
   },
   history: {
+    // @release:attractors3d:begin (generated from collections/attractors3d.json, edit it there)
+    attractor3d: [
+      { y: '1963', t: 'Edward Lorenz publishes Deterministic Nonperiodic Flow: a tiny weather model whose path never settles, the first strange attractor.' },
+      { y: '1971', t: 'David Ruelle and Floris Takens give these shapes their name: strange attractors.' },
+      { y: 'today', t: 'Here each attractor is integrated step by step, swept into tubes and path traced at 4500 × 6000 px for print.' },
+    ],
+    // @release:attractors3d:end
     // @release:diskont:begin (generated from collections/diskont.json, edit it there)
     mandelbox: [
       { y: '1989', t: 'John C. Hart, Daniel Sandin and Louis Kauffman show how to ray trace 3D fractals with distance estimates, the method still used to draw them.' },
@@ -549,6 +571,7 @@ const en: typeof sr = {
   },
   palettes: { cyan: 'Cyan', ice: 'Ice', violet: 'Violet', aurora: 'Aurora', ember: 'Ember', gold: 'Gold', red: 'Red' },
   variants: {
+    attractor3d: '3D Attractor', // @release:attractors3d
     mandelbox: 'Mandelbox', // @release:diskont
     pendulum: 'Pendulum', inversion: 'Inversion',
     sistem: 'System', snop: 'Fibration', plamen: 'Flame',

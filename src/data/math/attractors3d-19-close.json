@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = y - 3x + 2.7yz",
+    "dy/dt = 1.7y - xz + z",
+    "dz/dt = 2xy - 9z"
+  ],
+  "params": [
+    [
+      "system",
+      "Dadras"
+    ],
+    [
+      "rosette",
+      "5 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "close up"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = (z - 0.7)x - 3.5y",
+    "dy/dt = 3.5x + (z - 0.7)y",
+    "dz/dt = 0.6 + 0.95z - z³/3 - (x² + y²)(1 + 0.25z) + 0.1zx³"
+  ],
+  "params": [
+    [
+      "system",
+      "Aizawa"
+    ],
+    [
+      "rosette",
+      "8 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "close up"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}

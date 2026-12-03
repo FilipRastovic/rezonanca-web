@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = 10(y - x)",
+    "dy/dt = x(28 - z) - y",
+    "dz/dt = xy - 8z/3"
+  ],
+  "params": [
+    [
+      "system",
+      "Lorenz"
+    ],
+    [
+      "rosette",
+      "6 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "close up"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}

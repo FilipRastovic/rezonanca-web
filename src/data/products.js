@@ -16,6 +16,7 @@ export const SERIES = [
   { key: 'chaos', slug: 'double-pendulum', old: 'double-pendulum' },
   { key: 'inversion', slug: 'circle-inversion', old: 'circle-inversion' },
   { key: 'mandelbox', slug: 'mandelbox', old: 'mandelbox' }, // @release:diskont
+  { key: 'attractor3d', slug: 'strange-attractors-3d', old: 'strange-attractors-3d' }, // @release:attractors3d
   { key: 'object', slug: 'objects', old: 'objekti' },
 ];
 
@@ -253,6 +254,52 @@ export const PRODUCTS = [
   { ...pr('diskont-13-rooftop', 'mandelbox', 13, 'mandelbox', 'ember', 'Rooftop',
     'The top face in blue: a square courtyard in a ring of terraces, amber light in the gaps.') },
   // @release:diskont:end
+  // @release:attractors3d:begin (generated from collections/attractors3d.json, edit it there)
+  { ...pr('attractors3d-01-tangled', 'attractor3d', 1, 'attractor3d', 'violet', 'Tangled',
+    'Six turns of the Aizawa path wound into a tight knot of blue, violet, red and ice tubes, with fine dust around it.') },
+  { ...pr('attractors3d-02-ball', 'attractor3d', 2, 'attractor3d', 'violet', 'Ball',
+    'Eight copies of the Aizawa path packed into a dense ball, gold strands running through the red.') },
+  { ...pr('attractors3d-03-threads', 'attractor3d', 3, 'attractor3d', 'violet', 'Threads',
+    'Five tilted Aizawa loops crossing like threads pulled tight, blue on one side and red on the other.') },
+  { ...pr('attractors3d-04-quadrant', 'attractor3d', 4, 'attractor3d', 'violet', 'Quadrant',
+    'The Three-Scroll path turned four times into a square frame, nested loops around a bright core.') },
+  { ...pr('attractors3d-05-pentagon', 'attractor3d', 5, 'attractor3d', 'violet', 'Pentagon',
+    'Five-fold Three-Scroll rosette: a pentagon of rings around a glowing centre, dust drifting outward.') },
+  { ...pr('attractors3d-06-swirl', 'attractor3d', 6, 'attractor3d', 'violet', 'Swirl',
+    'Three Three-Scroll copies tilted into a loose swirl, ice-blue loops sweeping over red.') },
+  { ...pr('attractors3d-07-fan', 'attractor3d', 7, 'attractor3d', 'violet', 'Fan',
+    'The Four-Wing path turned four times: flat spirals open like a fan, every petal its own colour.') },
+  { ...pr('attractors3d-08-star-2', 'attractor3d', 8, 'attractor3d', 'violet', 'Star 2',
+    'Five Dadras wings around one point, each one a spiral of grooved tubes.') },
+  { ...pr('attractors3d-09-rotator', 'attractor3d', 9, 'attractor3d', 'violet', 'Rotator',
+    'The Lorenz butterfly turned six times into a snowflake, its wings open around a dark centre.') },
+  { ...pr('attractors3d-10-repetitor', 'attractor3d', 10, 'attractor3d', 'violet', 'Repetitor',
+    'Six Halvorsen loops linked in a ring, red and ice tubes passing over and under each other.') },
+  { ...pr('attractors3d-11-target', 'attractor3d', 11, 'attractor3d', 'violet', 'Target',
+    'Four Chen paths crossed into a sharp diamond, cold blue light at the core.') },
+  { ...pr('attractors3d-12-netherworld', 'attractor3d', 12, 'attractor3d', 'violet', 'Netherworld',
+    'Inside six turns of the Aizawa path: tubes crossing in every direction, red sweeping through the foreground.') },
+  { ...pr('attractors3d-13-point', 'attractor3d', 13, 'attractor3d', 'violet', 'Point',
+    'Close up on the dense Aizawa ball, gold strands meeting at one point in the middle.') },
+  { ...pr('attractors3d-14-inside', 'attractor3d', 14, 'attractor3d', 'violet', 'Inside',
+    'Close up on the tilted Aizawa threads: long straight runs of violet, ice and red.') },
+  { ...pr('attractors3d-15-screen', 'attractor3d', 15, 'attractor3d', 'violet', 'Screen',
+    'Close up on the square Three-Scroll frame: grooved loops nested inside each other.') },
+  { ...pr('attractors3d-16-armour', 'attractor3d', 16, 'attractor3d', 'violet', 'Armour',
+    'Close up on the Three-Scroll pentagon: rings of tubes like armour plates around a bright core.') },
+  { ...pr('attractors3d-17-triangulate', 'attractor3d', 17, 'attractor3d', 'violet', 'Triangulate',
+    'Close up on the three Three-Scroll copies: wide ice and red bands meeting in a triangle.') },
+  { ...pr('attractors3d-18-diagonal', 'attractor3d', 18, 'attractor3d', 'violet', 'Diagonal',
+    'Close up on the Four-Wing spirals, flat discs of grooved tubes stacked on a diagonal.') },
+  { ...pr('attractors3d-19-close', 'attractor3d', 19, 'attractor3d', 'violet', 'Close',
+    'Close up on the Dadras wings: violet and pink spirals of tubes folded close together.') },
+  { ...pr('attractors3d-20-down-there', 'attractor3d', 20, 'attractor3d', 'violet', 'Down There',
+    'Close up on the Lorenz snowflake, looking down into its dark centre.') },
+  { ...pr('attractors3d-21-tracks', 'attractor3d', 21, 'attractor3d', 'violet', 'Tracks',
+    'Close up on the Halvorsen ring, red tracks of tubes curving through dust.') },
+  { ...pr('attractors3d-22-centered', 'attractor3d', 22, 'attractor3d', 'violet', 'Centered',
+    'Close up on the Chen diamond, ice and red bands meeting at the bright core.') },
+  // @release:attractors3d:end
   // Објекти: particle worlds rendered by explore/kiber/kiber.html (mode=objekat), not by waveform-poster.
   p('stanica', 'object', 8, 'objekat', 'ember', 'Станица', 'Station',
     'Хексагонални свет у плавом сјају, са ћилибарним прстеном прашине и месецима на ивици орбите.',
@@ -371,6 +418,30 @@ export const URL_SLUG = {
   'diskont-12-chapel': 'chapel-mandelbox',
   'diskont-13-rooftop': 'rooftop-mandelbox',
   // @release:diskont:end
+  // @release:attractors3d:begin (generated from collections/attractors3d.json, edit it there)
+  'attractors3d-01-tangled': 'tangled-3d-attractor',
+  'attractors3d-02-ball': 'ball-3d-attractor',
+  'attractors3d-03-threads': 'threads-3d-attractor',
+  'attractors3d-04-quadrant': 'quadrant-3d-attractor',
+  'attractors3d-05-pentagon': 'pentagon-3d-attractor',
+  'attractors3d-06-swirl': 'swirl-3d-attractor',
+  'attractors3d-07-fan': 'fan-3d-attractor',
+  'attractors3d-08-star-2': 'star-2-3d-attractor',
+  'attractors3d-09-rotator': 'rotator-3d-attractor',
+  'attractors3d-10-repetitor': 'repetitor-3d-attractor',
+  'attractors3d-11-target': 'target-3d-attractor',
+  'attractors3d-12-netherworld': 'netherworld-3d-attractor',
+  'attractors3d-13-point': 'point-3d-attractor',
+  'attractors3d-14-inside': 'inside-3d-attractor',
+  'attractors3d-15-screen': 'screen-3d-attractor',
+  'attractors3d-16-armour': 'armour-3d-attractor',
+  'attractors3d-17-triangulate': 'triangulate-3d-attractor',
+  'attractors3d-18-diagonal': 'diagonal-3d-attractor',
+  'attractors3d-19-close': 'close-3d-attractor',
+  'attractors3d-20-down-there': 'down-there-3d-attractor',
+  'attractors3d-21-tracks': 'tracks-3d-attractor',
+  'attractors3d-22-centered': 'centered-3d-attractor',
+  // @release:attractors3d:end
 };
 // Sizes per piece: set x.sizes = ['30x40'] on a piece that only has print files in some sizes (none now;
 // Diskont got its 45x60 files 2026-11-23). Without it a piece gets every size in FORMAT_SIZES.
@@ -408,4 +479,4 @@ export const pad = (n) => String(n).padStart(5, '0');
 
 // Newest collection (release/web-codegen.mjs writes it from collections/*.json): featured in the home hero, first in the
 // home series list, the collection page and the menu. null = nothing featured.
-export const LATEST = {"key":"mandelbox","slug":"mandelbox","name":"Diskont","released":"2026-11-23","pieces":["diskont-03-furnace","diskont-02-plaza","diskont-01-diskont","diskont-06-altar","diskont-05-orchid","diskont-04-portal","diskont-07-hallway","diskont-08-coral","diskont-09-vault","diskont-10-ember","diskont-12-chapel","diskont-13-rooftop"]}; // @release:latest
+export const LATEST = {"key":"attractor3d","slug":"strange-attractors-3d","name":"Strange Attractors 3D","released":"2026-12-03","pieces":["attractors3d-05-pentagon","attractors3d-09-rotator","attractors3d-16-armour","attractors3d-08-star-2","attractors3d-20-down-there","attractors3d-14-inside"]}; // @release:latest

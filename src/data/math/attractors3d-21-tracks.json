@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = -1.89x - 4y - 4z - y²",
+    "dy/dt = -1.89y - 4z - 4x - z²",
+    "dz/dt = -1.89z - 4x - 4y - x²"
+  ],
+  "params": [
+    [
+      "system",
+      "Halvorsen"
+    ],
+    [
+      "rosette",
+      "6 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "close up"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}

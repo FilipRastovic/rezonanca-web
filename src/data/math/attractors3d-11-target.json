@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = 35(y - x)",
+    "dy/dt = -7x - xz + 28y",
+    "dz/dt = xy - 3z"
+  ],
+  "params": [
+    [
+      "system",
+      "Chen"
+    ],
+    [
+      "rosette",
+      "4 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "wide"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}

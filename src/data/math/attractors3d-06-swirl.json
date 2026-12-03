@@ -1,0 +1,37 @@
+{
+  "kind": "attractor3d",
+  "style": "attractor3d",
+  "equations": [
+    "dx/dt = 40(y - x) + 0.16xz",
+    "dy/dt = 55x - xz + 20y",
+    "dz/dt = 1.833z + xy - 0.65x²"
+  ],
+  "params": [
+    [
+      "system",
+      "Three-Scroll (TSUCS2)"
+    ],
+    [
+      "rosette",
+      "3 copies"
+    ],
+    [
+      "tubes",
+      8
+    ],
+    [
+      "view",
+      "wide"
+    ]
+  ],
+  "stats": [
+    [
+      "integrator",
+      "RK4"
+    ],
+    [
+      "render",
+      "path traced, 4500 × 6000 px"
+    ]
+  ]
+}
