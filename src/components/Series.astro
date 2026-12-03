@@ -1,7 +1,10 @@
 ---
 import ProductCard from './ProductCard.astro';
 import SeriesHeader from './SeriesHeader.astro';
-import { SERIES, homePicks, LATEST } from '../data/products.js';
+import { SERIES, homePicks, LATEST, SECOND } from '../data/products.js';
+// Home order: newest collection, then the second highlight, then the rest in SERIES order.
+const LEAD = [LATEST?.key, SECOND].filter(Boolean);
+const ORDER = [...LEAD.map((k) => SERIES.find((x) => x.key === k)!).filter(Boolean), ...SERIES.filter((x) => !LEAD.includes(x.key))];
 import { GROUPS } from '../data/groups';
 import { SHOP } from '../config';
 import { T, collectionHref, type Lang } from '../i18n';
@@ -16,7 +19,7 @@ const t = T[lang].series;
       <h2 data-reveal>{t.title}</h2>
     </div>
 
-    {(LATEST ? [SERIES.find((x) => x.key === LATEST.key)!, ...SERIES.filter((x) => x.key !== LATEST.key)] : SERIES).map((s, si) => (
+    {ORDER.map((s, si) => (
       <div class="series">
         <SeriesHeader lang={lang} series={s} isNew={LATEST?.key === s.key} />
         <div class="grid">

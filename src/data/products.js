@@ -480,3 +480,6 @@ export const pad = (n) => String(n).padStart(5, '0');
 // Newest collection (release/web-codegen.mjs writes it from collections/*.json): featured in the home hero, first in the
 // home series list, the collection page and the menu. null = nothing featured.
 export const LATEST = {"key":"attractor3d","slug":"strange-attractors-3d","name":"Strange Attractors 3D","released":"2026-12-03","pieces":["attractors3d-05-pentagon","attractors3d-09-rotator","attractors3d-16-armour","attractors3d-08-star-2","attractors3d-20-down-there","attractors3d-14-inside"]}; // @release:latest
+// Second highlight on the homepage, right after LATEST (hand-set, Filip 2026-12-03): the hero's tilted framed print
+// and second place in the home series list. Series key, or null.
+export const SECOND = 'mandelbox';
