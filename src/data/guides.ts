@@ -2262,6 +2262,91 @@ export const GUIDES: Guide[] = [
       { q: 'What is curl noise?', a: 'It is a vector field made from the rotated gradient of a noise function. It has zero divergence, so particles stay evenly spread and the lines look like fluid.' },
     ],
   },
+  {
+    slug: 'de-jong-attractor',
+    series: '',
+    shop: ['de-zong', 'klifordov-veo', 'tomas', 'halvorsen', 'lorenc', 'aizava'],
+    title: 'De Jong Attractor: Equations and Parameters',
+    desc: 'The De Jong attractor is a two-line map of sines and cosines. See the equations, what a, b, c and d do, why it stays in a square, and the Clifford map.',
+    h1: 'De Jong attractor: equations and parameters',
+    kicker: 'Guide // Strange attractors',
+    lead: 'The Peter de Jong attractor is a strange attractor drawn by repeating a two-line map: each new point (x, y) comes from the previous one through sines and cosines of four constants, a, b, c and d. This page gives the equations, shows why the points never leave a fixed square, explains what the constants do and compares the map with Clifford\'s.',
+    updated: '2026-12-04',
+    sections: [
+      {
+        h: 'The two equations',
+        p: [
+          'The map takes a point and returns the next point. Nothing else is involved: no time step, no derivative, no randomness. Start at any point, apply the two lines, plot the result, and apply them again to the new point.',
+          'In the first line the new x is a sine of a times the old y, minus a cosine of b times the old x. In the second line the new y is a sine of c times the old x, minus a cosine of d times the old y. Each coordinate feeds the other, which is what folds the plane back on itself.',
+        ],
+        f: 'xₙ₊₁ = sin(a·yₙ) − cos(b·xₙ)\nyₙ₊₁ = sin(c·xₙ) − cos(d·yₙ)',
+      },
+      {
+        h: 'Why the points stay in a square',
+        p: [
+          'Sines and cosines are always between −1 and 1. A sine minus a cosine is therefore between −2 and 2, whatever the four constants are. Every point after the first lies inside the square from −2 to 2 in both directions.',
+          'This is a useful property for drawing. The frame is known before the first step, so the program can map that square straight onto the image. The constants only decide what happens inside it.',
+        ],
+        f: '−2 ≤ xₙ ≤ 2,   −2 ≤ yₙ ≤ 2   for every n ≥ 1',
+      },
+      {
+        h: 'What a, b, c and d do',
+        p: [
+          'All four constants sit inside the trigonometric functions, so each one acts as a frequency. The constant a sets how fast the sine in the x line oscillates as y changes, b does the same for the cosine as x changes, and c and d do the equivalent job in the y line. Larger values mean more oscillations across the square, so the map folds the plane more times and the picture becomes finer.',
+          'The signs matter too. Changing a to −a flips the sine term in the first line, which mirrors part of the motion and gives a different shape. For this reason published sets of constants often include negative values, and the exact signs are part of the recipe.',
+        ],
+      },
+      {
+        h: 'When the map is boring',
+        p: [
+          'If the constants are small, the sines and cosines change slowly, and the map pulls every point toward one spot. A sufficient test: the rows of the Jacobian matrix, which holds the slopes of the map, are bounded by |a| + |b| and |c| + |d|. When both sums are below 1, the map is a contraction, and every orbit converges to a single fixed point.',
+          'To get something interesting the constants must be larger, typically of order 1 to 3, so that the folds can overcome the shrinking. Even then many choices end in a closed loop or a short cycle. Only some give an orbit that never repeats.',
+        ],
+        f: 'max(|a| + |b|, |c| + |d|) < 1   ⇒   one fixed point',
+      },
+      {
+        h: 'Checking for chaos',
+        p: [
+          'To tell a cycle from a strange attractor, follow two orbits that start very close together and measure how fast they separate. The average exponential rate of separation is the Lyapunov exponent λ. A positive λ means chaos: tiny differences grow until the two orbits are unrelated. The strange attractor guide explains the idea in more detail.',
+          'Our program computes this while it draws. For the piece Teardrop, with a = −2.2584, b = 0.4335, c = −0.6238 and d = −2.4105, it measured λ = 0.397 over 3,372,754 iterations. The value is positive, so the shape is a genuine strange attractor and not a decorated cycle.',
+        ],
+        f: '|δₙ| ≈ |δ₀|·e^(λ·n)',
+        piece: 'de-zong',
+        caption: 'Teardrop: Peter de Jong map, a = −2.2584, b = 0.4335, c = −0.6238, d = −2.4105, 3,372,754 iterations, λ = 0.397.',
+      },
+      {
+        h: 'From points to a picture',
+        p: [
+          'A single orbit is only a list of numbers. To see the attractor, the program divides the square into a grid of pixels, runs millions of iterations and counts how many points land in each pixel. Frequently visited pixels are bright, and rarely visited ones stay dark.',
+          'The first few hundred points are usually skipped so the orbit has time to reach the attractor. The same constants and the same start always draw the same image, which is why a set of four numbers is enough to describe the whole picture.',
+        ],
+        f: 'brightness(pixel) = number of orbit points inside the pixel',
+      },
+      {
+        h: 'How it differs from the Clifford map',
+        p: [
+          'The two maps are close relatives and look alike, but the formulas differ in three ways. In the Clifford map the same constant a appears in both terms of the x line, and b in both terms of the y line. In the De Jong map all four constants are independent. Clifford also multiplies its cosine terms by c and d, which makes its frame wider than 2, while the De Jong frame is fixed.',
+          'The Clifford attractor guide gives that formula and a live experiment, and /play/ lets you move the sliders yourself. For our Cup piece the Clifford constants are a = 1.7, b = 1.7, c = 0.6 and d = 1.2, with λ = 0.349.',
+        ],
+        f: 'Clifford: xₙ₊₁ = sin(a·yₙ) + c·cos(a·xₙ)\nClifford: yₙ₊₁ = sin(b·xₙ) + d·cos(b·yₙ)',
+        piece: 'klifordov-veo',
+        caption: 'Cup: Clifford map, a = 1.7, b = 1.7, c = 0.6, d = 1.2, 3,372,754 iterations, λ = 0.349.',
+      },
+      {
+        h: 'Our poster and the code behind it',
+        p: [
+          'Teardrop is this map drawn by a program written in JavaScript, with the constants and iteration count listed above. The shape, the shading and the glow all come from the equations, and the product page lists them with the measurements.',
+          'Other pieces in the attractor series come from differential equations instead of maps, such as the Lorenz and Thomas pieces. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is the Peter de Jong attractor?', a: 'It is a strange attractor made by repeating a two-line map of sines and cosines with four constants a, b, c and d, and plotting every point it visits.' },
+      { q: 'What are the De Jong attractor equations?', a: 'xₙ₊₁ = sin(a·yₙ) − cos(b·xₙ) and yₙ₊₁ = sin(c·xₙ) − cos(d·yₙ). You apply both lines to each point to get the next one.' },
+      { q: 'What is the difference between the De Jong and Clifford attractors?', a: 'The De Jong map has four independent constants inside its sines and cosines and a fixed frame from −2 to 2. The Clifford map reuses a and b in two terms and scales its cosines by c and d.' },
+      { q: 'Which values of a, b, c and d give a good De Jong attractor?', a: 'Values of roughly 1 to 3 in size, with mixed signs, work best, because small values collapse to a point. Check by measuring a positive Lyapunov exponent.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
