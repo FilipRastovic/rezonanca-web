@@ -104,7 +104,15 @@ const MORE = ['spirala', 'oreol', 'mandelbrotov-skup', 'drvo-signala', 'vitica']
   .new i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber, #ffa546); box-shadow: 0 0 10px var(--amber, #ffa546); }
   .new:hover { border-color: var(--cyan); color: var(--cyan); }
   .new span { white-space: nowrap; }
-  @media (max-width: 600px) { .new { max-width: 100%; letter-spacing: 0.08em; padding: 8px 12px; gap: 8px; } .new .n { display: none; } }
+  .grid > * { min-width: 0; } /* a nowrap child must never widen the column past the screen */
+  @media (max-width: 600px) {
+    .new { max-width: 100%; min-width: 0; letter-spacing: 0.06em; padding: 7px 10px; gap: 8px; }
+    .new .n { display: none; }
+    .new span:first-of-type { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .title { font-size: 30px; margin-top: 16px; }
+    .lead { margin-top: 18px; }
+    .actions { margin-top: 26px; gap: 10px; }
+  }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
   /* Collage: side column (tilted framed print + a second room shot) and the big room shot, bottoms aligned. */

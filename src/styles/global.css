@@ -210,6 +210,20 @@ main > section + section, main > section + * section:first-child { border-top: 1
   html { scroll-behavior: auto; }
 }
 
+/* Phone type scale (Filip, 2026-12-04: type was too big on his phone). Mono reads wide, so phones get a
+   size step down everywhere, tighter tracking, and slimmer buttons. */
+@media (max-width: 600px) {
+  :root {
+    --fs-2xs: 10px; --fs-xs: 10.5px; --fs-sm: 12px; --fs-body: 13px; --fs-lead: 13.5px;
+    --fs-name: 13.5px; --fs-h3: 14.5px; --fs-price: 17px;
+    --fs-h2: 21px; --fs-h1: 25px; --fs-display: 28px;
+    --track-label: 0.08em; --track-ui: 0.07em;
+  }
+  body { line-height: 1.65; }
+  .lead { line-height: 1.65; }
+  .btn { padding: 12px 16px; gap: 10px; }
+}
+
 /* Breadcrumbs and labels stay on one line on phones (Filip, 2026-11-15): smaller, tighter, last crumb truncates. */
 @media (max-width: 600px) {
   :root .crumbs.crumbs { flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: 10px; letter-spacing: 0.06em; overflow: hidden; }

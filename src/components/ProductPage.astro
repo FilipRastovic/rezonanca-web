@@ -614,7 +614,7 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
   @media (max-width: 800px) { .promise-in { grid-template-columns: minmax(0, 1fr); } }
   .story { background: var(--bg-0); border-top: 1px solid var(--line); padding: var(--space-md) 0; }
   .story-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 16px var(--gap-col); align-items: baseline; }
-  .story-text { margin: 0; font: 400 clamp(15px, 1.3vw, 18px)/1.75 var(--f-display); color: var(--ice); max-width: 62ch; }
+  .story-text { margin: 0; font: 400 clamp(var(--fs-lead), 1.3vw, 18px)/1.75 var(--f-display); color: var(--ice); max-width: 62ch; }
   @media (max-width: 900px) { .story-in { grid-template-columns: minmax(0, 1fr); } }
   .info { position: sticky; top: var(--stick, 100px); }
   .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
