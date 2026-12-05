@@ -20,3 +20,4 @@
 2026-12-02 | benoit-mandelbrot | Benoit Mandelbrot: Life, IBM and Fractal Geometry | ~940 words | published
 2026-12-03 | flow-field-art | Flow Field Art: Vector Fields, Noise and Particles | ~1,020 words | published
 2026-12-04 | de-jong-attractor | De Jong Attractor: Equations and Parameters | ~950 words | published
+2026-12-05 | physics-posters | Physics Posters: The Real Physics Behind Each | ~1,000 words | published

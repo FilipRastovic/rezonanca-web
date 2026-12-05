@@ -2347,6 +2347,94 @@ export const GUIDES: Guide[] = [
       { q: 'Which values of a, b, c and d give a good De Jong attractor?', a: 'Values of roughly 1 to 3 in size, with mixed signs, work best, because small values collapse to a point. Check by measuring a positive Lyapunov exponent.' },
     ],
   },
+  {
+    slug: 'physics-posters',
+    series: '',
+    shop: ['lorenc', 'chaos-1', 'snop', 'metropola', 'chaos-2', 'dvojstvo'],
+    title: 'Physics Posters: The Real Physics Behind Each',
+    desc: 'Physics posters drawn from real equations: convection, a double pendulum, the 3-sphere and sound. See the physics behind each piece and what the numbers mean.',
+    h1: 'Physics posters: the real physics behind each',
+    kicker: 'Guide // Physics',
+    lead: 'A physics poster can be a diagram, a portrait or a plot of the actual equations, and ours are the third kind: each image is drawn by a program from a law or model of physics. This page goes through four of them, convection, a double pendulum, the 3-sphere and sound, and says what physics sits behind each one.',
+    updated: '2026-12-05',
+    sections: [
+      {
+        h: 'What makes a poster physics',
+        p: [
+          'A physical law is an equation that predicts how something changes. Give the equation a starting state and it says where the system goes next. If a program follows that rule step by step and plots the result, the picture is the system\'s behaviour, not an illustration of it.',
+          'The four pieces below use this idea in four areas: fluid flow, mechanics, quantum theory and acoustics. For each one the numbers shown come from the program that drew it.',
+        ],
+      },
+      {
+        h: 'Convection: the Lorenz equations',
+        p: [
+          'Heat a layer of fluid from below and it starts to circulate: warm fluid rises, cool fluid sinks. The Lorenz equations, published by Edward Lorenz in 1963, reduce this flow to three variables. The variable x is the rate of circulation, y is the temperature difference between rising and sinking fluid, and z is how far the vertical temperature profile departs from a straight line.',
+          'The constant σ is the Prandtl number of the fluid, ρ measures how strongly it is heated, and β is a geometric factor. With σ = 10, ρ = 28 and β = 8/3 the circulation never settles and never repeats, and the path traces the two-winged shape known as the Lorenz attractor. The Lorenz attractor guide covers the three constants in detail.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: Lorenz system, σ = 10, ρ = 28, β = 2.666667, RK4 with dt = 0.004 over 260,000 steps, λ = 0.907.',
+      },
+      {
+        h: 'Chaos is a physical property',
+        p: [
+          'The positive number λ = 0.907 in the caption is a Lyapunov exponent. It says that two nearby states drift apart roughly like e raised to 0.907 times the elapsed time, measured in the same time units as the equations. Weather forecasts have a limited range for the same reason: small errors in the starting state grow exponentially.',
+          'This is why chaos is a statement about physics and not only about pictures. The equations are exact and fully determined, yet long-term prediction fails in practice. The butterfly effect and the double pendulum show the same thing from two directions.',
+        ],
+        f: '|δ(t)| ≈ |δ(0)|·e^(λ·t)',
+      },
+      {
+        h: 'Mechanics: the double pendulum',
+        p: [
+          'A double pendulum is a classic problem in mechanics. Its motion follows from the Lagrangian L = T − V, the kinetic energy minus the potential energy, through the Euler-Lagrange equation for each angle θᵢ. For two equal arms the height of the lower mass is h = −(cos θ₁ + cos θ₂), measured in units of the arm length.',
+          'The equations are solved numerically with the Runge-Kutta method of fourth order (RK4). Our piece Flamingo releases 12,000,000 double pendulums at once, one per pixel, with the starting angles θ₁ from 0.2π to 0.9π and θ₂ from 0.1π to π. After 6 seconds each pixel is coloured by how high its lower arm has swung. The double pendulum guide explains why neighbouring pixels can end up so different.',
+        ],
+        f: 'd/dt ∂L/∂θ̇ᵢ = ∂L/∂θᵢ',
+        piece: 'chaos-1',
+        caption: 'Flamingo: 12,000,000 double pendulums released from rest, one per pixel, coloured after 6 s.',
+      },
+      {
+        h: 'Quantum physics and the 3-sphere',
+        p: [
+          'The Hopf fibration maps the three-sphere S³ onto an ordinary sphere S², and each point of S² is the image of a whole circle. In physics the same map appears in quantum theory: the state of a two-level system is a pair of complex numbers (z₁, z₂) with |z₁|² + |z₂|² = 1, which is a point on S³, and the sphere it maps to is the Bloch sphere of states. Circles in S³ that differ only by an overall phase land on the same point.',
+          'To draw the circles in 3D space, the program uses stereographic projection from the fourth coordinate. Our piece Fiber shows between 100 and 320 of these circles, called fibres, nested on tori. The Hopf fibration guide explains the geometry step by step.',
+        ],
+        f: '(z₁, z₂) ↦ (2z₁z̄₂, |z₁|² − |z₂|²)\np ↦ (x, y, z) / (1 − w)',
+        piece: 'snop',
+        caption: 'Fiber: Hopf fibration S¹ → S³ → S², seed 3, projected from the 3-sphere into 3D.',
+      },
+      {
+        h: 'Acoustics: sound as a spectrogram',
+        p: [
+          'Sound is a pressure wave, and any steady tone is a sum of sine waves. A spectrogram splits a sound into frequency bands and shows how the strength of each band changes over time. The Fourier transform is the tool that does the splitting.',
+          'The piece Metropolis builds a grid of 26 × 26 bands and time slices, which gives 676 towers. The height of each tower comes from a model of sine partials shaped by smooth swells in time, with added noise, and not from a recording. Its tallest peaks are 21 and 11 units high. The sound wave art guide compares waveforms and spectrograms.',
+        ],
+        f: 's(t) = Σₖ aₖ·(½ + ½·sin(2π·fₖ·t + φₖ)) · Σⱼ bⱼ·e^(−((t − cⱼ)/wⱼ)²)',
+        piece: 'metropola',
+        caption: 'Metropolis: 26 × 26 grid, 676 towers, built from sine partials and Gaussian swells.',
+      },
+      {
+        h: 'How to choose between them',
+        p: [
+          'The four pieces suit four kinds of interest. Tightly Woven is for fluid dynamics and weather, Flamingo for classical mechanics, Fiber for quantum theory and geometry, and Metropolis for acoustics and signals. If you want to try the equations before choosing, /play/ lets you move the parameters of a strange attractor and watch the shape change.',
+          'The pieces can also be read as a set: three of them depend on sensitive, nonlinear behaviour, while the Hopf fibration is perfectly regular. That contrast between order and chaos is itself a topic of the chaos theory art guide.',
+        ],
+      },
+      {
+        h: 'Our physics posters',
+        p: [
+          'Every piece on this page is written in JavaScript and drawn by a program from the equations above, and each product page lists the equations and measured numbers. Nothing is traced or retouched afterwards, and the design is original.',
+          'Each poster is made to order, unframed or framed, and ships worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What are physics posters?', a: 'They are posters that show a physical system or law, such as fluid convection, a pendulum, quantum states or sound. Ours are drawn by a program from the real equations.' },
+      { q: 'What physics is behind the Lorenz attractor?', a: 'It comes from a three-variable model of convection in a fluid layer heated from below. The variables describe the circulation speed and two temperature differences.' },
+      { q: 'Why is a double pendulum chaotic?', a: 'Its two joined arms make the equations of motion nonlinear, so two starting angles that differ slightly separate exponentially fast. The motion is exactly determined but cannot be predicted for long.' },
+      { q: 'What does a spectrogram show?', a: 'A spectrogram shows how strong each frequency is at each moment in time. It is made by splitting the sound into short slices and applying the Fourier transform to each.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
