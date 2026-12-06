@@ -2435,6 +2435,100 @@ export const GUIDES: Guide[] = [
       { q: 'What does a spectrogram show?', a: 'A spectrogram shows how strong each frequency is at each moment in time. It is made by splitting the sound into short slices and applying the Fourier transform to each.' },
     ],
   },
+  {
+    slug: 'cyberpunk-wall-art',
+    series: '',
+    shop: ['metropola', 'orbitalni-grad', 'ponoc', 'predajnik', 'galaksija'],
+    title: 'Cyberpunk Wall Art: City Skylines Drawn From Sound',
+    desc: 'Cyberpunk wall art explained: what the style is, why dark grounds and glowing lines suit it, and how city skylines can be drawn from sound with code.',
+    h1: 'Cyberpunk wall art: city skylines drawn from sound',
+    kicker: 'Guide // Cyberpunk',
+    lead: 'Cyberpunk wall art shows a dense, high-tech city, usually lit against a dark sky, in the visual language of science fiction about technology and urban life. This page explains what defines the style, how a skyline can be drawn from a spectrogram instead of a sketch, and how to choose and hang such a piece in a room.',
+    updated: '2026-12-06',
+    sections: [
+      {
+        h: 'What defines the cyberpunk look',
+        p: [
+          'The word cyberpunk was the title of a 1983 short story by Bruce Bethke, and William Gibson\'s novel Neuromancer followed in 1984. Ridley Scott\'s film Blade Runner, from 1982, gave the genre much of its look: tall dense cities, night, and light as the main subject.',
+          'In picture terms that comes down to three things. The ground is dark. The light is concentrated in thin lines and small points. And the city is crowded, so the eye reads many small structures at once instead of one large shape.',
+        ],
+      },
+      {
+        h: 'Why dark grounds make glowing lines work',
+        p: [
+          'On a light background a thin line is just a mark. On a near-black background the same line reads as a source of light, because the contrast is high and the eye has nothing else to compare it with. This is why neon-style art is almost always drawn on dark paper or screens.',
+          'The effect can be measured. Contrast ratio compares the luminance of the lighter colour with the darker one, and a very dark ground pushes this ratio up even for a modest line colour.',
+        ],
+        f: 'contrast = (L₁ + 0.05) / (L₂ + 0.05)',
+      },
+      {
+        h: 'A skyline from a spectrogram',
+        p: [
+          'A spectrogram lays a sound out on a grid: one axis is frequency band, the other is time slice, and the strength of each cell is how much of that frequency is playing then. Draw the strength as height and every cell becomes a tower. The sound wave art guide explains spectrograms and the Fourier transform in detail.',
+          'The result looks like a city for a simple reason: strengths vary smoothly in places and sharply in others, as building heights do. Our Metropolis poster is a 26 × 26 grid, 676 towers, in a cyan palette. Its tallest peaks are 21 and 11 units high, and the mean height is only 0.111, so a few skyscrapers stand over a low, even city.',
+        ],
+        f: 'H(i, j) = (0.75·s(i/G)·s(j/G) + 0.25·n(i, j))^2.1 · c(i, j)',
+        piece: 'metropola',
+        caption: 'Metropolis: 26 × 26 grid, 676 towers, tallest peaks 21 and 11, mean height 0.111.',
+      },
+      {
+        h: 'The sound behind the signal',
+        p: [
+          'The strength s(t) is not a recording. It is written as a sum of sine partials, each shaped by smooth swells in time, which are Gaussian bumps. Because the partials have different frequencies, their peaks fall in different places, and the product across the two axes gives the clusters of tall towers.',
+          'The exponent 2.1 in the height formula stretches the range: small values shrink and large values stand out, which is what makes a few towers dominate the skyline instead of every building being similar.',
+        ],
+        f: 's(t) = Σₖ aₖ·(½ + ½·sin(2π·fₖ·t + φₖ)) · Σⱼ bⱼ·e^(−((t − cⱼ)/wⱼ)²)',
+      },
+      {
+        h: 'A city in orbit and a city at night',
+        p: [
+          'The same idea works on other layouts. Orbital City swaps the square grid for a ring: height depends on the angle α around the ring and on the distance r from the centre, with a Gaussian band centred at r = 0.62 and a width of 0.16. That leaves a quiet plaza in the middle and the towers in a circle around it. It has 716 towers on a 30 × 30 grid, and its tallest peaks are 15 and 14.',
+          'Midnight goes the other way and packs the city. It uses a 44 × 44 grid, 1,936 towers, and a mean height of 0.031, so it is a field of very small buildings with only a few tall ones, tallest 26 and 10.',
+        ],
+        f: 'H(r, α) = s(α)^1.5 · e^(−((r − 0.62)/0.16)²) + 0.12·n',
+        piece: 'orbitalni-grad',
+        caption: 'Orbital City: 30 × 30 grid, 716 towers, tallest peaks 15 and 14.',
+      },
+      {
+        h: 'Dense city, small buildings',
+        p: [
+          'More towers means each one is smaller on the print, and the picture shifts from a few landmarks to a texture. Midnight is the dense end of the series. At 1,936 towers it asks to be looked at closely, and it reads differently from across a room than from a metre away.',
+        ],
+        piece: 'ponoc',
+        caption: 'Midnight: 44 × 44 grid, 1,936 towers, tallest peaks 26 and 10, mean height 0.031.',
+      },
+      {
+        h: 'Beyond cities: structures built from rules',
+        p: [
+          'Not every cyberpunk image is a skyline. Antennas, relays and grids of light belong to the same visual world. Our Transmitter poster is built from a grammar, a small set of rewrite rules. A spoke places a box and then continues, most of the time with a small turn and a slightly larger scale, and sometimes it splits in two or ends in a node with arcs.',
+          'The piece has 170 rays from one core and 6,705 primitives, of which 6,509 are boxes and 196 are nodes. The Galaxy piece uses the same grammar with 120 rays and a curl of 3.4, so the rays bend into a spiral. The recursion and fractal guides cover how a few rules can give this much detail.',
+        ],
+        f: 'spoke → box · spoke(x + 2, rz ± 1.2°, s × 1.045)   p = 84%',
+        piece: 'predajnik',
+        caption: 'Transmitter: 170 rays from one core, 6,705 primitives (6,509 boxes, 196 nodes).',
+      },
+      {
+        h: 'How to style a room with cyberpunk art',
+        p: [
+          'Because the pieces are dark with thin bright lines, they work best on a wall with some distance from strong light, such as a desk area, a hallway or a room lit mostly in the evening. A plain wall in a neutral colour lets the print carry the colour. If you want to try how a shape reacts to its parameters before you choose, /play/ lets you change a strange attractor live.',
+          'A single large piece reads as a window onto a city, while two or three smaller ones in a row read as a skyline of their own. Matching the colour of the palette to a lamp or a screen nearby ties the print to the room.',
+        ],
+      },
+      {
+        h: 'Our cyberpunk wall art',
+        p: [
+          'Every piece on this page is written in JavaScript and drawn by a program from the equations shown, and each product page lists the exact numbers behind it. Nothing is traced or retouched afterwards, and the design is original.',
+          'Each poster is made to order, unframed or framed, and ships worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is cyberpunk wall art?', a: 'It is art in the style of cyberpunk science fiction: dense futuristic cities, night scenes and thin bright lines on a dark ground. It can be painted, rendered or drawn by a program.' },
+      { q: 'How can a city be drawn from sound?', a: 'A spectrogram gives a strength for every frequency band and time slice. Using that strength as a height turns each cell of the grid into a tower, and the grid becomes a skyline.' },
+      { q: 'Where does the word cyberpunk come from?', a: 'It was the title of a 1983 short story by Bruce Bethke. The term then spread to the genre of science fiction that includes William Gibson\'s 1984 novel Neuromancer.' },
+      { q: 'Which wall suits dark art prints best?', a: 'A wall away from direct, strong light works well, because glare reduces the contrast of a dark print. A plain, neutral wall lets the glowing lines carry the colour.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
