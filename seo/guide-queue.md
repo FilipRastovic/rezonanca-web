@@ -29,7 +29,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] de-jong-attractor | peter de jong attractor, de jong attractor | de-zong, klifordov-veo | the map, parameters, how it differs from Clifford - DONE 2026-12-04 https://rezonanca.art/guide/de-jong-attractor/
 - [x] physics-posters | physics poster (Etsy), physics wall art, physics art | lorenc, chaos-1, snop, metropola | real physics behind each: convection, pendulum, 3-sphere, sound - DONE 2026-12-05 https://rezonanca.art/guide/physics-posters/
 - [x] cyberpunk-wall-art | cyberpunk art, cyberpunk city (Etsy), cyberpunk wall art | metropola, orbitalni-grad, ponoc, predajnik, galaksija | neon on dark, city skylines from spectrograms; how to style a room - DONE 2026-12-06 https://rezonanca.art/guide/cyberpunk-wall-art/
-- [ ] butterfly-effect | butterfly effect, butterfly effect meaning, butterfly effect chaos | lorenc, chaos-2 | Lorenz 1972 talk, sensitivity, Lyapunov in plain words, misconceptions
+- [x] butterfly-effect | butterfly effect, butterfly effect meaning, butterfly effect chaos | lorenc, chaos-2 | Lorenz 1972 talk, sensitivity, Lyapunov in plain words, misconceptions - DONE 2026-12-07 https://rezonanca.art/guide/butterfly-effect/
 - [ ] aizawa-attractor | aizawa attractor, aizawa attractor equations | aizava | the six parameters, sphere-with-tube shape
 - [ ] math-wall-art | math wall art, math poster (Etsy), math art print (Etsy) | brot (mandelbrotov-skup), lorenc, snop, perje | choosing maths art for a home or office: which kinds, sizes, colours
 - [ ] recursive-art | recursive art (Etsy), recursion art, L-system | drvo-signala, predajnik, galaksija | Lindenmayer rules, recursion explained with one rule; series structure

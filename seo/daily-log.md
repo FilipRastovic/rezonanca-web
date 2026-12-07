@@ -22,3 +22,4 @@
 2026-12-04 | de-jong-attractor | De Jong Attractor: Equations and Parameters | ~950 words | published
 2026-12-05 | physics-posters | Physics Posters: The Real Physics Behind Each | ~1,000 words | published
 2026-12-06 | cyberpunk-wall-art | Cyberpunk Wall Art: City Skylines Drawn From Sound | ~1,090 words | published
+2026-12-07 | butterfly-effect | Butterfly Effect: Meaning, Maths and Chaos | ~1,060 words | published

@@ -2529,6 +2529,89 @@ export const GUIDES: Guide[] = [
       { q: 'Which wall suits dark art prints best?', a: 'A wall away from direct, strong light works well, because glare reduces the contrast of a dark print. A plain, neutral wall lets the glowing lines carry the colour.' },
     ],
   },
+  {
+    slug: 'butterfly-effect',
+    series: '',
+    shop: ['lorenc', 'chaos-2', 'chaos-1', 'chaos-3', 'halvorsen', 'tomas'],
+    title: 'Butterfly Effect: Meaning, Maths and Chaos',
+    desc: 'The butterfly effect means a tiny change at the start can grow into a large difference later. See the maths, the Lyapunov exponent and common myths.',
+    h1: 'Butterfly effect: meaning, maths and chaos',
+    kicker: 'Guide // Chaos theory',
+    lead: 'The butterfly effect is the idea that a very small change in the starting state of a system can grow into a large difference in its later behaviour. This page explains where the phrase comes from, what the maths behind it says, how the Lyapunov exponent measures it, and which common ideas about it are wrong.',
+    updated: '2026-12-07',
+    sections: [
+      {
+        h: 'What the phrase means',
+        p: [
+          'In everyday speech the phrase is used for any small event with a big result. In maths and physics it has a narrower meaning: a system is sensitive to its starting state if two runs that begin almost the same drift far apart as time passes. The technical name is sensitive dependence on initial conditions.',
+          'The phrase goes back to Edward Lorenz, a meteorologist, who gave a talk in 1972 to the American Association for the Advancement of Science. Its title asked whether the flap of a butterfly\'s wings in one place could set off a tornado somewhere else. The question was a way of making a point about weather models, and it was not a claim that a butterfly causes a storm.',
+        ],
+      },
+      {
+        h: 'Where it came from: Lorenz\'s convection model',
+        p: [
+          'The result behind the talk is from Lorenz\'s 1963 paper "Deterministic Nonperiodic Flow". He reduced the flow of a fluid layer heated from below to three equations for three variables. The word deterministic matters: nothing in the equations is random, and the same start always gives the same path.',
+          'Even so, Lorenz found that two starts that differ by a tiny amount give paths that agree at first and then separate completely. The full line-by-line reading of the equations is in the guide to the Lorenz attractor.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system with σ = 10, ρ = 28, β = 2.666667, RK4 with dt = 0.004 over 260,000 steps, λ = 0.907.',
+      },
+      {
+        h: 'Sensitive dependence in one line',
+        p: [
+          'Let δ₀ be the distance between two starting states, and δ(t) the distance between the two paths after time t. In a chaotic system the distance does not grow in proportion to time. It grows exponentially, at least until it reaches the size of the whole attractor.',
+          'Exponential growth is what makes the effect so strong. A distance that doubles every fixed interval of time becomes a thousand times larger after ten doublings, and a million times larger after twenty.',
+        ],
+        f: '|δ(t)| ≈ |δ₀|·e^(λt)',
+      },
+      {
+        h: 'The Lyapunov exponent in plain words',
+        p: [
+          'The number λ in that line is the largest Lyapunov exponent. It is the average rate, per unit of time, at which nearby paths separate on a logarithmic scale. If λ is positive, nearby paths separate exponentially and the system is chaotic. If λ is zero or negative, they stay together or come closer.',
+          'Our program estimates λ while it draws the Lorenz piece, and reports 0.907 in the time units of the equations. Doubling a gap takes ln 2 divided by λ, which is about 0.76 time units. After 10 time units a gap has grown by a factor of e^9.07, about 8,700, so a start that was right to six decimal places has lost most of its accuracy.',
+        ],
+        f: 'λ = lim (1/t) · ln( |δ(t)| / |δ₀| )',
+      },
+      {
+        h: 'Seeing it in a double pendulum',
+        p: [
+          'A double pendulum, one arm hanging from the end of another, shows the effect in a mechanical system. Release it from two angles that differ by a hair and the arms swing in step for a moment, then go to completely different places. The double pendulum guide gives the equations of motion.',
+          'The piece Watercolor turns this into a picture. It releases 12,000,000 pendulums at once, one per pixel, with the starting angle θ₁ from 0 to π and θ₂ from 0 to 1.3π. After 6 seconds each pixel is coloured by where its pendulum is. Where the colour changes smoothly, nearby starts end up nearby. Where the image breaks into folds, tiny differences in the start have been stretched into large ones.',
+        ],
+        piece: 'chaos-2',
+        caption: 'Watercolor: 12,000,000 double pendulums, one per pixel, start θ₁ from 0 to π, θ₂ from 0 to 1.3π, time 6 s, RK4.',
+      },
+      {
+        h: 'Why forecasts have a limit',
+        p: [
+          'Weather models start from measurements, and measurements always have some error. If a forecast is useful only while the error stays below a tolerance Δ, then the useful time is set by how long the starting error δ₀ takes to grow to Δ.',
+          'That time depends on δ₀ only through a logarithm. With λ = 0.907, making the starting measurement a thousand times more accurate adds only ln(1000) / 0.907, about 7.6 time units, to the useful range. This is why better instruments extend forecasts by days and not by months.',
+        ],
+        f: 't ≈ (1/λ) · ln( Δ / δ₀ )',
+      },
+      {
+        h: 'Common misunderstandings',
+        p: [
+          'First, the effect is not randomness. The equations are exact, and a computer run twice from the same digits gives the same result. What fails is long-term prediction from imperfect knowledge of the start.',
+          'Second, it does not say that a butterfly causes a tornado. It says that a model cannot tell, from a slightly wrong start, which of many futures will happen. Third, chaotic does not mean shapeless. Paths of the Lorenz system are unpredictable in detail yet always stay on the same two-winged attractor, so the overall pattern is stable. The chaos theory art guide shows how that mix of order and unpredictability looks in a picture, and the strange attractor guide explains the shapes.',
+        ],
+      },
+      {
+        h: 'Our butterfly effect posters',
+        p: [
+          'Two of our series draw the effect directly. The Lorenz piece plots the path of the convection equations, and the pendulum series plots millions of starting angles at once. Each product page lists the equations and the measured numbers, and you can change an attractor\'s parameters live in /play/.',
+          'Every piece is written in JavaScript and drawn by a program, and the design is original. Each poster is made to order, unframed or framed, and ships worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is the butterfly effect in simple words?', a: 'It is the idea that a tiny difference at the start of a chaotic process can grow into a large difference later. The system follows exact rules, but small errors in the starting state are stretched exponentially.' },
+      { q: 'Who discovered it?', a: 'The meteorologist Edward Lorenz found the behaviour in a simple weather model in the early 1960s. The phrase itself comes from his 1972 talk.' },
+      { q: 'Is chaos the same as randomness?', a: 'No. A chaotic system has no random input, and the same start always gives the same result. It looks random because tiny changes in the start lead to very different paths.' },
+      { q: 'What is the Lyapunov exponent?', a: 'It is the average exponential rate at which two nearby paths separate. A positive value means the system is chaotic, and a larger value means predictions fail sooner.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
