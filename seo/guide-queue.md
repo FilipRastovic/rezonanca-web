@@ -30,7 +30,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] physics-posters | physics poster (Etsy), physics wall art, physics art | lorenc, chaos-1, snop, metropola | real physics behind each: convection, pendulum, 3-sphere, sound - DONE 2026-12-05 https://rezonanca.art/guide/physics-posters/
 - [x] cyberpunk-wall-art | cyberpunk art, cyberpunk city (Etsy), cyberpunk wall art | metropola, orbitalni-grad, ponoc, predajnik, galaksija | neon on dark, city skylines from spectrograms; how to style a room - DONE 2026-12-06 https://rezonanca.art/guide/cyberpunk-wall-art/
 - [x] butterfly-effect | butterfly effect, butterfly effect meaning, butterfly effect chaos | lorenc, chaos-2 | Lorenz 1972 talk, sensitivity, Lyapunov in plain words, misconceptions - DONE 2026-12-07 https://rezonanca.art/guide/butterfly-effect/
-- [ ] aizawa-attractor | aizawa attractor, aizawa attractor equations | aizava | the six parameters, sphere-with-tube shape
+- [x] aizawa-attractor | aizawa attractor, aizawa attractor equations | aizava | the six parameters, sphere-with-tube shape - DONE 2026-12-08 https://rezonanca.art/guide/aizawa-attractor/
 - [ ] math-wall-art | math wall art, math poster (Etsy), math art print (Etsy) | brot (mandelbrotov-skup), lorenc, snop, perje | choosing maths art for a home or office: which kinds, sizes, colours
 - [ ] recursive-art | recursive art (Etsy), recursion art, L-system | drvo-signala, predajnik, galaksija | Lindenmayer rules, recursion explained with one rule; series structure
 - [ ] abstract-line-art | abstract line art (Etsy), line art poster (Etsy), abstract line art print | aurora, dvostruka-spirala, beskonacnost, horizont | lines from equations, why thin lines read as light

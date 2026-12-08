@@ -2612,6 +2612,89 @@ export const GUIDES: Guide[] = [
       { q: 'What is the Lyapunov exponent?', a: 'It is the average exponential rate at which two nearby paths separate. A positive value means the system is chaotic, and a larger value means predictions fail sooner.' },
     ],
   },
+  {
+    slug: 'aizawa-attractor',
+    series: '',
+    shop: ['aizava', 'lorenc', 'tomas', 'halvorsen', 'resler', 'sprot'],
+    title: 'Aizawa Attractor: Equations and Parameters',
+    desc: 'The Aizawa attractor is a three-equation flow with six parameters. See the equations, what a to f do, the spin in x and y and the sphere-with-tube shape.',
+    h1: 'Aizawa attractor: equations and parameters',
+    kicker: 'Guide // Strange attractors',
+    lead: 'The Aizawa attractor is a strange attractor defined by three differential equations and six parameters, a, b, c, d, e and f, whose path winds over a sphere-like surface with a tube running through its middle. This page writes out the equations, splits them into a spin and a height, explains what each parameter does and shows the numbers behind our poster.',
+    updated: '2026-12-08',
+    sections: [
+      {
+        h: 'The three equations',
+        p: [
+          'The system follows a point (x, y, z) through space. At every position the equations give the velocity of the point, and a program steps the point forward in small increments of time. Plotting the whole path draws the attractor.',
+          'The first two equations look alike. They mix x and y with a factor that depends on the height z. The third equation sets how z changes and is the longest of the three, with a cubic term and terms that couple z to the distance from the vertical axis.',
+        ],
+        f: 'dx/dt = (z − b)x − dy\ndy/dt = dx + (z − b)y\ndz/dt = c + az − z³/3 − (x² + y²)(1 + ez) + fzx³',
+      },
+      {
+        h: 'A spin around the vertical axis',
+        p: [
+          'Look at x and y alone. The terms −dy and +dx are a rotation: they turn the point around the z axis at a constant angular speed d. The terms (z − b)x and (z − b)y are a scaling of the same two coordinates, either outward or inward.',
+          'In polar form, with r the distance from the z axis and θ the angle, the two equations become simple. The angle grows at the steady rate d, and the radius changes at a rate set by z − b. So the path always circles the axis, and the height decides whether the circle grows or shrinks.',
+        ],
+        f: 'dr/dt = (z − b)·r\ndθ/dt = d',
+      },
+      {
+        h: 'What the parameter b does',
+        p: [
+          'The parameter b is a threshold for the height. When z is above b, the radius grows and the point spirals outward. When z is below b, the radius shrinks and the point spirals inward toward the axis.',
+          'This is the mechanism that builds the shape. The point rises and spreads out over a wide surface, then falls and is drawn back toward the middle, where the tube is. The shape of the path comes from these two phases alternating, and the third equation controls when the change happens.',
+        ],
+      },
+      {
+        h: 'What the height equation does',
+        p: [
+          'The equation for z has a polynomial part, c + az − z³/3, which on its own pushes z toward a balance between the linear growth a·z and the cubic limit. The cubic term keeps z from running away: for large z it is negative and strong.',
+          'The remaining terms depend on r², since x² + y² is the squared distance from the axis. The term −r²(1 + ez) pulls z down when the point is far from the axis, so a wide orbit lowers the height, which then shrinks the radius through z − b. The last term, f·z·x³, is not symmetric around the axis, so it breaks the pure rotation and makes the surface uneven.',
+        ],
+        f: 'dz/dt = c + az − z³/3 − r²(1 + ez) + f·z·x³',
+      },
+      {
+        h: 'The six parameters in one place',
+        p: [
+          'Our Aizawa piece uses a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25 and f = 0.1. Of these, d is the easiest to read: the point turns by 3.5 radians per unit of time, so one full turn takes 2π / 3.5, about 1.8 time units.',
+          'The others act together and are best learned by experiment. Changing b moves the height at which the orbit switches from growing to shrinking. Changing c shifts the balance of the z equation up or down. The values of e and f are small, and they tune the coupling and the asymmetry. The /play/ page lets you move the sliders of attractors and watch the picture change.',
+        ],
+        f: 'a = 0.95   b = 0.7   c = 0.6\nd = 3.5   e = 0.25   f = 0.1',
+      },
+      {
+        h: 'How the path is computed',
+        p: [
+          'The equations cannot be solved with a formula, so the program integrates them numerically. For this piece it uses the fourth-order Runge-Kutta method, RK4, with a time step of 0.006, over 300,000 steps from the start (1.204, 0.204, 0.099). That is a total time of 1,800 units, or about 1,000 turns around the axis.',
+          'RK4 takes four slope measurements per step and combines them, which keeps the path accurate over many turns. A cruder method would drift off the true attractor. The Lorenz attractor guide describes the same idea for another system.',
+        ],
+        f: 'x(t + Δt) = x(t) + (Δt/6)·(k₁ + 2k₂ + 2k₃ + k₄)',
+      },
+      {
+        h: 'Is it really chaotic?',
+        p: [
+          'Our program measures the Lyapunov exponent while it draws. For the Aizawa piece it is λ = 0.088. A positive value means two paths that start close together separate exponentially, so the motion is chaotic. The strange attractor guide and the butterfly effect guide explain what that means in practice.',
+          'The value is small compared with the Lorenz piece, which has λ = 0.907. A gap between two Aizawa paths doubles in about ln 2 / 0.088, or 7.9 time units, which is several turns around the axis. The motion looks smooth and regular for a while, which fits the calm look of the shape.',
+        ],
+        f: 'λ = 0.088   ⇒   doubling time ≈ ln 2 / λ ≈ 7.9',
+        piece: 'aizava',
+        caption: 'Whirlwind: the Aizawa system with a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25, f = 0.1, RK4 with dt = 0.006 over 300,000 steps, λ = 0.088.',
+      },
+      {
+        h: 'Our poster and the code behind it',
+        p: [
+          'Whirlwind is the Aizawa system drawn by a program written in JavaScript, using exactly the parameters and the integrator listed above. The view angles are 85.1°, −13.5° and 0.2°, and the path covers 30.3 percent of the image area. Everything else, shading and glow included, comes from the path.',
+          'The attractor series also has the Lorenz, Thomas, Halvorsen and Rössler pieces, each from its own equations. The product page lists the numbers for every piece. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What are the Aizawa attractor equations?', a: 'They are dx/dt = (z − b)x − dy, dy/dt = dx + (z − b)y and dz/dt = c + az − z³/3 − (x² + y²)(1 + ez) + fzx³, with six parameters a to f.' },
+      { q: 'What shape does it have?', a: 'The path winds around the vertical axis over a surface like a sphere, with a narrow tube along the axis through the middle.' },
+      { q: 'Which parameter values give the usual picture?', a: 'A common set is a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25 and f = 0.1, which is the set used for our Whirlwind piece.' },
+      { q: 'Is the system chaotic?', a: 'Yes for these values: the measured Lyapunov exponent is 0.088, which is positive, so nearby paths separate exponentially, though slowly.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
