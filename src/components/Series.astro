@@ -1,9 +1,9 @@
 ---
 import ProductCard from './ProductCard.astro';
 import SeriesHeader from './SeriesHeader.astro';
-import { SERIES, homePicks, LATEST, SECOND } from '../data/products.js';
-// Home order: newest collection, then the second highlight, then the rest in SERIES order.
-const LEAD = [LATEST?.key, SECOND].filter(Boolean);
+import { SERIES, homePicks, LATEST, SECOND, BESTSELLERS, findProduct } from '../data/products.js';
+// Home order: newest collection, then the second highlight, then series with a bestseller, then the rest in SERIES order.
+const LEAD = [...new Set([LATEST?.key, SECOND, ...BESTSELLERS.map((x) => findProduct(x)?.style)].filter(Boolean))];
 const ORDER = [...LEAD.map((k) => SERIES.find((x) => x.key === k)!).filter(Boolean), ...SERIES.filter((x) => !LEAD.includes(x.key))];
 import { GROUPS } from '../data/groups';
 import { SHOP } from '../config';

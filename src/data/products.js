@@ -463,8 +463,13 @@ const ORDER = {
 };
 // Which 4 pieces the homepage shows per series (default: the first 4).
 const HOME_PICKS = {
-  mandelbrot: ['vitica', 'dolina-morskih-konjica', 'spirala', 'morska-zvezda'],
+  mandelbrot: ['dolina-morskih-konjica', 'vitica', 'spirala', 'morska-zvezda'],
 };
+// Pieces that have sold (Filip 2026-12-08: first website sale): a Bestseller tag on the card, first in their series on
+// the homepage and on /collection/, and their series moves up on the homepage right after LATEST and SECOND.
+export const BESTSELLERS = ['dolina-morskih-konjica'];
+// /collection/ all-works view shows this many per series until a filter is used or "Show all" is pressed (Filip 2026-12-08).
+export const COLLECTION_PER_SERIES = 2;
 
 export const productsBySeries = (key) => {
   const list = PRODUCTS.filter((x) => x.style === key);

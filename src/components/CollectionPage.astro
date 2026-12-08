@@ -4,7 +4,7 @@ import ProductCard from './ProductCard.astro';
 import SeriesHeader from './SeriesHeader.astro';
 import SeriesMath from './SeriesMath.astro';
 import History from './History.astro';
-import { SERIES, PRODUCTS, productsBySeries, LATEST } from '../data/products.js';
+import { SERIES, PRODUCTS, productsBySeries, homePicks, LATEST, COLLECTION_PER_SERIES } from '../data/products.js';
 import { guideFor, GUIDES } from '../data/guides';
 import { groupFor, groupsWith } from '../data/groups';
 import { T, counts, homeHref, collectionHref, guideHref, productHref, seriesShort, type Lang } from '../i18n';
@@ -33,11 +33,12 @@ if (group) jsonLd.push({
 // All-works view: one flat grid, series interleaved so the first rows show the range.
 const FEATURED = ['attractor', 'mandelbrot', 'flame', 'structure', 'flux', 'orbit', 'city', 'ridges', 'hopf', 'chaos', 'inversion', 'mandelbox', 'attractor3d', 'object'];
 const lists = FEATURED.map((k) => productsBySeries(k));
-const flat: any[] = [];
-// The newest collection (LATEST) leads the grid as a block; the rest stays interleaved.
-if (LATEST) flat.push(...productsBySeries(LATEST.key));
-const restLists = LATEST ? lists.filter((_, i) => FEATURED[i] !== LATEST.key) : lists;
-for (let i = 0; flat.length < PRODUCTS.length; i++) for (const l of restLists) if (l[i]) flat.push(l[i]);
+// Default view: COLLECTION_PER_SERIES pieces per series (the homepage picks, so bestsellers lead), newest collection
+// first, then the rest interleaved behind them; those stay hidden until a filter is used or "Show all" is pressed.
+const order = LATEST ? [LATEST.key, ...FEATURED.filter((k) => k !== LATEST.key)] : FEATURED;
+const top = order.flatMap((k) => homePicks(k).slice(0, COLLECTION_PER_SERIES));
+const flat: any[] = [...top];
+for (let i = 0; flat.length < PRODUCTS.length; i++) for (const l of lists) if (l[i] && !flat.includes(l[i])) flat.push(l[i]);
 const PALETTES = ['cyan', 'ice', 'violet', 'aurora', 'ember', 'gold', 'red'] as const;
 const f = t.collection.filter;
 // Pink colourway cards: hidden until the Розе colour filter is on.
@@ -117,10 +118,10 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
         </form>
       </details>
       <div class="results">
-        <p class="count mono"><span id="shown">{PRODUCTS.length}</span> {t.collection.count}</p>
+        <p class="count mono"><span id="shown">{top.length}</span> {t.collection.count}</p>
         <div class="grid" id="works">
           {flat.map((p, i) => (
-            <div class="item" data-series={SERIES.find((s) => s.key === p.style)!.slug} data-si={SERIES.findIndex((s) => s.key === p.style)} data-palette={p.palette} data-name={p.name[lang]} data-i={i}>
+            <div class="item" hidden={i >= top.length} data-top={i < top.length ? '' : undefined} data-series={SERIES.find((s) => s.key === p.style)!.slug} data-si={SERIES.findIndex((s) => s.key === p.style)} data-palette={p.palette} data-name={p.name[lang]} data-i={i}>
               <ProductCard product={p} lang={lang} eager={i < 6} delay={(i % 3) * 90} />
             </div>
           ))}
@@ -131,6 +132,7 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
           ))}
         </div>
         <p class="empty" id="empty" hidden>{f.empty}</p>
+        <div class="showall"><button type="button" class="btn" id="showall" hidden>Show all {PRODUCTS.length} works <span class="arrow">→</span></button></div>
       </div>
     </div>
   </section>
@@ -185,10 +187,12 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
       const fd = new FormData(form);
       const ser = fd.getAll('serija'), pal = fd.getAll('boja'), sort = String(fd.get('sort') || 'featured');
       let n = 0;
+      // No filter and not expanded: only the first pieces of each series.
+      const brief = !ser.length && !pal.length && !expanded;
       for (const it of items) {
         // No colour chosen: originals only. Розе adds the pink versions; other colours match originals by palette.
         const colourOk = pal.length ? pal.includes(it.dataset.palette!) : !it.dataset.tone;
-        const ok = (!ser.length || ser.includes(it.dataset.series!)) && colourOk;
+        const ok = (!ser.length || ser.includes(it.dataset.series!)) && colourOk && (!brief || it.dataset.top !== undefined);
         it.hidden = !ok; if (ok) n++;
       }
       const key = (it: HTMLElement) => +it.dataset.i!;
@@ -197,13 +201,18 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
       grid.append(...sorted);
       document.getElementById('shown')!.textContent = String(n);
       document.getElementById('empty')!.hidden = n > 0;
+      showAll.hidden = !brief;
       const active = ser.length + pal.length;
       document.getElementById('fcount')!.textContent = active ? String(active) : '';
       const u = new URLSearchParams();
       ser.forEach((v) => u.append('serija', String(v))); pal.forEach((v) => u.append('boja', String(v)));
       if (sort !== 'featured') u.set('sort', sort);
+      if (expanded) u.set('all', '1');
       history.replaceState(null, '', location.pathname + (u.size ? `?${u}` : ''));
     };
+    let expanded = q.has('all');
+    const showAll = document.getElementById('showall') as HTMLButtonElement;
+    showAll.addEventListener('click', () => { expanded = true; apply(); });
     form.addEventListener('change', apply);
     form.addEventListener('reset', () => setTimeout(apply));
     apply();
@@ -299,6 +308,8 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
   .clear:hover { color: var(--cyan); }
   .count { margin-bottom: 18px; font-size: var(--fs-2xs); letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--muted); text-align: right; }
   .empty { padding: 40px 0; color: var(--muted); }
+  .showall { display: flex; justify-content: center; margin-top: var(--space-md); }
+  .showall .btn[hidden] { display: none; }
   @media (max-width: 600px) {
     .desc:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
     .desc:not(.open) .lead + .lead { display: none; }
