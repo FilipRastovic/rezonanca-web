@@ -1,6 +1,6 @@
 ---
 import { T, collectionHref, productHref, type Lang } from '../i18n';
-import { findProduct, productsBySeries, LATEST, SECOND } from '../data/products.js';
+import { findProduct, productsBySeries, LATEST, SECOND, BESTSELLERS } from '../data/products.js';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang].hero;
@@ -11,8 +11,10 @@ const t = T[lang].hero;
 // other series, so the three pictures on screen are always three different collections (Filip, 2026-12-03).
 const L = LATEST ? LATEST.pieces : null;
 const pick = (i: number) => L![i % L!.length];
-const notLatest = (slug: string) => ![LATEST?.key, SECOND].includes(findProduct(slug).style);
-const SHOW = L ? [0, 1, 2, 3].map((i) => ({ ...findProduct(pick(i)), shot: i ? '-2' : '' }))
+// A bestseller (Filip 2026-12-08: Seahorse Valley) opens the big room shot, then the newest collection follows.
+const BEST = BESTSELLERS.map(findProduct).filter(Boolean);
+const notLatest = (slug: string) => ![LATEST?.key, SECOND, ...BEST.map((b) => b.style)].includes(findProduct(slug).style);
+const SHOW = L ? [...BEST.map((b) => ({ ...b, shot: '', best: true })), ...[0, 1, 2, 3].map((i) => ({ ...findProduct(pick(i)), shot: i ? '-2' : '' }))].slice(0, 4)
   : ([['halvorsen', ''], ['dolina-morskih-konjica', '-2'], ['lorenc', '-2'], ['aizava', '-2']] as const).map(([s, n]) => ({ ...findProduct(s), shot: n }));
 // Tilted framed print: the second highlight (SECOND, e.g. Diskont) if set, else its own pieces (two pink colourways for variety); [slug, poster key]. Same index in TILT and
 // MORE = on screen together, so the two lists never share a series at the same index.
@@ -58,7 +60,7 @@ const MORE = ['spirala', 'oreol', 'mandelbrotov-skup', 'drvo-signala', 'vitica']
           ))}
         </a>
         <figcaption class="caps">
-          {SHOW.map((p, i) => <p style={`--i:${i}`}><b>{p.name[lang]}</b> <span>{t.framed}</span></p>)}
+          {SHOW.map((p: any, i) => <p style={`--i:${i}`}><b>{p.name[lang]}</b> {p.best && <em class="best">Bestseller</em>} <span>{t.framed}</span></p>)}
         </figcaption>
       </figure>
     </div>
@@ -138,6 +140,7 @@ const MORE = ['spirala', 'oreol', 'mandelbrotov-skup', 'drvo-signala', 'vitica']
   .caps p { position: absolute; inset: 0 0 auto 0; margin: 0; opacity: 0; animation: show var(--cycle) infinite; animation-delay: calc(var(--i) * 5s - 0.01s); }
   .caps p:first-child { opacity: 1; }
   .caps b { color: var(--ice); font-weight: 700; margin-right: 10px; }
+  .caps .best { font-style: normal; margin-right: 10px; padding: 2px 6px; color: var(--bg-0); background: var(--amber, #ffa546); }
   .caps b::before { content: '> '; color: var(--amber); }
   .caps p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 600px) { .caps span { display: none; } }
