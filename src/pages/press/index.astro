@@ -9,7 +9,7 @@ const site = Astro.site!;
 const n = PRODUCTS.length;
 const s = SERIES.length;
 const min = PRICES.print['30x40'];
-const max = PRICES.framed['45x60'];
+const max = PRICES.framed['60x80'];
 
 const WORKS = [
   { file: '01-rezonanca-waves-strange-attractor', name: 'Waves', sys: 'Halvorsen attractor', line: 'Three wings folded around each other, a symmetry breaking in every instant.', url: '/poster/halvorsen-attractor/' },
@@ -39,10 +39,10 @@ const FACTS: [string, string][] = [
   ['Works', `${n} in ${s} series`],
   ['Series', SERIES.map((x) => seriesShort('en', x.key)).join(', ')],
   ['Colourways', 'Original, Rose, Ink (black on white)'],
-  ['Sizes', '30 x 40 cm and 45 x 60 cm'],
+  ['Sizes', '30 x 40, 45 x 60 and 60 x 80 cm'],
   ['Formats', 'unframed print, or framed ready to hang in black or natural wood'],
   ['Paper', 'fine art matte, 300 DPI'],
-  ['Prices', `from EUR ${min} (print 30 x 40) to EUR ${max} (framed 45 x 60), free shipping`],
+  ['Prices', `from EUR ${min} (print 30 x 40) to EUR ${max} (framed 60 x 80), free shipping`],
   ['Shipping', 'made to order, ships worldwide'],
 ];
 const ZIP = '/press/rezonanca-press-kit.zip';

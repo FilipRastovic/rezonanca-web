@@ -178,7 +178,7 @@ const en: typeof sr = {
     from: 'from',
     items: {
       print: { t: 'Unframed print', d: 'Pure form. Fine art matte paper, made to order.', spec: ['Fine art matte paper, 200 gsm, 300 DPI', 'Packed to arrive flawless', 'Ready for your frame'] },
-      framed: { t: 'Framed print', d: 'Ready for the wall the day it arrives.', spec: ['Black or natural wood frame, plexiglass', '30 × 40 and 45 × 60 cm', 'Packed to arrive ready to hang'] },
+      framed: { t: 'Framed print', d: 'Ready for the wall the day it arrives.', spec: ['Black or natural wood frame, plexiglass', '30 × 40, 45 × 60 and 60 × 80 cm', 'Packed to arrive ready to hang'] },
       mounted: { t: 'Mounted print', d: 'A print set in a black mat board, unframed. A gift, or ready for your frame.', spec: ['28 × 35 cm mat, 20 × 25 cm print', 'Unframed, in a protective sleeve', 'Fits a standard 11 × 14" (28 × 35) frame'] },
       mini: { t: 'Framed mini', d: 'A small square of the artwork itself, framed.', spec: ['15 × 15 cm, framed', 'Artwork only, no text around it', 'Name and formula on the white border'] },
       miniprint: { t: 'Mini print', d: 'A small square on matte paper, unframed. A collectible card with its name, number and formula.', spec: ['15 × 15 cm, fine art matte paper', 'Unframed, in a rigid envelope', 'Name, number and formula on the white border'] },
@@ -276,7 +276,7 @@ const en: typeof sr = {
     recent: 'Recently viewed',
     alsoBought: 'Also bought with',
     sizingTitle: 'Sizing',
-    sizingBody: '30 × 40 cm (12 × 16 in) or 45 × 60 cm (18 × 24 in), with a white border around the picture. Framed prints come in a black or natural wood frame (12 mm wide) with plexiglass, ready to hang.',
+    sizingBody: '30 × 40 cm (12 × 16 in), 45 × 60 cm (18 × 24 in) or 60 × 80 cm (24 × 32 in), with a white border around the picture. Framed prints come in a black or natural wood frame (12 mm wide) with plexiglass, ready to hang.',
     related: 'From the same series',
     otherSeries: 'Explore other series',
   },

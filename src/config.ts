@@ -50,7 +50,7 @@ export const ANALYTICS = {
 
 // Product range 2026-10-30: only what Gelato prints (BUSINESS-PLAN.md section 5, "EN range on Gelato").
 // Both sizes are 3:4 like the art. Minis, mounted and 50×70 are gone (Gelato can't make them).
-export const SIZES = ['30x40', '45x60'] as const;
+export const SIZES = ['30x40', '45x60', '60x80'] as const; // 60x80 added 2026-12-09 (Filip): print files scaled from 45x60
 export type Size = (typeof SIZES)[number];
 export const DEFAULT_SIZE: Size = '30x40'; // preselected on product pages
 
@@ -61,8 +61,8 @@ export type Format = (typeof FORMATS)[number];
 export const ACTIVE_FORMATS: Format[] = ['print', 'framed'];
 
 export const FORMAT_SIZES: Record<Format, Size[]> = {
-  print: ['30x40', '45x60'],
-  framed: ['30x40', '45x60'],
+  print: ['30x40', '45x60', '60x80'],
+  framed: ['30x40', '45x60', '60x80'],
   mounted: [],
   mini: [],
   miniprint: [],
@@ -72,8 +72,8 @@ export const FORMAT_SIZES: Record<Format, Size[]> = {
 
 // Prices in EUR incl. shipping (Business, 2026-10-28). USD for outside Europe once the bank answers.
 export const PRICES: Record<Format, Partial<Record<Size, number>>> = {
-  print: { '30x40': 39, '45x60': 55 },
-  framed: { '30x40': 99, '45x60': 149 },
+  print: { '30x40': 39, '45x60': 55, '60x80': 79 },
+  framed: { '30x40': 99, '45x60': 149, '60x80': 229 },
   mounted: {},
   mini: {},
   miniprint: {},
@@ -83,8 +83,8 @@ export const PRICES: Record<Format, Partial<Record<Size, number>>> = {
 // What the card is charged: RSD only (Raiffeisen, 2026-11-10: no other currency in Serbia). Fixed prices from the
 // NBS middle rate (~117.2 RSD/EUR, Nov 2026) rounded up; shown next to the EUR price. Re-check if the rate moves > 2%.
 export const PRICES_RSD: Record<Format, Partial<Record<Size, number>>> = {
-  print: { '30x40': 4590, '45x60': 6490 },
-  framed: { '30x40': 11690, '45x60': 17490 },
+  print: { '30x40': 4590, '45x60': 6490, '60x80': 9290 },
+  framed: { '30x40': 11690, '45x60': 17490, '60x80': 26890 },
   mounted: {},
   mini: {},
   miniprint: {},
@@ -98,7 +98,7 @@ export const MAX_PRICE = Math.max(...ACTIVE_FORMATS.flatMap((f) => Object.values
 // Gelato product per format, size and frame (checked against the Gelato product API 2026-10-30).
 // Framed = the ready-to-hang (mounted) variant, same as on Etsy (2026-11-05); the plain one arrives unassembled.
 const GP = (s: string) => `${s}_200-gsm-80lb-enhanced-uncoated`;
-const GSIZE: Record<Size, string> = { '30x40': '300x400-mm-12x16-inch', '45x60': '450x600-mm-18x24-inch' };
+const GSIZE: Record<Size, string> = { '30x40': '300x400-mm-12x16-inch', '45x60': '450x600-mm-18x24-inch', '60x80': '600x800-mm-24x32-inch' };
 const GFRAME = { black: 'black_wood', oak: 'natural-wood_wood' } as const;
 export const gelatoProduct = (format: Format, size: Size, frame: 'black' | 'oak' = 'black') =>
   format === 'framed'

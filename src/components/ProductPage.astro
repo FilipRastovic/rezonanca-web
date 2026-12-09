@@ -99,7 +99,7 @@ const jsonLd = [{
     priceCurrency: SHOP.currency,
     lowPrice: MIN_PRICE,
     highPrice: p.sizes ? Math.max(...ACTIVE_FORMATS.flatMap((f) => FORMAT_SIZES[f].filter(sizeOk).map((s) => PRICES[f][s] ?? 0))) : MAX_PRICE,
-    // One offer per format and size on sale (print / framed x 30x40 / 45x60).
+    // One offer per format and size on sale (print / framed x 30x40 / 45x60 / 60x80).
     offerCount: ACTIVE_FORMATS.reduce((n, f) => n + FORMAT_SIZES[f].filter((s) => sizeOk(s) && PRICES[f][s] != null).length, 0),
     // Made to order once sales open; until then the page takes waitlist sign-ups.
     availability: SALES_OPEN ? 'https://schema.org/MadeToOrder' : 'https://schema.org/PreOrder',
@@ -266,7 +266,7 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
                 <div><dt>{tp.palette}</dt><dd>{t.palettes[p.palette as 'cyan']}</dd></div>
               </dl>
             </details>
-            <details><summary>{tp.sizingTitle}</summary><p>{p.sizes?.length === 1 ? tp.sizingBody.replace(' or 45 × 60 cm (18 × 24 in)', '') : tp.sizingBody}</p></details>
+            <details><summary>{tp.sizingTitle}</summary><p>{p.sizes?.length === 1 ? tp.sizingBody.replace(', 45 × 60 cm (18 × 24 in) or 60 × 80 cm (24 × 32 in)', '') : tp.sizingBody}</p></details>
             <details><summary>{tp.printTitle}</summary><p>{tp.printBody}</p></details>
             <details><summary>{tp.shipTitle}</summary><p>{tp.shipBody}</p></details>
           </div>

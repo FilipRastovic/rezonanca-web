@@ -384,7 +384,7 @@ export const GUIDES: Guide[] = [
       {
         h: 'Choosing a size and frame',
         p: [
-          'Every poster comes in 30 × 40 cm (12 × 16 in) or 45 × 60 cm (18 × 24 in). The smaller size suits a desk, an office or a gift you aren\'t sure where they will hang. The larger one works above a sofa or a bed.',
+          'Every poster comes in 30 × 40 cm (12 × 16 in), 45 × 60 cm (18 × 24 in) or 60 × 80 cm (24 × 32 in). The smallest suits a desk, an office or a gift you aren\'t sure where they will hang. 45 × 60 works above a bed or a desk, and 60 × 80 is the one for above a sofa or a large empty wall.',
           'Framed prints arrive in a black or natural wood frame with plexiglass, ready to hang, which makes them the easiest gift: no trip to a framer. Black suits the darker pieces; natural wood softens them for a warmer room.',
         ],
       },
@@ -400,7 +400,7 @@ export const GUIDES: Guide[] = [
       { q: 'What is a good gift for a mathematician?', a: 'Something that shows real maths rather than a joke about it. A poster of the Mandelbrot set, a strange attractor or the Hopf fibration, drawn from the actual equations, works on any wall and still means something to a mathematician.' },
       { q: 'What is a good gift for a physicist?', a: 'The Lorenz attractor, the original picture of chaos and the butterfly effect, or the Hopf fibration, which appears in quantum mechanics as the geometry of a qubit.' },
       { q: 'Can I ship a poster directly to someone else?', a: 'Yes. Enter their address at checkout. Shipping is free worldwide.' },
-      { q: 'Which size should I choose for a gift?', a: '30 × 40 cm is the safe choice when you don\'t know the wall. Choose 45 × 60 cm for a statement piece above a sofa or bed.' },
+      { q: 'Which size should I choose for a gift?', a: '30 × 40 cm is the safe choice when you don\'t know the wall. Choose 45 × 60 cm above a bed, or 60 × 80 cm for a statement piece above a sofa.' },
     ],
   },
   {
