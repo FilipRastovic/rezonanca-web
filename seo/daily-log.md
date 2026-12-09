@@ -24,3 +24,4 @@
 2026-12-06 | cyberpunk-wall-art | Cyberpunk Wall Art: City Skylines Drawn From Sound | ~1,090 words | published
 2026-12-07 | butterfly-effect | Butterfly Effect: Meaning, Maths and Chaos | ~1,060 words | published
 2026-12-08 | aizawa-attractor | Aizawa Attractor: Equations and Parameters | ~970 words | published
+2026-12-09 | math-wall-art | Math Wall Art: How to Choose Prints for a Room | ~1,040 words | published

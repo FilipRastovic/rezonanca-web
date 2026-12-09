@@ -2695,6 +2695,93 @@ export const GUIDES: Guide[] = [
       { q: 'Is the system chaotic?', a: 'Yes for these values: the measured Lyapunov exponent is 0.088, which is positive, so nearby paths separate exponentially, though slowly.' },
     ],
   },
+  {
+    slug: 'math-wall-art',
+    series: '',
+    shop: ['mandelbrotov-skup', 'lorenc', 'snop', 'perje', 'dolina-morskih-konjica', 'metropola'],
+    title: 'Math Wall Art: How to Choose Prints for a Room',
+    desc: 'Math wall art explained: four kinds of maths pictures, what equation each one comes from, and how to pick size, colour and frame for a home or office.',
+    h1: 'Math wall art: how to choose prints for a room',
+    kicker: 'Guide // Choosing',
+    lead: 'Math wall art is a picture drawn from a real equation, so that the shape on the wall is the answer to a mathematical question. Most maths art falls into four families, and knowing which one you are looking at makes it easy to choose for a home or an office. This page explains the families, what to check on a print, and how to pick size, colour and frame.',
+    updated: '2026-12-09',
+    sections: [
+      {
+        h: 'What makes a picture math art',
+        p: [
+          'A picture counts as maths art when you can write down the rule that produced it. A photograph of a formula on a blackboard is decoration. A curve that a program computed from three equations is the maths itself, drawn out.',
+          'That difference is easy to test. Ask what the equation is and whether the picture follows it exactly. On our product pages every piece lists its equations and the numbers used, so the check takes a minute.',
+        ],
+      },
+      {
+        h: 'Family one: escape-time fractals',
+        p: [
+          'The Mandelbrot set is the best known maths picture. A program takes each point c of the plane, repeats one step again and again, and colours the point by how fast the value runs away. Points that never escape form the black shape in the middle.',
+          'It suits a room where you want one clear focal image. The shape is recognisable from across the room and rewards a closer look. The Mandelbrot set explained guide covers the rule in full, and the Seahorse Valley guide shows what a deep zoom looks like.',
+        ],
+        f: 'zₙ₊₁ = zₙ² + c,   z₀ = 0',
+        piece: 'mandelbrotov-skup',
+        caption: 'Brot: the full Mandelbrot set, centred at −0.69863131 + 0.00157804i, width 3.1, up to 400 iterations; 15.07 percent of pixels are inside the set.',
+      },
+      {
+        h: 'Family two: strange attractors',
+        p: [
+          'A strange attractor is the path of a point that follows a set of differential equations forever and never repeats. The Lorenz attractor is the classic case, three equations from a 1963 weather model, and the two-winged shape is known far outside maths.',
+          'These prints are made of one long thin line, so they work well in a study, an office or a hallway, where a viewer stands close and follows the line. The strange attractor guide and the Lorenz attractor guide give the theory.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system with σ = 10, ρ = 28 and β = 2.666667, RK4 with dt = 0.004 over 260,000 steps, λ = 0.907.',
+      },
+      {
+        h: 'Family three: geometry from higher dimensions',
+        p: [
+          'The Hopf fibration describes the 3-sphere, a shape in four dimensions, as a family of circles. Projected into three dimensions, the circles nest into tori and every circle links with every other. It appears in topology and also in quantum physics, as the geometry of a qubit.',
+          'This family is the least common on posters, so it suits a person who already knows the standard pictures and wants something different. It is symmetric and calm, and works in a bedroom or a living room. The Hopf fibration guide explains the construction.',
+        ],
+        f: '(z₁, z₂) ↦ (2z₁z̄₂, |z₁|² − |z₂|²)',
+        piece: 'snop',
+        caption: 'Fiber: the Hopf fibration drawn as 100 to 320 circles (fibres).',
+      },
+      {
+        h: 'Family four: random rules that build an image',
+        p: [
+          'A fractal flame starts from a few functions and a point that jumps between them at random. After millions of jumps the places visited most often glow brightest, and a soft, feathered shape appears. The brightness follows a logarithmic scale so that thin, faint regions stay visible.',
+          'These pieces look the most like conventional abstract art and fit almost any interior, while still being a result of exact rules. The fractal flame guide covers how they are built.',
+        ],
+        f: 'xₙ₊₁ = Fᵢ(xₙ)\nL = log(1 + n) / log(1 + nₘₐₓ)',
+        piece: 'perje',
+        caption: 'Feathers: a fractal flame built from about 10,000,000 particles.',
+      },
+      {
+        h: 'Choosing the size',
+        p: [
+          'Every poster comes in 30 × 40 cm (12 × 16 in), 45 × 60 cm (18 × 24 in) or 60 × 80 cm (24 × 32 in), all in a 3:4 shape. A common rule is that the print should cover about half to two thirds of the width of the furniture under it.',
+          'The smallest size suits a desk, a shelf or a narrow wall. 45 × 60 works above a desk or a bed. 60 × 80 is the choice for above a sofa or on a large empty wall, where fine detail such as the thin lines of an attractor can be seen from a distance.',
+        ],
+      },
+      {
+        h: 'Choosing colour and frame',
+        p: [
+          'Our pieces are drawn on dark grounds with bright lines, so they read best on walls that are light to medium. A dark wall gives a more dramatic look, and a light wall gives the strongest contrast.',
+          'Framed prints arrive in a black or natural wood frame with plexiglass, ready to hang. Black suits the darker pieces. Natural wood is warmer and suits a living room. If you are building a group of several prints, keep the frame the same and vary the pictures, using one piece from each family.',
+        ],
+      },
+      {
+        h: 'How our posters relate to math wall art',
+        p: [
+          'Each of our posters is drawn by a program written in JavaScript from the equations shown on its product page. The lines, the glow and the colour all come from the numbers. The product page lists the parameters, so you can check that the picture is the maths.',
+          'If you want to try an equation before choosing, the /play/ page lets you change the parameters of an attractor live. For a gift, the math gifts guide matches pieces to people. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is math wall art?', a: 'It is art drawn from a real mathematical rule, such as a fractal, a strange attractor or a geometric construction, so that the picture is a direct result of the equations.' },
+      { q: 'What math art looks best in a living room?', a: 'Calm, symmetric pieces such as the Hopf fibration or a full Mandelbrot set work well as a single focal image, and larger sizes such as 60 × 80 cm suit a wall above a sofa.' },
+      { q: 'What size math poster should I choose?', a: 'Choose 30 × 40 cm for a desk or a shelf, 45 × 60 cm above a desk or a bed, and 60 × 80 cm for a large wall or the space above a sofa.' },
+      { q: 'Is math art a good gift?', a: 'Yes, if you pick a piece that matches the person. The Lorenz attractor suits a physicist, the Mandelbrot set a mathematician, and a short iterated map such as the Clifford attractor suits a programmer.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
