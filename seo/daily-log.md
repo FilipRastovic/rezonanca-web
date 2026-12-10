@@ -25,3 +25,4 @@
 2026-12-07 | butterfly-effect | Butterfly Effect: Meaning, Maths and Chaos | ~1,060 words | published
 2026-12-08 | aizawa-attractor | Aizawa Attractor: Equations and Parameters | ~970 words | published
 2026-12-09 | math-wall-art | Math Wall Art: How to Choose Prints for a Room | ~1,040 words | published
+2026-12-11 | recursive-art | Recursive Art: L-Systems and Rules That Call Themselves | ~1,100 words | published

@@ -2782,6 +2782,102 @@ export const GUIDES: Guide[] = [
       { q: 'Is math art a good gift?', a: 'Yes, if you pick a piece that matches the person. The Lorenz attractor suits a physicist, the Mandelbrot set a mathematician, and a short iterated map such as the Clifford attractor suits a programmer.' },
     ],
   },
+  {
+    slug: 'recursive-art',
+    series: '',
+    shop: ['drvo-signala', 'predajnik', 'galaksija', 'perje', 'vitica'],
+    title: 'Recursive Art: L-Systems and Rules That Call Themselves',
+    desc: 'Recursive art is drawn by rules that apply themselves to their own output. See how L-systems, base cases and scale factors build trees, curves and spirals.',
+    h1: 'Recursive art: L-systems and rules that call themselves',
+    kicker: 'Guide // Recursion',
+    lead: 'Recursive art is a picture built by a rule that is applied to its own result, again and again, until a simple start grows into a detailed shape. The best known form is the L-system, a set of rewriting rules for growth. This page explains recursion with one rule, shows two classic L-systems, and then looks at three of our pieces that are grown from recursive rules.',
+    updated: '2026-12-11',
+    sections: [
+      {
+        h: 'Recursion in one rule',
+        p: [
+          'A recursive rule defines a thing in terms of a smaller copy of itself. "A branch is a line followed by two smaller branches" is a complete example. It says what to draw and then says to draw the same thing again, smaller.',
+          'Every working recursion needs a base case, a point where the rule stops calling itself. In a drawing program that is usually a minimum size or a depth limit. Without it the program would never finish, and with a good one the output has detail at every scale from the trunk to the twig.',
+        ],
+        f: 'branch(s) → line(s) · branch(0.8·s) · branch(0.8·s)',
+      },
+      {
+        h: 'What an L-system is',
+        p: [
+          'The biologist Aristid Lindenmayer introduced L-systems in 1968 to describe how plant cells divide. An L-system has an alphabet of symbols, a start string called the axiom, and rewriting rules. At each step every symbol is replaced at the same moment by its rule.',
+          'His first example modelled a simple alga with two symbols. After each step the string grows, and its length follows the Fibonacci numbers: 1, 2, 3, 5, 8, 13. The rule is tiny, but the growth it describes is exact.',
+        ],
+        f: 'A → AB\nB → A\naxiom: A',
+      },
+      {
+        h: 'From strings to pictures',
+        p: [
+          'To draw an L-system, read the final string as turtle commands. F means move forward and draw a line, + and − mean turn left or right by a fixed angle, and the brackets [ and ] mean save the position and come back to it later. The brackets are what make branches possible.',
+          'This reading was developed by Przemyslaw Prusinkiewicz, who worked with Lindenmayer and published The Algorithmic Beauty of Plants in 1990. A few lines of rules and an angle of about 25 degrees are enough to give a convincing plant.',
+        ],
+        f: 'F → F[+F]F[−F]F',
+      },
+      {
+        h: 'The Koch curve as an L-system',
+        p: [
+          'The same method draws classic fractals. The Koch curve replaces every straight segment by four segments, with turns of 60 degrees. After each step the curve is longer by a factor of 4/3, and the limit has infinite length. The Koch snowflake guide covers its perimeter and area.',
+          'Recursive art and fractal art overlap here. A recursive rule with a fixed scale factor produces self-similarity, which is the defining property of a fractal. The fractal art guide and the fractals in nature guide show the wider picture.',
+        ],
+        f: 'F → F+F−−F+F\nangle = 60°',
+      },
+      {
+        h: 'Adding chance: stochastic rules',
+        p: [
+          'A strict L-system always gives the same drawing. Add probabilities and the same rules give a different branching each time, much like real trees, where no two branches are the same but all follow one growth habit.',
+          'In a stochastic rule each option has a weight, and the program draws a random number to choose. The rules and weights are fixed, so the result has a clear statistical character, even if the path through it varies.',
+        ],
+        f: 'spoke → option₁   p = 73%\nspoke → option₂   p = 20%\nspoke → option₃   p = 5%',
+      },
+      {
+        h: 'Signal: a spoke that calls itself',
+        p: [
+          'Signal is grown from a recursive grammar. A "spoke" draws a box and then calls itself in one of three ways: 73 percent continue with a small turn, 20 percent split into two spokes at 0.8 of the size, and 5 percent end in a node. Fifteen rays start the process and it produces 5,396 primitives, of which 5,208 are boxes and 188 are nodes.',
+          'The scale factor of 0.993 on the straight step makes each box slightly smaller than the one before, so the line tapers. The 0.8 factor on a split shrinks both children, which is the base case at work: small spokes eventually run out.',
+        ],
+        f: 'spoke → box · spoke(rz + θ, s × 0.8) · spoke(rz − θ, s × 0.8)   p = 20%',
+        piece: 'drvo-signala',
+        caption: 'Signal: 15 rays, 5,396 primitives, a straight step with s × 0.993.',
+      },
+      {
+        h: 'Transmitter: the same rule, growing outward',
+        p: [
+          'Transmitter uses the same three rules with different numbers. The straight step now has a scale factor of 1.045 instead of 0.993, so each box is larger than the last and the rays flare out. The straight step is chosen 84 percent of the time and the split 9 percent.',
+          'With 170 rays from one core the grammar produces 6,705 primitives: 6,509 boxes and 196 nodes. It shows how much one number changes in a recursive system: the rules are the same, and the picture goes from a tapering tree to a burst.',
+        ],
+        f: 'spoke → box · spoke(x + 2, rz ± 1.2°, s × 1.045)   p = 84%',
+        piece: 'predajnik',
+        caption: 'Transmitter: 170 rays, 6,705 primitives, a straight step with s × 1.045.',
+      },
+      {
+        h: 'Galaxy: a small bend that accumulates',
+        p: [
+          'In Galaxy the straight step turns by only 0.4 degrees and is chosen 90 percent of the time, with a scale factor of 1.035. A curl parameter of 3.4 bends the rays. A tiny turn repeated by recursion adds up, and the rays curve into a spiral.',
+          'This is the most useful idea in recursive art: small local rules, repeated, give large global shape. 120 rays produce 3,358 primitives here, fewer than in the other two because the branching is rare. Related ideas appear in the Barnsley fern guide, where four rules draw a whole fern.',
+        ],
+        f: 'spoke → box · spoke(x + 2, rz ± 0.4°, s × 1.035)   p = 90%',
+        piece: 'galaksija',
+        caption: 'Galaxy: 120 rays, curl 3.4, 3,358 primitives.',
+      },
+      {
+        h: 'How our posters relate to recursive art',
+        p: [
+          'Signal, Transmitter and Galaxy are drawn by a program written in JavaScript from the rules shown above, and the full rules are listed on each product page. The size of every box is set by a control curve, so you can trace the structure by hand.',
+          'The /play/ page lets you change the parameters of an attractor live, which shows the same idea of a few numbers controlling a whole picture. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is recursive art?', a: 'Art made by a rule that is applied to its own output, so that a simple start grows into a detailed pattern. Trees, spirals and fractal curves are typical results.' },
+      { q: 'What is an L-system?', a: 'An L-system is a set of rewriting rules, introduced by Aristid Lindenmayer in 1968, in which every symbol of a string is replaced by its rule at each step. Read as drawing commands, the string gives a plant or a fractal.' },
+      { q: 'Is recursive art the same as fractal art?', a: 'Not exactly. Recursive rules with a fixed scale factor often give fractals, but fractal art also includes escape-time sets such as the Mandelbrot set and attractors, which do not use recursion.' },
+      { q: 'How do you make recursive art with code?', a: 'Write a function that draws a shape and then calls itself with a smaller size or a turned direction, and stop when the size or the depth reaches a limit. Adding random choices between rules makes the result look more natural.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
