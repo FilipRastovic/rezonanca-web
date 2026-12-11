@@ -2878,6 +2878,101 @@ export const GUIDES: Guide[] = [
       { q: 'How do you make recursive art with code?', a: 'Write a function that draws a shape and then calls itself with a smaller size or a turned direction, and stop when the size or the depth reaches a limit. Adding random choices between rules makes the result look more natural.' },
     ],
   },
+  {
+    slug: 'abstract-line-art',
+    series: '',
+    shop: ['aurora', 'dvostruka-spirala', 'beskonacnost', 'horizont', 'svila', 'vodopad'],
+    title: 'Abstract Line Art: Drawing Lines From Equations',
+    desc: 'Abstract line art uses lines alone. See how one equation draws a curve, how many lines build a surface and why line density reads as brightness.',
+    h1: 'Abstract line art: drawing lines from equations',
+    kicker: 'Guide // Line art',
+    lead: 'Abstract line art is a picture made only of lines, with no filled areas and no subject to recognise, where the form comes from how the lines run and how close they sit. This page shows how one equation gives one line, how a family of lines builds a surface, and how four of our ribbon posters apply the same idea.',
+    updated: '2026-12-12',
+    sections: [
+      {
+        h: 'What the term means',
+        p: [
+          'Line art uses lines as the only material. There is no shading by fill, so every tone in the picture comes from line thickness, spacing and overlap. The abstract kind adds that the lines do not outline an object: the subject is the movement of the lines themselves.',
+          'This makes the style a natural fit for maths. A curve is already a precise object, and a program can draw thousands of them without a tremor. The algorithmic art guide covers the history of artists who worked this way with plotters.',
+        ],
+      },
+      {
+        h: 'One equation, one line',
+        p: [
+          'The simplest way to describe a curve for a program is a parametric equation: a parameter t runs along the curve, and two functions give the x and y position for each t. The program computes many points and joins them with short segments.',
+          'A classic example is the Lissajous curve, which uses two sine waves of different frequencies. Changing the frequency ratio a : b gives a knot, a loop or a braid, and the shape is fully fixed by three numbers.',
+        ],
+        f: 'x(t) = sin(a·t + δ)\ny(t) = sin(b·t)',
+      },
+      {
+        h: 'Many lines make a surface',
+        p: [
+          'A single curve is a line. A hundred curves that follow each other with a small offset read as a surface, like the folds of a cloth. This is the central trick of most abstract line art: the eye joins neighbouring lines into one form.',
+          'Our Flux series builds its pieces this way. One centre curve C(t) is drawn, and every other line is that curve displaced by an offset that rotates around it. The angle φ chooses which line of the family is drawn, so a fixed number of values of φ gives a fixed number of lines.',
+        ],
+        f: 'P(t, φ) = C(t) + h(t)·sin φ·(cos θ(t)·N + 0.35·sin θ(t)·T)',
+      },
+      {
+        h: 'Aurora: 150 lines, one swelling form',
+        p: [
+          'In Aurora the ribbon has 150 lines and makes 2.376 twists along its length. Where the lines cross over each other during a twist they bunch together, and where the ribbon faces you they spread out. The same lines look dense or open depending on the angle of the ribbon.',
+          'The width h(t) is not constant. It follows a control curve s(t) built from sine waves and Gaussian swells, and its peak value for this piece is 0.605. The ribbon is wide where the control curve is high and narrow where it is low.',
+        ],
+        f: 'h(t) = w₀ + w₁·s(t)^1.1',
+        piece: 'aurora',
+        caption: 'Aurora: one ribbon, 150 lines, 2.376 twists, peak 0.605.',
+      },
+      {
+        h: 'Why thin lines read as light',
+        p: [
+          'A thin line covers very little of the page, so most of the picture is the background. On a dark ground, a bright thin line is read by the eye as something that glows, because the contrast is high and the line has no visible body.',
+          'Tone then comes from density. A region with many lines close together looks brighter and more solid than a region with a few, even though every single line has the same thickness. Controlling the spacing is therefore the same as controlling brightness, which is why line count is a main parameter in each piece.',
+        ],
+      },
+      {
+        h: 'Twist and noise: Double Helix',
+        p: [
+          'The angle θ(t) turns steadily with t, which gives the twist, and a noise term makes the turning uneven. The noise is the smooth kind explained in the Perlin noise guide, and the flow field art guide shows how noise decides direction in a different drawing method.',
+          'Double Helix has two ribbons with 180 lines in total, 1.841 twists and a meander value of 2.049. Two ribbons wound around each other make a pattern that a single ribbon cannot, since the lines of one ribbon pass in front of and behind the other.',
+        ],
+        f: 'θ(t) = 2π·k·t + θ₀ + 1.4·noise(3t)',
+        piece: 'dvostruka-spirala',
+        caption: 'Double Helix: two ribbons, 180 lines, 1.841 twists, 126,180 samples.',
+      },
+      {
+        h: 'Closed curves: Infinity',
+        p: [
+          'A curve can also end where it starts. The lemniscate, the figure eight studied by Jacob Bernoulli, is a closed curve with a standard parametric form, and it is the simplest picture of a path with no beginning and no end.',
+          'Infinity is a ribbon that returns to itself in a figure eight. It has one ribbon of 130 lines, 1.841 twists and 91,130 samples. The equation below is the classic lemniscate, shown only as an example of a closed figure eight: the centre curve of the piece is its own rule.',
+        ],
+        f: 'x(t) = a·cos t / (1 + sin² t)\ny(t) = a·sin t·cos t / (1 + sin² t)',
+        piece: 'beskonacnost',
+        caption: 'Infinity: one ribbon, 130 lines, 1.841 twists, 91,130 samples.',
+      },
+      {
+        h: 'Same rule, different density: Horizon',
+        p: [
+          'Horizon uses the same twist count (1.841) and meander (2.049) as Infinity, but draws 150 lines instead of 130, and has 105,150 samples. With the shape of the twist unchanged, the extra lines give a denser surface.',
+          'This shows how to read a piece of this kind: separate the path from the number of lines. The path decides the form, and the line count decides how solid it looks. The maths wall art guide uses this when it compares kinds of prints for a room.',
+        ],
+        piece: 'horizont',
+        caption: 'Horizon: one ribbon, 150 lines, 1.841 twists, 105,150 samples.',
+      },
+      {
+        h: 'How our posters relate to abstract line art',
+        p: [
+          'Aurora, Double Helix, Infinity and Horizon are drawn by a program written in JavaScript from the equations shown above, and the numbers on each product page are the numbers the program used. Nothing is traced by hand and nothing is added afterwards.',
+          'The thin lines need sharp output, and the posters are made at 300 DPI. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is abstract line art?', a: 'It is art made only of lines, without filled shapes, where the lines do not outline a real object. The form comes from the direction, spacing and overlap of the lines.' },
+      { q: 'How do you make line art with code?', a: 'Write a parametric equation that gives a point for each value of t, compute many points and join them with segments. Repeating the curve with small offsets gives a family of lines that reads as a surface.' },
+      { q: 'What is a parametric curve?', a: 'A curve in which a parameter t gives the x and y position, for example x(t) = sin(a·t + δ) and y(t) = sin(b·t). It is a precise way to tell a program where to draw.' },
+      { q: 'Why does line density change how bright a drawing looks?', a: 'Each line covers little area, so where many lines sit close together more of the page is covered by line. On a dark background that region looks brighter.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

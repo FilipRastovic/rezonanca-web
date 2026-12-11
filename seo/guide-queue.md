@@ -33,7 +33,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] aizawa-attractor | aizawa attractor, aizawa attractor equations | aizava | the six parameters, sphere-with-tube shape - DONE 2026-12-08 https://rezonanca.art/guide/aizawa-attractor/
 - [x] math-wall-art | math wall art, math poster (Etsy), math art print (Etsy) | brot (mandelbrotov-skup), lorenc, snop, perje | choosing maths art for a home or office: which kinds, sizes, colours - DONE 2026-12-09 https://rezonanca.art/guide/math-wall-art/
 - [x] recursive-art | recursive art (Etsy), recursion art, L-system | drvo-signala, predajnik, galaksija | Lindenmayer rules, recursion explained with one rule; series structure - DONE 2026-12-11 https://rezonanca.art/guide/recursive-art/
-- [ ] abstract-line-art | abstract line art (Etsy), line art poster (Etsy), abstract line art print | aurora, dvostruka-spirala, beskonacnost, horizont | lines from equations, why thin lines read as light
+- [x] abstract-line-art | abstract line art (Etsy), line art poster (Etsy), abstract line art print | aurora, dvostruka-spirala, beskonacnost, horizont | lines from equations, why thin lines read as light - DONE 2026-12-12 https://rezonanca.art/guide/abstract-line-art/
 - [ ] gifts-for-physicists | gift for physicist (Etsy), gifts for physics teachers | lorenc, chaos-1, snop, metropola | gift angle only, link physics-posters + math-gifts
 - [ ] thomas-attractor | thomas attractor, thomas cyclically symmetric attractor | tomas | René Thomas, b parameter, labyrinth chaos
 - [ ] space-wall-art | space wall art (Etsy), sci fi wall art (Etsy), sci fi poster | stanica, anomalija, supernova, dvojna-zvezda, crvotocina | sci-fi and space drawn from maths, not photos
