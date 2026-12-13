@@ -27,3 +27,4 @@
 2026-12-09 | math-wall-art | Math Wall Art: How to Choose Prints for a Room | ~1,040 words | published
 2026-12-11 | recursive-art | Recursive Art: L-Systems and Rules That Call Themselves | ~1,100 words | published
 2026-12-12 | abstract-line-art | Abstract Line Art: Drawing Lines From Equations | ~1,100 words | published
+2026-12-13 | gifts-for-physicists | Gifts for Physicists: Posters Drawn From Real Equations | ~940 words | published

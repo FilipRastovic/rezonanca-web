@@ -2973,6 +2973,87 @@ export const GUIDES: Guide[] = [
       { q: 'Why does line density change how bright a drawing looks?', a: 'Each line covers little area, so where many lines sit close together more of the page is covered by line. On a dark background that region looks brighter.' },
     ],
   },
+  {
+    slug: 'gifts-for-physicists',
+    series: '',
+    shop: ['lorenc', 'chaos-1', 'snop', 'metropola', 'chaos-2', 'dvojstvo'],
+    title: 'Gifts for Physicists: Posters Drawn From Real Equations',
+    desc: 'Gifts for physicists that suit a wall: Lorenz convection, a double pendulum, the Hopf fibration and sound, each drawn from the real equations by a program.',
+    h1: 'Gifts for physicists: posters drawn from real equations',
+    kicker: 'Guide // Gifts',
+    lead: 'A good gift for a physicist is a poster of a system they know, drawn from the actual equations rather than a joke or a slogan. This page matches four posters to four fields of physics, so you can pick by what the person studies or teaches.',
+    updated: '2026-12-13',
+    sections: [
+      {
+        h: 'What a physicist notices',
+        p: [
+          'Physicists tend to check the details. A picture labelled with a famous name but drawn by hand, or a formula printed with a wrong sign, is easy to spot and hard to forgive. A poster that is computed from the law itself passes that test, because the picture is the result of the equations and not a decoration beside them.',
+          'Each piece below is drawn by a program written in JavaScript, and its product page lists the equations and the numbers used. That also gives you something to say when you hand it over: you can name the equation, the constants and the number of steps, and the person can check them. For the physics behind each piece in more depth, the physics posters guide goes through them one by one.',
+        ],
+      },
+      {
+        h: 'For fluid dynamics and weather: Lorenz',
+        p: [
+          'Edward Lorenz published his three-variable model of convection in 1963. It describes a layer of fluid heated from below, and it was the first clear example of what became known as chaos: exact equations whose long-term behaviour cannot be predicted in practice.',
+          'In our piece Tightly Woven the constants are σ = 10, ρ = 28 and β = 2.666667, and the path is followed for 260,000 steps with the fourth-order Runge-Kutta method. Its Lyapunov exponent is 0.907. This suits anyone in fluid dynamics, meteorology, climate or nonlinear dynamics. The Lorenz attractor guide explains each constant.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: Lorenz system, σ = 10, ρ = 28, β = 2.666667, 260,000 steps, λ = 0.907.',
+      },
+      {
+        h: 'For mechanics: the double pendulum',
+        p: [
+          'The double pendulum is a standard problem in classical mechanics, solved by writing the Lagrangian as kinetic minus potential energy and applying the Euler-Lagrange equation to each angle. It is also a favourite demonstration of sensitivity to starting conditions, which makes it a natural gift for a lecturer or a teacher of mechanics.',
+          'Flamingo releases 12,000,000 double pendulums at once, one for each pixel. The arms have equal length and mass, the starting angle θ₁ runs from 0.2π to 0.9π, θ₂ runs from 0.1π to π, and the colour shows the state after 6 seconds. Where the image is smooth the motion is regular, and where it turns to fine grain the motion is chaotic.',
+        ],
+        f: 'L = T − V\nd/dt ∂L/∂θ̇ᵢ = ∂L/∂θᵢ',
+        piece: 'chaos-1',
+        caption: 'Flamingo: 12,000,000 double pendulums released from rest, one per pixel, equal arms, RK4, T = 6 s.',
+      },
+      {
+        h: 'For quantum theory: the Hopf fibration',
+        p: [
+          'A two-level quantum system, such as a spin or a qubit, has a state described by two complex numbers with |z₁|² + |z₂|² = 1. That is a point on the 3-sphere. The Hopf map sends it to a point on the Bloch sphere, and every circle of states that differ only by an overall phase lands on the same point.',
+          'Fiber draws between 100 and 320 of these circles, called fibres, nested on tori after a stereographic projection into 3D. It suits someone in quantum mechanics, quantum information or geometry, and it is rare enough that they are unlikely to own it already. The Hopf fibration guide walks through the construction.',
+        ],
+        f: '(z₁, z₂) ↦ (2z₁z̄₂, |z₁|² − |z₂|²)',
+        piece: 'snop',
+        caption: 'Fiber: Hopf fibration S¹ → S³ → S², seed 3, 100 to 320 fibres.',
+      },
+      {
+        h: 'For acoustics and signals: sound',
+        p: [
+          'Anyone who has worked with a signal knows the Fourier transform, which splits a signal into the frequencies it contains. A spectrogram applies it to short slices of time and shows how each frequency band changes. Metropolis turns such a grid into a city of towers.',
+          'The grid is 26 × 26, which gives 676 towers, and the tallest peaks are 21 and 11 units high. The heights come from a model of sine partials and smooth swells with noise added, not from a recording. It is a good choice for an acoustics researcher, an audio engineer or a physicist who plays music. The sound wave art guide explains how to read it.',
+        ],
+        f: 'X(f) = ∫ x(t)·e^(−2πift) dt',
+        piece: 'metropola',
+        caption: 'Metropolis: 26 × 26 grid, 676 towers, tallest peaks 21 and 11 units.',
+      },
+      {
+        h: 'Choosing for the person',
+        p: [
+          'If you do not know the field, Tightly Woven is the safest choice, because the Lorenz attractor is recognised well beyond fluid dynamics. For a student, a smaller poster on a desk wall works well. For a department office or a study, a larger one reads from across the room.',
+          'A note helps. A single line such as "this is the Lorenz system with σ = 10, ρ = 28, β = 8/3" tells a physicist you chose it on purpose, and the product page gives the full list of equations and parameters to copy from. Retired physicists, graduate students and teachers all tend to enjoy a gift that starts a conversation about the model behind it.',
+          'Three sizes are available: 30 × 40 cm, 45 × 60 cm and 60 × 80 cm, unframed or in a frame. The math gifts guide covers gifts for mathematicians and programmers if the person sits between fields.',
+        ],
+      },
+      {
+        h: 'How our posters relate to physics',
+        p: [
+          'Every piece here is computed from a law or model of physics, and the numbers on the product pages are the numbers the program used. Nothing is traced or retouched afterwards, and the design is original. You can also try an attractor yourself on /play/ before you choose.',
+          'Each poster is made to order and ships worldwide, so it can go straight to the person\'s address. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is a good gift for a physicist?', a: 'A poster drawn from real equations, such as the Lorenz attractor for fluid dynamics, a double pendulum for mechanics or the Hopf fibration for quantum theory. It looks like art and still holds up to a physicist\'s scrutiny.' },
+      { q: 'What is a good gift for a physics teacher?', a: 'A double pendulum or Lorenz poster works well in a classroom, because each shows sensitivity to starting conditions and can start a discussion about chaos and prediction.' },
+      { q: 'What gift suits a quantum physicist?', a: 'The Hopf fibration, which is the geometry behind the Bloch sphere of a two-level quantum system. Most people do not own a poster of it.' },
+      { q: 'Can I send the poster directly to the recipient?', a: 'Yes. Enter their address at checkout and the poster ships there. Each one is made to order.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
