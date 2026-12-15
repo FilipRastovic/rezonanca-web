@@ -3054,6 +3054,99 @@ export const GUIDES: Guide[] = [
       { q: 'Can I send the poster directly to the recipient?', a: 'Yes. Enter their address at checkout and the poster ships there. Each one is made to order.' },
     ],
   },
+  {
+    slug: 'thomas-attractor',
+    series: '',
+    shop: ['tomas', 'lorenc', 'aizava', 'halvorsen', 'resler', 'sprot'],
+    title: 'Thomas Attractor: Equations and the b Parameter',
+    desc: 'The Thomas attractor is a flow where each coordinate is driven by the sine of the next. See the equations, how b sets the chaos and the numbers in our poster.',
+    h1: 'Thomas attractor: equations and the b parameter',
+    kicker: 'Guide // Strange attractors',
+    lead: 'The Thomas attractor is a chaotic flow in which each coordinate is pushed by the sine of the next coordinate and slowed by a friction term bx, with a single parameter b. This page writes out the equations, explains the cyclic symmetry, shows what b controls and gives the numbers behind our poster.',
+    updated: '2026-12-15',
+    sections: [
+      {
+        h: 'The three equations',
+        p: [
+          'The Thomas system follows a point (x, y, z) through space. At every position the equations give its velocity, and a program steps the point forward in small increments of time. The whole path is the picture.',
+          'The equations are short. Each coordinate has a driving term, the sine of the next coordinate, and a damping term, minus b times itself. There is no product of variables and no power higher than one, so the only nonlinearity is the sine.',
+        ],
+        f: 'dx/dt = sin y − bx\ndy/dt = sin z − by\ndz/dt = sin x − bz',
+      },
+      {
+        h: 'Cyclic symmetry',
+        p: [
+          'Replace x by y, y by z and z by x, and the three equations map onto each other. The system is cyclically symmetric, so no axis is special. The shape it draws has the same symmetry: a rotation by a third of a turn around the diagonal x = y = z leaves it unchanged.',
+          'The system also has a second symmetry. Flip the sign of all three coordinates and the equations stay the same, because sine is an odd function. The picture is therefore balanced around the origin. The biologist René Thomas published the system in 1999 while studying feedback circuits, and the pattern of one variable driving the next is the feedback loop in its simplest form.',
+        ],
+        f: '(x, y, z) → (y, z, x)\n(x, y, z) → (−x, −y, −z)',
+      },
+      {
+        h: 'What b does',
+        p: [
+          'The parameter b is a friction. Each coordinate loses a share b of its value per unit of time, while the sine terms keep pushing it. A large b wins and the motion dies down to a point. A small b lets the sine terms keep the path moving.',
+          'Volume in the state space shrinks at a steady rate. Add the three diagonal terms of the Jacobian and the divergence is −3b, so a small blob of starting points contracts like e^(−3bt). When b is close to zero, the contraction almost stops and the path wanders over a very wide region.',
+        ],
+        f: 'div = ∂(dx/dt)/∂x + ∂(dy/dt)/∂y + ∂(dz/dt)/∂z = −3b',
+      },
+      {
+        h: 'From rest to chaos',
+        p: [
+          'The origin is a fixed point of the system, since sin 0 = 0. Its stability follows from the Jacobian there, which is the cyclic shift matrix minus b times the identity. Its eigenvalues are 1 − b and −b plus a rotation, with real part −b − 1/2. For b below 1 the first one is positive, so the origin repels the path.',
+          'Between large and small b the system goes through a sequence of changes, from steady states to periodic loops to chaos. The commonly quoted threshold for chaos is near b = 0.208. Below it the path never settles and never repeats. Our piece uses b = 0.18, which is inside the chaotic range.',
+        ],
+        f: 'J(0) = C − b·I,   eigenvalues 1 − b,  −b + e^(±2πi/3)',
+      },
+      {
+        h: 'A path through a labyrinth',
+        p: [
+          'Thomas called this behaviour labyrinth chaos. The sine terms divide space into a lattice of cells, and the path passes from cell to cell, lingering near some points and swinging past others, with no fixed route. It is a different look from the Lorenz attractor, which circles two clear wings. The Lorenz attractor guide covers that one.',
+          'The path fills a large volume with no centre of attraction, so it reads as a tangle of loops. Our program sets the view angles and the scale so that the tangle fills the frame.',
+        ],
+        piece: 'tomas',
+        caption: 'Together: the Thomas system, b = 0.18, 420,000 steps, RK4 with dt = 0.03, Lyapunov exponent 0.034.',
+      },
+      {
+        h: 'How the path is computed',
+        p: [
+          'The equations have no closed-form solution, so the program integrates them numerically with the fourth-order Runge-Kutta method, RK4. For Together the time step is 0.03 and the run is 420,000 steps from the start (4.107, 0.76, −1.164), a total time of 12,600 units.',
+          'RK4 takes four slope measurements per step and combines them. That keeps the path on the true attractor over a long run. The step is larger than the one for the Lorenz piece, 0.03 against 0.004.',
+        ],
+        f: 'x(t + Δt) = x(t) + (Δt/6)·(k₁ + 2k₂ + 2k₃ + k₄)',
+      },
+      {
+        h: 'Measuring the chaos',
+        p: [
+          'Our program measures the Lyapunov exponent while it draws. For Together it is λ = 0.034. A positive value means two paths that start close together separate exponentially, so the motion is chaotic. The butterfly effect guide explains what that means in practice.',
+          'The value is small. For comparison the Lorenz piece, Tightly Woven, has λ = 0.907. A gap between two Thomas paths doubles in about ln 2 / 0.034, or 20.4 time units, while the same gap in the Lorenz system doubles in 0.8. The Thomas system is chaotic but slow to forget its start.',
+        ],
+        f: 'λ = 0.034   ⇒   doubling time ≈ ln 2 / λ ≈ 20.4',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system, σ = 10, ρ = 28, β = 2.667, RK4 with dt = 0.004 over 260,000 steps, λ = 0.907.',
+      },
+      {
+        h: 'Where the exponents add up',
+        p: [
+          'A three-dimensional flow has three Lyapunov exponents, and their sum equals the average divergence. Here that is −3b = −0.54 for b = 0.18. One exponent is positive, 0.034. A flow always has one exponent equal to zero, along the direction of the path. The third must then be −0.54 − 0.034, or about −0.574.',
+          'So the path stretches slowly in one direction and is squeezed in another, and the squeeze is far stronger than the stretch. That is the mark of a strange attractor: a set of zero volume that still never repeats. The strange attractor guide gives the general picture.',
+        ],
+        f: 'λ₁ + λ₂ + λ₃ = −3b\n0.034 + 0 + λ₃ = −0.54   ⇒   λ₃ ≈ −0.574',
+      },
+      {
+        h: 'Our poster and the code behind it',
+        p: [
+          'Together is the Thomas system drawn by a program written in JavaScript, with b = 0.18, the RK4 integrator and the start point listed above. The view angles are 85.3°, −4.1° and −14.3°, and the path covers 19.4 percent of the image area. The glow and shading come from the path alone.',
+          'The attractor series also has Lorenz, Aizawa, Halvorsen and Rössler pieces, each from its own equations. The product page lists the numbers for each one. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What are the Thomas attractor equations?', a: 'They are dx/dt = sin y − bx, dy/dt = sin z − by and dz/dt = sin x − bz, with one parameter b that acts as friction.' },
+      { q: 'What value of b makes it chaotic?', a: 'The system is chaotic for b below about 0.208. Our poster uses b = 0.18, and for large b the motion dies down to a point.' },
+      { q: 'Who discovered it?', a: 'The biologist René Thomas described it in 1999 as a model of feedback loops, which is why it is also called the cyclically symmetric attractor.' },
+      { q: 'Why is it called labyrinth chaos?', a: 'The sine terms split space into cells, and the path wanders from cell to cell with no repeating route, like a walk through a maze.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

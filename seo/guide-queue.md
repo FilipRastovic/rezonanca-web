@@ -35,7 +35,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] recursive-art | recursive art (Etsy), recursion art, L-system | drvo-signala, predajnik, galaksija | Lindenmayer rules, recursion explained with one rule; series structure - DONE 2026-12-11 https://rezonanca.art/guide/recursive-art/
 - [x] abstract-line-art | abstract line art (Etsy), line art poster (Etsy), abstract line art print | aurora, dvostruka-spirala, beskonacnost, horizont | lines from equations, why thin lines read as light - DONE 2026-12-12 https://rezonanca.art/guide/abstract-line-art/
 - [x] gifts-for-physicists | gift for physicist (Etsy), gifts for physics teachers | lorenc, chaos-1, snop, metropola | gift angle only, link physics-posters + math-gifts - DONE 2026-12-13 https://rezonanca.art/guide/gifts-for-physicists/
-- [ ] thomas-attractor | thomas attractor, thomas cyclically symmetric attractor | tomas | René Thomas, b parameter, labyrinth chaos
+- [x] thomas-attractor | thomas attractor, thomas cyclically symmetric attractor | tomas | René Thomas, b parameter, labyrinth chaos - DONE 2026-12-15 https://rezonanca.art/guide/thomas-attractor/
 - [ ] space-wall-art | space wall art (Etsy), sci fi wall art (Etsy), sci fi poster | stanica, anomalija, supernova, dvojna-zvezda, crvotocina | sci-fi and space drawn from maths, not photos
 - [ ] dark-wall-art | dark wall art (Etsy), dark aesthetic wall art | ponoc, lorenc, dim, oreol | why dark grounds make glowing lines work; styling a dark wall
 - [ ] halvorsen-attractor | halvorsen attractor | halvorsen | the cyclic equations, three-lobed shape

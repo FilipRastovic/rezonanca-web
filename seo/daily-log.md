@@ -28,3 +28,4 @@
 2026-12-11 | recursive-art | Recursive Art: L-Systems and Rules That Call Themselves | ~1,100 words | published
 2026-12-12 | abstract-line-art | Abstract Line Art: Drawing Lines From Equations | ~1,100 words | published
 2026-12-13 | gifts-for-physicists | Gifts for Physicists: Posters Drawn From Real Equations | ~940 words | published
+2026-12-15 | thomas-attractor | Thomas Attractor: Equations and the b Parameter | ~1,020 words | published
