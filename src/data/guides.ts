@@ -3147,6 +3147,94 @@ export const GUIDES: Guide[] = [
       { q: 'Why is it called labyrinth chaos?', a: 'The sine terms split space into cells, and the path wanders from cell to cell with no repeating route, like a walk through a maze.' },
     ],
   },
+  {
+    slug: 'space-wall-art',
+    series: '',
+    shop: ['stanica', 'anomalija', 'supernova', 'dvojna-zvezda', 'crvotocina'],
+    title: 'Space Wall Art: Sci-Fi Scenes Drawn From Maths',
+    desc: 'Space wall art in a sci-fi style, drawn from equations instead of photos: planets, a supernova, a binary star and a wormhole, with the numbers behind each.',
+    h1: 'Space wall art: sci-fi scenes drawn from maths',
+    kicker: 'Guide // Space and sci-fi',
+    lead: 'Space wall art shows planets, stars and deep space on a wall, and the sci-fi kind imagines scenes that no telescope has photographed. This page explains how such scenes can be drawn from equations instead of photos, what the maths is for a planet, a star, a binary and a wormhole, and how to choose a piece.',
+    updated: '2026-12-16',
+    sections: [
+      {
+        h: 'Photo or drawing: two kinds of space art',
+        p: [
+          'Most space posters are one of two things. Some are astronomical photographs, where the subject is real and the picture records light that arrived at a sensor. Others are illustrations of scenes that nobody has seen, such as a ringed planet at the edge of an orbit or a passage to another place.',
+          'Sci-fi space art belongs to the second kind, and a program can draw it as well as a painter can. The difference is that every shape comes from a rule that can be written down. Nothing here is a photograph, and nothing is traced from one.',
+        ],
+      },
+      {
+        h: 'A planet is a sphere and a projection',
+        p: [
+          'A planet starts as a sphere: every point at distance r from the centre. To put it on flat paper, a program uses a perspective projection, which divides by depth. Points far away (large z) land closer to the middle of the image, which is why the picture reads as deep.',
+          'Our Station poster is built this way. It shows a hexagonal world in blue light, with an amber ring of dust and moons at the edge of its orbit. The program places about 2,000,000 particles in 9 layers, projects each one with a focal length of 1.25 times the shorter side of the image, and sums the light that lands on every pixel.',
+        ],
+        f: 'x² + y² + z² = r²\nx\' = f·x / (z + d)',
+        piece: 'stanica',
+        caption: 'Station: about 2,000,000 particles in 9 layers, seed 8, focal length f = 1.25·min(W, H).',
+      },
+      {
+        h: 'Light is a sum',
+        p: [
+          'Where particles overlap, their light adds. A pixel in a thick part of the ring is brighter than one in thin dust, and a bright core gets the soft glow that a long exposure would give. The brightness of one pixel is simply the sum of the weights wᵢ of the particles that fall on it.',
+          'Anomaly uses the same method with a different seed and palette: a neon planet inside a magenta ring, caught in the reticle of an instrument. It has the same 9 layers and about 2,000,000 particles, so the two pieces share their equations and differ only in the numbers that set the scene. The product page lists them.',
+        ],
+        f: 'L(p) = Σ wᵢ',
+      },
+      {
+        h: 'A star burst from a small set of rules',
+        p: [
+          'A supernova is the explosive end of a star, and the picture of one is usually a centre with rays going outward. A program can build that with a grammar, a few rewrite rules that call themselves. A spoke places a box and then continues, most of the time with a small turn and a slightly larger scale. Sometimes it splits into two smaller spokes, and sometimes it ends in a node with arcs.',
+          'Our Supernova poster has 170 rays from one core and 5,878 primitives, of which 5,692 are boxes and 186 are nodes. The recursive art guide explains how a few rules can build a structure this large.',
+        ],
+        f: 'spoke → box · spoke(x + 2, rz ± 1.2°, s × 1.045)   p = 84%',
+        piece: 'supernova',
+        caption: 'Supernova: 170 rays from one core, 5,878 primitives (5,692 boxes, 186 nodes).',
+      },
+      {
+        h: 'Two cores: a binary star',
+        p: [
+          'In a binary star two stars orbit their common centre of mass. Kepler\'s third law links the time of one orbit to the size of the orbit: the square of the period is proportional to the cube of the semi-major axis. That is the physics behind the idea of two bodies bound to each other.',
+          'Our Binary Star poster draws the idea with the same grammar as Supernova, but with 2 cores and 190 rays, so the field lines run from one core to the other. It has 3,604 primitives, 3,479 boxes and 125 nodes. The rule is nearly the same, with a turn of 1.4° and a scale of 1.05 per step.',
+        ],
+        f: 'T² ∝ a³',
+        piece: 'dvojna-zvezda',
+        caption: 'Binary Star: 2 cores, 190 rays, 3,604 primitives (3,479 boxes, 125 nodes).',
+      },
+      {
+        h: 'A wormhole as rings in depth',
+        p: [
+          'The word wormhole comes from general relativity. Albert Einstein and Nathan Rosen described a bridge between two regions of spacetime in 1935, and no wormhole has been observed. A picture of one is therefore always an idea, which is where drawn art has its place.',
+          'Our Wormhole poster draws it as 64 rings that recede into depth. Each ring i has a base radius Rᵢ, and an envelope env(θ) made of Gaussian bumps changes its shape around the circle, so the passage looks pulled to one side. The carrier frequency is 70 and the poster has 57,600 samples. Gaussian envelopes are also used in the sound wave art guide.',
+        ],
+        f: 'rᵢ(θ) = Rᵢ + A·env(θ)·eᵢ·(1.56·n₁(θ)² + 0.45·|sin(f·θ + φᵢ)|³·n₂(θ))',
+        piece: 'crvotocina',
+        caption: 'Wormhole: 64 rings, carrier 70, 57,600 samples.',
+      },
+      {
+        h: 'Choosing space art for a wall',
+        p: [
+          'These pieces are dark with bright detail, so they suit a wall that is not in strong direct light, such as a desk area, a bedroom or a hallway. A single large piece can serve as a window onto a scene, and a pair, for example the planet and the star burst, sets up a contrast between a calm shape and a burst of lines.',
+          'If you like seeing how a shape reacts to its numbers before you choose, /play/ lets you change a strange attractor live. For other dark pieces, the cyberpunk wall art guide covers city skylines drawn from sound.',
+        ],
+      },
+      {
+        h: 'Our space and sci-fi posters',
+        p: [
+          'Each piece on this page is written in JavaScript and drawn by a program from the equations shown, and the product page lists the exact numbers behind it. The design is original and nothing is retouched afterwards.',
+          'Each poster is made to order, unframed or framed, and ships worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is space wall art?', a: 'It is art showing planets, stars, nebulae or deep space, either as astronomical photographs or as illustrations of imagined scenes.' },
+      { q: 'What is sci-fi wall art?', a: 'It is art that shows scenes from science fiction, such as other worlds, space stations or wormholes. The scenes are imagined, so they are drawn rather than photographed.' },
+      { q: 'How is a planet drawn with code?', a: 'A program places points on a sphere, projects them onto the flat image by dividing by depth, and adds up the light that lands on each pixel.' },
+      { q: 'Has a wormhole ever been observed?', a: 'No. Einstein and Rosen described the idea in 1935, but no wormhole has been observed, so every picture of one is an imagined scene.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
