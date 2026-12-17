@@ -30,3 +30,4 @@
 2026-12-13 | gifts-for-physicists | Gifts for Physicists: Posters Drawn From Real Equations | ~940 words | published
 2026-12-15 | thomas-attractor | Thomas Attractor: Equations and the b Parameter | ~1,020 words | published
 2026-12-16 | space-wall-art | Space Wall Art: Sci-Fi Scenes Drawn From Maths | ~950 words | published
+2026-12-17 | dark-wall-art | Dark Wall Art: Styling Glowing Lines on Black | ~950 words | published

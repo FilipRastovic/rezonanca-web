@@ -3235,6 +3235,93 @@ export const GUIDES: Guide[] = [
       { q: 'Has a wormhole ever been observed?', a: 'No. Einstein and Rosen described the idea in 1935, but no wormhole has been observed, so every picture of one is an imagined scene.' },
     ],
   },
+  {
+    slug: 'dark-wall-art',
+    series: '',
+    shop: ['ponoc', 'lorenc', 'dim', 'oreol'],
+    title: 'Dark Wall Art: Styling Glowing Lines on Black',
+    desc: 'Dark wall art explained: how light lines on a near-black ground are drawn from equations, how light in a room changes them, and how to hang a dark print.',
+    h1: 'Dark wall art: styling glowing lines on black',
+    kicker: 'Guide // Dark art',
+    lead: 'Dark wall art is art on a black or near-black ground, where the subject is a few bright lines or soft areas of light instead of filled colour. This page explains how four such pieces are drawn from equations, why light behaves differently on dark paper than on a screen, and how to hang a dark print so it works in a room.',
+    updated: '2026-12-17',
+    sections: [
+      {
+        h: 'What makes a piece dark art',
+        p: [
+          'A dark print is not simply a picture with a low brightness. Most of the paper is close to black, and the image is made of thin strokes, points or soft glows that carry all the information. The eye reads those marks as light because nothing around them competes.',
+          'For the contrast formula and how it applies to neon-style cities, see the cyberpunk wall art guide. This page is about the other side: how the dark pieces are built, and how to live with them on a wall.',
+        ],
+      },
+      {
+        h: 'Midnight: a quiet city from a sound',
+        p: [
+          'Our Midnight poster is a city in near-silence. It is drawn from a spectrogram of a made-up sound, with frequency band along one axis and time slice along the other, and the strength in each cell becomes the height of a tower. The sound wave art guide explains spectrograms.',
+          'The grid is 44 × 44, so there are 1,936 towers. The tallest peaks are 26 and 10 units, but the mean height is only 0.031, so almost every tower is tiny and a few stand out. On a dark ground that gives a silver field with a handful of bright points.',
+        ],
+        f: 'H(i, j) = (0.75·s(i/G)·s(j/G) + 0.25·n(i, j))^2.1 · c(i, j)',
+        piece: 'ponoc',
+        caption: 'Midnight: 44 × 44 grid, 1,936 towers, tallest peaks 26 and 10, mean height 0.031.',
+      },
+      {
+        h: 'Tightly Woven: one line, drawn for a long time',
+        p: [
+          'The Tightly Woven poster draws a single trajectory of the Lorenz system, the three equations Edward Lorenz published in 1963 for a simplified model of convection. The values are σ = 10, ρ = 28 and β = 8/3. The program steps through the equations 260,000 times with a fourth-order Runge-Kutta integrator and a time step of 0.004, and plots every point.',
+          'The path never repeats and never settles, so the line keeps weaving over itself. The largest Lyapunov exponent of this drawing is 0.907, which measures how fast two nearby starts pull apart. A thin line is all it takes: on black the weave reads as a glowing knot. The Lorenz attractor guide covers the system in detail.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: Lorenz system, σ = 10, ρ = 28, β = 2.667, 260,000 RK4 steps, step 0.004, Lyapunov 0.907.',
+      },
+      {
+        h: 'Smoke: light as a count',
+        p: [
+          'Smoke is a fractal flame with a threefold symmetry, drawn from about 10,000,000 particles. Each particle is moved again and again by a set of functions, and the program counts how many land on each pixel. A flame has no lines at all: a pixel is bright because many points visited it.',
+          'The raw count would be dominated by a few very hot pixels, so the brightness is compressed with a logarithm. That is what gives a flame its soft edges and a bright core, and it is why this kind of image needs a dark ground, because the faintest wisps are only a few visits above zero. The fractal flame guide explains the iteration itself.',
+        ],
+        f: 'L = log(1 + n) / log(1 + nₘₐₓ)',
+        piece: 'dim',
+        caption: 'Smoke: fractal flame with threefold symmetry, seed 3, about 10,000,000 particles.',
+      },
+      {
+        h: 'Halo: rings and envelopes',
+        p: [
+          'Halo is made of 15 rings. Each ring i has a base radius Rᵢ, and an envelope env(θ) changes its shape around the circle. The envelope is a sum of Gaussian bumps, here three of them, so the rings swell in some directions and stay calm in others. The carrier frequency is 48 and the drawing has 13,500 samples.',
+          'Fine lines like these are where a dark ground helps most. A light line on dark paper stays legible even when it is thin, because the gaps between the rings stay black and the rings do not merge.',
+        ],
+        f: 'rᵢ(θ) = Rᵢ + A·env(θ)·eᵢ·(1.56·n₁(θ)² + 0.45·|sin(f·θ + φᵢ)|³·n₂(θ))',
+        piece: 'oreol',
+        caption: 'Halo: 15 rings, carrier 48, 13,500 samples, three Gaussian envelopes.',
+      },
+      {
+        h: 'Print is not a screen',
+        p: [
+          'On a screen black is the absence of emitted light, and the bright lines are lamps. On paper nothing emits light. A dark ink still reflects a little of the light in the room, and a bright line is just paper or ink that reflects more. The picture is therefore always lit by your room, not by itself.',
+          'That is the main practical difference. A dark print looks best under soft, indirect light, and it loses depth under a strong lamp or in a spot that catches glare, because the reflection lifts the dark areas toward grey. A matte surface helps because it scatters the reflection instead of showing a mirror image of the window.',
+        ],
+      },
+      {
+        h: 'How to hang a dark print',
+        p: [
+          'Choose a wall that does not face a window directly. A hallway, a desk area, a reading corner and a bedroom wall are all good places. A pale or neutral wall around a dark print gives a strong frame by contrast, while a dark wall makes the print feel like a lit opening.',
+          'One large print works as a single focal point. Two or three of the same size in a row work as a set, and mixing a dense piece such as Midnight with a calm one such as Halo balances the detail. If you want to see how a shape changes with its numbers first, /play/ lets you change a strange attractor live.',
+        ],
+      },
+      {
+        h: 'Our dark posters',
+        p: [
+          'Every piece on this page is written in JavaScript and drawn by a program from the equations shown, and each product page lists the exact numbers behind it. The design is original and nothing is retouched afterwards.',
+          'Each poster is made to order, unframed or framed, and ships worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is dark wall art?', a: 'It is art on a black or very dark ground, where bright lines or glows carry the image. It suits rooms with soft light and can be painted, photographed or drawn by a program.' },
+      { q: 'Do dark prints work in a bright room?', a: 'They work best away from direct light, because glare lifts the dark areas toward grey and reduces the contrast. A wall that does not face a window is usually a better choice.' },
+      { q: 'Why do thin lines look like light on a dark background?', a: 'The eye judges brightness by comparison, and a near-black surround leaves nothing to compare a line with except the darkness. That makes even a thin line read as bright.' },
+      { q: 'What colour wall suits a dark poster?', a: 'A neutral or pale wall frames a dark print strongly, while a dark wall makes it look like a lit opening. Both work, so it depends on the effect you want in the room.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
