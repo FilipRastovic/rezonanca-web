@@ -3322,6 +3322,99 @@ export const GUIDES: Guide[] = [
       { q: 'What colour wall suits a dark poster?', a: 'A neutral or pale wall frames a dark print strongly, while a dark wall makes it look like a lit opening. Both work, so it depends on the effect you want in the room.' },
     ],
   },
+  {
+    slug: 'halvorsen-attractor',
+    series: '',
+    shop: ['halvorsen', 'lorenc', 'tomas', 'aizava', 'resler', 'cen'],
+    title: 'Halvorsen Attractor: Equations and the a Parameter',
+    desc: 'The Halvorsen attractor is a three-equation flow with one parameter a and a cyclic symmetry. See the equations, what a does and the numbers in our poster.',
+    h1: 'Halvorsen attractor: equations and the a parameter',
+    kicker: 'Guide // Strange attractors',
+    lead: 'The Halvorsen attractor is a chaotic flow of three equations with a single parameter a, in which each coordinate is damped by a, pulled by the other two and pushed by the square of the next one. This page writes out the equations, explains the cyclic symmetry behind the three lobes, shows what a controls and gives the numbers behind our poster.',
+    updated: '2026-12-18',
+    sections: [
+      {
+        h: 'The three equations',
+        p: [
+          'The system follows a point (x, y, z) through space. At every position the equations give its velocity, and a program steps the point forward in small increments of time. The whole path is the picture.',
+          'Each equation has a damping term, minus a times the coordinate, a linear pull of minus 4 times each of the other two coordinates, and one square. The squares are the only nonlinear terms, and each one belongs to a different variable: y² in the first equation, z² in the second and x² in the third.',
+        ],
+        f: 'dx/dt = −ax − 4y − 4z − y²\ndy/dt = −ay − 4z − 4x − z²\ndz/dt = −az − 4x − 4y − x²',
+      },
+      {
+        h: 'Cyclic symmetry',
+        p: [
+          'Replace x by y, y by z and z by x, and the first equation turns into the second, the second into the third and the third into the first. The system is cyclically symmetric, so no axis is special, and the picture it draws repeats three times around the diagonal x = y = z.',
+          'Unlike the Thomas system, there is no sign flip symmetry here. The squares do not change sign when a coordinate does, so the picture is not balanced around the origin. The Thomas attractor guide covers the other cyclic flow in our series.',
+        ],
+        f: '(x, y, z) → (y, z, x)',
+      },
+      {
+        h: 'What a does',
+        p: [
+          'The parameter a is a friction. Each coordinate loses a share a of its value per unit of time, while the coupling terms keep pushing it. Add the three diagonal terms of the Jacobian and the divergence is −3a, so a small blob of starting points contracts like e^(−3at).',
+          'For a = 1.4 the contraction rate is 4.2 per unit of time. That is fast, and it is why the path lies on a thin sheet-like set instead of filling space. The set has zero volume but the path on it still never repeats.',
+        ],
+        f: 'div = ∂(dx/dt)/∂x + ∂(dy/dt)/∂y + ∂(dz/dt)/∂z = −3a',
+      },
+      {
+        h: 'Fixed points and the diagonal',
+        p: [
+          'On the diagonal x = y = z = s all three equations become the same one, ds/dt = −s(a + 8 + s). It is zero at s = 0 and at s = −(a + 8). For a = 1.4 that gives the origin and the point (−9.4, −9.4, −9.4).',
+          'The Jacobian at the origin has −a on the diagonal and −4 everywhere else. Its eigenvalues are −a − 8 along the diagonal and −a + 4 twice. For a = 1.4 these are −9.4 and 2.6, so the origin pulls the path in along the diagonal and pushes it away in the plane across it. That mix of pulling in and pushing out is what folds the path around the centre.',
+        ],
+        f: 'ds/dt = −s(a + 8 + s)\nλ = −a − 8,   −a + 4,   −a + 4',
+      },
+      {
+        h: 'Three lobes around the diagonal',
+        p: [
+          'The path circles the diagonal and flings out along three directions that are a third of a turn apart, which comes straight from the cyclic symmetry. Each lobe is folded over its neighbour, and the path moves from lobe to lobe in an order that never repeats.',
+          'The Lorenz attractor has two wings and a pair of fixed points that the path circles. The Halvorsen system has three lobes tied to one symmetry axis, so the look is different even though both are drawn from three coupled equations.',
+        ],
+        piece: 'halvorsen',
+        caption: 'Waves: the Halvorsen system with a = 1.4, 260,000 steps, RK4 with dt = 0.004, Lyapunov exponent 0.694.',
+      },
+      {
+        h: 'How the path is computed',
+        p: [
+          'The equations have no closed-form solution, so the program integrates them numerically with the fourth-order Runge-Kutta method, RK4. For Waves the time step is 0.004 and the run is 260,000 steps from the start (−8.73, −3.56, 1.404), a total time of 1,040 units.',
+          'RK4 takes four slope measurements per step and combines them. That keeps the path on the true attractor over a long run, which matters here because the contraction is strong and the motion is fast.',
+        ],
+        f: 'x(t + Δt) = x(t) + (Δt/6)·(k₁ + 2k₂ + 2k₃ + k₄)',
+      },
+      {
+        h: 'Measuring the chaos',
+        p: [
+          'Our program measures the Lyapunov exponent while it draws. For Waves it is λ = 0.694. A positive value means two paths that start close together separate exponentially, so the motion is chaotic. The butterfly effect guide explains what that means in practice.',
+          'A gap between two Halvorsen paths doubles in about ln 2 / 0.694, or 1.0 time unit. The Lorenz piece, Tightly Woven, has λ = 0.907 and a doubling time of about 0.8, so the two systems forget their starting point at a similar pace, while the slower Thomas piece takes about 20 units.',
+        ],
+        f: 'λ = 0.694   ⇒   doubling time ≈ ln 2 / λ ≈ 1.0',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system, σ = 10, ρ = 28, β = 2.667, RK4 with dt = 0.004 over 260,000 steps, λ = 0.907.',
+      },
+      {
+        h: 'Where the exponents add up',
+        p: [
+          'A three-dimensional flow has three Lyapunov exponents, and their sum equals the average divergence. Here that is −3a = −4.2. One exponent is positive, 0.694. A flow always has one exponent equal to zero, along the direction of the path, so the third is −4.2 − 0.694, or about −4.894.',
+          'The path stretches in one direction at rate 0.694 and is squeezed in another about seven times faster. A strong squeeze with a weaker stretch is the mark of a strange attractor, and the strange attractor guide gives the general picture.',
+        ],
+        f: 'λ₁ + λ₂ + λ₃ = −3a\n0.694 + 0 + λ₃ = −4.2   ⇒   λ₃ ≈ −4.894',
+      },
+      {
+        h: 'Our poster and the code behind it',
+        p: [
+          'Waves is the Halvorsen system drawn by a program written in JavaScript, with a = 1.4, the RK4 integrator and the start point listed above. The view angles are 85.3°, −4.1° and −14.3°, and the path covers 35.5 percent of the image area. The glow and shading come from the path alone, and you can change a strange attractor live on /play/.',
+          'The attractor series also has Lorenz, Thomas, Aizawa and Rössler pieces, each from its own equations. The product page lists the numbers for each one. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What are the Halvorsen attractor equations?', a: 'They are dx/dt = −ax − 4y − 4z − y², dy/dt = −ay − 4z − 4x − z² and dz/dt = −az − 4x − 4y − x², with one parameter a, commonly set to 1.4.' },
+      { q: 'What does the parameter a do?', a: 'It is a friction. The divergence of the flow is −3a, so a larger a squeezes the path harder, and for large enough a the motion dies down to a fixed point.' },
+      { q: 'Why does it have three lobes?', a: 'The equations are cyclically symmetric: swapping x to y, y to z and z to x gives the same system, so the picture repeats three times around the diagonal.' },
+      { q: 'Is the system chaotic?', a: 'Yes for a = 1.4: the measured Lyapunov exponent is 0.694, which is positive, so nearby paths separate exponentially, doubling their gap about every 1.0 time unit.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

@@ -31,3 +31,4 @@
 2026-12-15 | thomas-attractor | Thomas Attractor: Equations and the b Parameter | ~1,020 words | published
 2026-12-16 | space-wall-art | Space Wall Art: Sci-Fi Scenes Drawn From Maths | ~950 words | published
 2026-12-17 | dark-wall-art | Dark Wall Art: Styling Glowing Lines on Black | ~950 words | published
+2026-12-18 | halvorsen-attractor | Halvorsen Attractor: Equations and the a Parameter | ~1,000 words | published
