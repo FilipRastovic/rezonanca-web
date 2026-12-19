@@ -39,7 +39,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] space-wall-art | space wall art (Etsy), sci fi wall art (Etsy), sci fi poster | stanica, anomalija, supernova, dvojna-zvezda, crvotocina | sci-fi and space drawn from maths, not photos - DONE 2026-12-16 https://rezonanca.art/guide/space-wall-art/
 - [x] dark-wall-art | dark wall art (Etsy), dark aesthetic wall art | ponoc, lorenc, dim, oreol | why dark grounds make glowing lines work; styling a dark wall - DONE 2026-12-17 https://rezonanca.art/guide/dark-wall-art/
 - [x] halvorsen-attractor | halvorsen attractor | halvorsen | the cyclic equations, three-lobed shape - DONE 2026-12-18 https://rezonanca.art/guide/halvorsen-attractor/
-- [ ] lyapunov-exponent | lyapunov exponent, lyapunov exponent explained | lorenc, tomas | how we measure it while drawing, numbers from src/data/math
+- [x] lyapunov-exponent | lyapunov exponent, lyapunov exponent explained | lorenc, tomas | how we measure it while drawing, numbers from src/data/math - DONE 2026-12-19 https://rezonanca.art/guide/lyapunov-exponent/
 - [ ] rossler-attractor | rossler attractor | resler | simplest chaotic flow, one nonlinear term
 - [ ] office-wall-art | office wall art (Etsy), home office art | metropola, lorenc, svila | art for desks and video calls, size by wall
 - [ ] four-dimensional-art | 4d art, 4d geometry art, 3-sphere | snop, dvojstvo, vrtlog, caura | seeing 4D through projections; link Hopf guide

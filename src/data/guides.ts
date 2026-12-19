@@ -3415,6 +3415,100 @@ export const GUIDES: Guide[] = [
       { q: 'Is the system chaotic?', a: 'Yes for a = 1.4: the measured Lyapunov exponent is 0.694, which is positive, so nearby paths separate exponentially, doubling their gap about every 1.0 time unit.' },
     ],
   },
+  {
+    slug: 'lyapunov-exponent',
+    series: '',
+    shop: ['lorenc', 'tomas', 'halvorsen', 'aizava', 'resler', 'chaos-1'],
+    title: 'Lyapunov Exponent Explained: Formula and Meaning',
+    desc: 'The Lyapunov exponent is the average rate at which nearby paths separate. See the formula, what its sign means, how it is computed and values in our posters.',
+    h1: 'Lyapunov exponent explained: formula and meaning',
+    kicker: 'Guide // Chaos theory',
+    lead: 'The Lyapunov exponent is the average exponential rate at which two nearby paths of a system move apart or together, and a positive value is the standard test for chaos. This page gives the formula, explains what a positive, zero and negative value mean, shows how the number is computed and compares the exponents of two of our posters.',
+    updated: '2026-12-19',
+    sections: [
+      {
+        h: 'The definition',
+        p: [
+          'Start two copies of a system at points that differ by a tiny distance δ₀. Follow both and measure the distance δ(t) between them as time passes. If the distance behaves like an exponential, the exponent in that exponential is the Lyapunov exponent λ, named after the Russian mathematician Aleksandr Lyapunov.',
+          'Because the exponent is an average over a long time, it is defined as a limit. Taking the logarithm turns the exponential growth into a straight line, and λ is the slope of that line.',
+        ],
+        f: 'λ = lim (1/t) · ln( |δ(t)| / |δ₀| )',
+      },
+      {
+        h: 'What the sign tells you',
+        p: [
+          'A negative λ means nearby paths come together. This is a system that settles, such as a damped pendulum that comes to rest. A zero λ means the gap stays about the same size, as for a point moving steadily around a circle. A positive λ means nearby paths separate exponentially, which is the sensitivity to the starting state described in the butterfly effect guide.',
+          'A positive λ alone is not the whole definition of chaos, since the motion must also stay bounded. A path that simply flies off to infinity can separate from its neighbour too. A bounded path with a positive exponent, one that never settles and never repeats, is what we call chaotic.',
+        ],
+        f: 'λ < 0: paths converge\nλ = 0: gap stays the same\nλ > 0: paths separate like e^(λt)',
+      },
+      {
+        h: 'An exponent you can compute by hand',
+        p: [
+          'For the simple flow dx/dt = −x, two starts at distance δ₀ stay at distances δ₀·e^(−t), so λ = −1. Every gap shrinks by a factor e each time unit, and the system forgets its start.',
+          'For maps, where the state jumps from step to step, the exponent is the average of ln |f\'(x)| along the orbit, because the derivative says how much a tiny gap is stretched in one step. For the logistic map with r = 4 this average equals ln 2, about 0.693, so a gap doubles with every step.',
+        ],
+        f: 'dx/dt = −x   ⇒   δ(t) = δ₀·e^(−t)   ⇒   λ = −1\nλ = average of ln |f\'(xₙ)| over the orbit',
+      },
+      {
+        h: 'Why a flow has several exponents',
+        p: [
+          'A system with three variables can stretch or squeeze in three independent directions, so it has three exponents, ordered λ₁ ≥ λ₂ ≥ λ₃. They are called the Lyapunov spectrum. The number people usually quote is the largest one, λ₁, because it controls how fast the first small error grows.',
+          'Two facts fix the others for a flow. One exponent is zero, because two points on the same path just slide along it and their gap does not grow. And the three exponents add up to the average divergence of the equations, which is the rate at which a small volume of starting points shrinks.',
+        ],
+        f: 'λ₁ + λ₂ + λ₃ = average divergence\nchaotic flow: λ₁ > 0,  λ₂ = 0,  λ₃ < 0',
+      },
+      {
+        h: 'How it is computed',
+        p: [
+          'There is no formula for λ that works for most chaotic systems, so it is estimated. A common method follows the main path and a second path started a tiny distance away. After a short time the gap is measured and its logarithmic growth is added to a running total. The second path is then pulled back to the original small distance, along the same direction, and the process repeats. The total divided by the elapsed time is the estimate.',
+          'The pulling back is the key step. Without it the gap would grow to the size of the attractor, where it can no longer grow, and the estimate would fall to zero. Our program estimates the exponent while it draws each attractor and prints it on the product page.',
+        ],
+        f: 'λ ≈ (1/(N·Δt)) · Σ ln( dₖ / d₀ )',
+      },
+      {
+        h: 'The Lorenz poster: λ = 0.907',
+        p: [
+          'Tightly Woven draws the Lorenz system with σ = 10, ρ = 28 and β = 2.666667, using the fourth-order Runge-Kutta method with a step of 0.004 for 260,000 steps. Its measured exponent is 0.907. A gap doubles in ln 2 / 0.907, about 0.76 time units.',
+          'The divergence of the Lorenz equations is the constant −(σ + 1 + β), which is −13.667. With the zero exponent and λ₁ = 0.907, the third exponent must be about −14.574. The path is stretched slowly in one direction and squeezed about sixteen times faster in another, which is why it lies on a thin surface with the two-winged shape covered in the Lorenz attractor guide.',
+        ],
+        f: 'λ₁ + 0 + λ₃ = −(σ + 1 + β) = −13.667\nλ₃ ≈ −13.667 − 0.907 = −14.574',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system, σ = 10, ρ = 28, β = 2.666667, 260,000 RK4 steps, step 0.004, λ = 0.907.',
+      },
+      {
+        h: 'The Thomas poster: λ = 0.034',
+        p: [
+          'Together draws the Thomas system with b = 0.18, for 420,000 steps of size 0.03, so the total time is 12,600 units. Its exponent is 0.034, about twenty-seven times smaller than the Lorenz value. A gap doubles only after ln 2 / 0.034, about 20.4 time units.',
+          'The divergence here is −3b = −0.54, so the third exponent is about −0.574. Both the stretching and the squeezing are gentle, and the path is a slow tangle instead of a fast fold. The Thomas attractor guide shows how changing b moves between order and chaos.',
+        ],
+        f: 'λ₁ + 0 + λ₃ = −3b = −0.54\nλ₃ ≈ −0.54 − 0.034 = −0.574',
+        piece: 'tomas',
+        caption: 'Together: the Thomas system, b = 0.18, 420,000 RK4 steps, step 0.03, λ = 0.034.',
+      },
+      {
+        h: 'Lyapunov time and what the number is good for',
+        p: [
+          'The reciprocal 1/λ is the Lyapunov time, the time over which a small error grows by a factor of e, about 2.7. For Tightly Woven it is about 1.1 time units and for Together about 29. It gives a rough horizon beyond which a prediction made from an imperfect start is no longer reliable.',
+          'The exponent also has limits. It is an average, so it hides how the stretching varies along the path. It also depends on the time units of the equations, so only systems measured in the same units can be compared directly. And an estimate from a finite run is a number with some error, not an exact value.',
+        ],
+        f: 'T = 1/λ',
+      },
+      {
+        h: 'Our posters and the exponent',
+        p: [
+          'Each of our attractor pieces is written in JavaScript and drawn by a program from its equations. The product page for each one lists the parameters, the integrator and the measured exponent, and you can change a flow\'s parameters live in /play/ to watch the picture move between order and chaos. The strange attractor guide covers the shapes in general.',
+          'The design of each poster is original and made to order, unframed or framed, shipped worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What does the Lyapunov exponent measure?', a: 'It measures the average exponential rate at which two nearby paths of a system separate or approach each other, per unit of time.' },
+      { q: 'What does a positive value mean?', a: 'It means nearby paths separate exponentially fast. If the motion also stays bounded and never repeats, the system is chaotic.' },
+      { q: 'How do you calculate it?', a: 'For a map, average ln |f\'(x)| along an orbit. For a flow, follow two nearby paths, add up the logarithm of how much their gap grows, rescale the gap often and divide by the elapsed time.' },
+      { q: 'What is the Lyapunov time?', a: 'It is 1/λ, the time over which a small error grows by a factor of e. It gives a rough limit on how far ahead a prediction stays useful.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
