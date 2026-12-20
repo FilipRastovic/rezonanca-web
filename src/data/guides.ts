@@ -3509,6 +3509,97 @@ export const GUIDES: Guide[] = [
       { q: 'What is the Lyapunov time?', a: 'It is 1/λ, the time over which a small error grows by a factor of e. It gives a rough limit on how far ahead a prediction stays useful.' },
     ],
   },
+  {
+    slug: 'rossler-attractor',
+    series: '',
+    shop: ['resler', 'lorenc', 'cen', 'aizava', 'tomas', 'halvorsen'],
+    title: 'Rössler Attractor: Equations and the c Parameter',
+    desc: 'The Rössler attractor is a chaotic flow with one nonlinear term. See the three equations, what a, b and c do, the fixed points and the numbers in our poster.',
+    h1: 'Rössler attractor: equations and the c parameter',
+    kicker: 'Guide // Strange attractors',
+    lead: 'The Rössler attractor is a chaotic flow of three equations with just one nonlinear term, a product of z and x, and it draws a flat spiral that is thrown up into a fin and folded back. This page writes out the equations, explains what a, b and c do, finds the fixed points and gives the numbers behind our poster.',
+    updated: '2026-12-20',
+    sections: [
+      {
+        h: 'The three equations',
+        p: [
+          'Otto Rössler published the system in 1976 as a chaotic flow simpler than the Lorenz system. A point (x, y, z) moves through space, the equations give its velocity at every position, and a program steps the point forward in small increments of time. The whole path is the picture.',
+          'The first two equations are linear. Only the third has a nonlinear term, the product z·x. That single product is enough to make the motion chaotic. The usual parameter values are a = 0.2, b = 0.2 and c = 5.7.',
+        ],
+        f: 'dx/dt = −y − z\ndy/dt = x + ay\ndz/dt = b + z(x − c)',
+      },
+      {
+        h: 'One nonlinear term',
+        p: [
+          'The Lorenz equations have two nonlinear terms, xz and xy. The Rössler system has one. Everything that makes the path fold and return comes from the product in the third equation, which switches the z coordinate on and off depending on x.',
+          'The Lorenz attractor guide covers the older system, and the strange attractor guide gives the general picture. Here the point is how little is needed: three equations, seven numbers and one product.',
+        ],
+      },
+      {
+        h: 'The flat spiral',
+        p: [
+          'When z is close to zero, the first two equations decouple from the third and form a plain linear system in the xy plane. Its matrix has the eigenvalues λ = 0.1 ± 0.995i for a = 0.2, so the path spirals outward from the centre, growing by a factor of about e^0.1 per unit of time, and turns once in roughly 6.3 time units.',
+          'A pure outward spiral would escape to infinity. The third equation prevents that, and it does so only when the spiral gets wide enough.',
+        ],
+        f: 'x\' = −y,   y\' = x + ay\nλ = (a ± √(a² − 4)) / 2 = 0.1 ± 0.995i',
+      },
+      {
+        h: 'The fin and the fold',
+        p: [
+          'In the third equation, z grows when x is larger than c and decays when x is smaller. While the spiral is narrow, x stays below 5.7 and z stays near zero. Once the spiral reaches x > c, z is pushed up, and the term −z in the first equation then pulls x back down.',
+          'The path rises into a fin above the plane, folds over, and falls back onto the spiral at a smaller radius. Spiralling out, climbing, folding and falling back repeat forever without the path ever repeating, which is the stretching and folding behind chaos.',
+        ],
+        piece: 'resler',
+        caption: 'Bullseye: the Rössler system with a = 0.2, b = 0.2 and c = 5.7, integrated with RK4 for 340,000 steps from seed 1.',
+      },
+      {
+        h: 'Fixed points',
+        p: [
+          'Setting all three velocities to zero gives y = −z and x = −ay = az, and then a quadratic in z. For a = b = 0.2 and c = 5.7 it has two solutions, so the system has two fixed points. One lies very near the origin, at about (0.007, −0.035, 0.035), and the other far out at about (5.69, −28.46, 28.46).',
+          'The inner point sits in the middle of the spiral and repels the path, which is why the picture has a hole in the centre. The outer point lies far from the attractor and the path never gets near it.',
+        ],
+        f: 'a z² − c z + b = 0\nz = (c ± √(c² − 4ab)) / (2a)',
+      },
+      {
+        h: 'Volume shrinks almost everywhere',
+        p: [
+          'The divergence of the flow is a + x − c. The first equation contributes 0, the second a and the third x − c. With a = 0.2 and c = 5.7 the divergence is x − 5.5, which is negative while x is below 5.5.',
+          'A small blob of starting points therefore shrinks in volume while the path is on the spiral and expands only briefly during the climb up the fin. On average the flow contracts, so the path lies on a thin set of zero volume, which is the mark of a strange attractor.',
+        ],
+        f: 'div = 0 + a + (x − c) = x − 5.5',
+      },
+      {
+        h: 'What a, b and c do',
+        p: [
+          'The parameter c matters most. For small c, with a = b = 0.2, the path settles onto a single closed loop. As c increases, the loop splits into a loop that closes after two turns, then four, and so on in a period-doubling cascade that ends in chaos. The value 5.7 lies in the chaotic range.',
+          'The parameters a and b set the shape and the pace. The value a controls how fast the flat spiral grows, and b sets a small constant push on z that keeps it from sticking at zero. The same road from order to chaos appears in the Thomas attractor guide, with the parameter b there.',
+        ],
+        f: 'small c: one loop\nlarger c: 2, 4, 8 ... turns, then chaos',
+      },
+      {
+        h: 'Comparing it with the Lorenz system',
+        p: [
+          'Both systems have three equations and a path that never repeats, but the shapes differ. The Lorenz path circles two fixed points, switching between two wings. The Rössler path makes one wide turn on a single band and occasionally lifts into a fin.',
+          'In the Lorenz system the divergence is a constant, so the volume contracts at the same rate everywhere. In the Rössler system the divergence depends on x, so the contraction is uneven along the path.',
+        ],
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system, drawn by the same kind of program, with 260,000 RK4 steps.',
+      },
+      {
+        h: 'Our poster and the code behind it',
+        p: [
+          'Bullseye is the Rössler system drawn by a program written in JavaScript. The equations are the ones above with a = 0.2, b = 0.2 and c = 5.7, the path is followed with the fourth-order Runge-Kutta method, RK4, for 340,000 steps, and the glow comes from the path alone. You can try a strange attractor live on /play/.',
+          'The attractor series also has Lorenz, Aizawa, Thomas and Halvorsen pieces, each from its own equations. The product page lists the numbers for each one. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What are the Rössler attractor equations?', a: 'They are dx/dt = −y − z, dy/dt = x + ay and dz/dt = b + z(x − c), usually with a = 0.2, b = 0.2 and c = 5.7.' },
+      { q: 'Why is the Rössler attractor simpler than the Lorenz attractor?', a: 'It has only one nonlinear term, the product z·x, while the Lorenz equations have two. The other terms are linear.' },
+      { q: 'What does the parameter c do?', a: 'It controls the route to chaos. A small c gives a single loop, a larger c doubles the loop again and again, and c = 5.7 lies in the chaotic range.' },
+      { q: 'How many fixed points does it have?', a: 'Two. For a = b = 0.2 and c = 5.7, one lies close to the origin at the centre of the spiral and the other lies far away at about (5.69, −28.46, 28.46).' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

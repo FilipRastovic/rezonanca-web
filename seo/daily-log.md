@@ -33,3 +33,4 @@
 2026-12-17 | dark-wall-art | Dark Wall Art: Styling Glowing Lines on Black | ~950 words | published
 2026-12-18 | halvorsen-attractor | Halvorsen Attractor: Equations and the a Parameter | ~1,000 words | published
 2026-12-19 | lyapunov-exponent | Lyapunov Exponent Explained: Formula and Meaning | ~1,100 words | published
+2026-12-20 | rossler-attractor | Rössler Attractor: Equations and the c Parameter | ~1,000 words | published
