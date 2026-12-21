@@ -3600,6 +3600,83 @@ export const GUIDES: Guide[] = [
       { q: 'How many fixed points does it have?', a: 'Two. For a = b = 0.2 and c = 5.7, one lies close to the origin at the centre of the spiral and the other lies far away at about (5.69, −28.46, 28.46).' },
     ],
   },
+  {
+    slug: 'office-wall-art',
+    series: '',
+    shop: ['metropola', 'lorenc', 'svila', 'klifordov-veo', 'drvo-signala'],
+    title: 'Office Wall Art: Posters Drawn From Maths',
+    desc: 'Office wall art for a desk, a home office or a video call background: three pieces drawn from equations, with the numbers behind them and how to pick a size.',
+    h1: 'Office wall art: posters drawn from maths',
+    kicker: 'Guide // Art for the office',
+    lead: 'Office wall art is a picture chosen for a place where you work, so it has to read from a desk, sit quietly behind you on a video call and still reward a second look. This page covers what to check in a piece, three posters drawn from equations that suit a desk wall, and how to choose size and frame.',
+    updated: '2026-12-21',
+    sections: [
+      {
+        h: 'What a work wall needs from a picture',
+        p: [
+          'A wall in a workspace is seen in two ways. You see it from your chair for hours, usually at a distance of two or three metres, and other people see it behind you in a camera frame. A good piece therefore needs a clear overall shape that reads from far away, and fine detail that you discover when you look closer.',
+          'It also should not fight the screen. Dark pieces with thin bright lines tend to sit calmly next to a monitor, because they add no large bright area that competes with it. The three posters below were chosen with these points in mind, and each is drawn by a program from a short set of equations.',
+        ],
+      },
+      {
+        h: 'Metropolis: a city that is a sound',
+        p: [
+          'A spectrogram is a picture of sound over time: one axis is frequency, the other is time, and the height at each point is how loud that frequency is. Our Metropolis poster turns that grid into a city, so each tower is one frequency band at one moment.',
+          'The height H of the tower at band i and time slice j mixes a smooth signal s with a little noise n, raised to a power so that the tallest towers stand out. The signal s itself is a sum of sine waves, shaped by Gaussian swells that rise and fall once. The grid is 26 × 26, which makes 676 towers. The sound wave art guide explains the same building blocks.',
+        ],
+        f: 'H(i, j) = (0.75·s(i/G)·s(j/G) + 0.25·n(i, j))^2.1 · c(i, j)',
+        piece: 'metropola',
+        caption: 'Metropolis: a 26 × 26 grid, 676 towers, four partials, three Gaussian swells.',
+      },
+      {
+        h: 'Tightly Woven: three equations on a desk wall',
+        p: [
+          'Tightly Woven is the Lorenz system, which Edward Lorenz published in 1963 as a simple model of air rising and falling in the atmosphere. Three coupled equations give the speed of a point in three dimensions, and the point never repeats its path, yet stays inside a butterfly-shaped region.',
+          'Our poster uses the classic values σ = 10, ρ = 28 and β = 8/3. The program starts at x = -6.353, y = -4.015, z = 27.645 and takes 260,000 steps of size 0.004 with the Runge-Kutta 4 method, then draws the path as one thin line. For the theory, read the Lorenz attractor guide, and for the idea behind the shape, the strange attractor guide.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: Lorenz system, σ = 10, ρ = 28, β = 2.667, 260,000 RK4 steps, dt = 0.004.',
+      },
+      {
+        h: 'Silk: a ribbon of lines for a quiet corner',
+        p: [
+          'Silk is a different kind of picture. It is one ribbon in space, drawn as 150 thin lines that twist as they travel. At each point along the centre curve C(t), the cross-section is spread by a height h(t) and turned by an angle θ(t), so the ribbon widens and narrows in time.',
+          'The twist angle grows by 2π·k per unit of t, where k is 2.094 for this piece, with a little noise added for a natural drift. The width h follows the same kind of swell signal as in Metropolis. The poster has 105,150 samples in total.',
+        ],
+        f: 'θ(t) = 2π·k·t + θ₀ + 1.4·noise(3t)',
+        piece: 'svila',
+        caption: 'Silk: one ribbon, 150 lines, 2.094 twists, 105,150 samples.',
+      },
+      {
+        h: 'Behind you on a video call',
+        p: [
+          'On camera, fine lines can blur or shimmer after video compression, so a piece with a bold overall shape is safer. A wall that is slightly to the side of the camera, with a plain colour around the frame, also keeps the picture from competing with your face.',
+          'Metropolis suits this because its towers form a clear silhouette. Tightly Woven is better for the wall you face, where the thin line can be followed with the eye. Silk sits well in a corner or beside a window, where the ribbon is seen at an angle.',
+        ],
+      },
+      {
+        h: 'Choosing size and frame for an office',
+        p: [
+          'Every poster comes in 30 × 40 cm (12 × 16 in), 45 × 60 cm (18 × 24 in) or 60 × 80 cm (24 × 32 in). The smallest suits a desk, a shelf or a narrow gap between windows. 45 × 60 works above a desk or a monitor, and 60 × 80 is the choice for a larger wall that people see from across the room.',
+          'A frame helps in a shared office, where a loose print can bend or tear. The maths wall art guide goes further into frames and colours, and the maths gifts guide covers sizes and shipping if the poster is a gift for a colleague.',
+        ],
+      },
+      {
+        h: 'Our posters for the office',
+        p: [
+          'Each piece on this page is written in JavaScript and drawn by a program from the equations shown, and the product page lists the exact numbers behind it. The design is original and nothing is retouched afterwards. If you want to see how a shape reacts to its numbers before choosing, /play/ lets you change a strange attractor live.',
+          'Each poster is made to order, unframed or framed, and ships worldwide. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is good wall art for an office?', a: 'A piece with a clear overall shape that reads from a distance and fine detail that rewards a closer look. Dark pieces with thin bright lines sit calmly beside a monitor.' },
+      { q: 'What size art should I hang above a desk?', a: 'A 45 × 60 cm print works above a desk or a monitor, and 30 × 40 cm suits a shelf or a small gap. Choose 60 × 80 cm for a larger wall seen from across the room.' },
+      { q: 'What art looks good behind you on a video call?', a: 'Choose a piece with a bold silhouette and a plain wall around it, because very fine lines can blur or shimmer after video compression.' },
+      { q: 'Is maths art suitable for a professional office?', a: 'Yes. Pictures drawn from real equations are abstract and quiet, and they start conversations without being loud or personal.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
