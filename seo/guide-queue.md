@@ -42,7 +42,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] lyapunov-exponent | lyapunov exponent, lyapunov exponent explained | lorenc, tomas | how we measure it while drawing, numbers from src/data/math - DONE 2026-12-19 https://rezonanca.art/guide/lyapunov-exponent/
 - [x] rossler-attractor | rossler attractor | resler | simplest chaotic flow, one nonlinear term - DONE 2026-12-20 https://rezonanca.art/guide/rossler-attractor/
 - [x] office-wall-art | office wall art (Etsy), home office art | metropola, lorenc, svila | art for desks and video calls, size by wall - DONE 2026-12-21 https://rezonanca.art/guide/office-wall-art/
-- [ ] four-dimensional-art | 4d art, 4d geometry art, 3-sphere | snop, dvojstvo, vrtlog, caura | seeing 4D through projections; link Hopf guide
+- [x] four-dimensional-art | 4d art, 4d geometry art, 3-sphere | snop, dvojstvo, vrtlog, caura | seeing 4D through projections; link Hopf guide - DONE 2026-12-22 https://rezonanca.art/guide/four-dimensional-art/
 - [ ] stereographic-projection | stereographic projection | snop, inversion-2 | the projection that maps a sphere to a plane, used in Hopf and inversion
 - [ ] fourier-transform | fourier transform explained, fourier series | metropola, tiha-oluja | sine waves adding up; link sound-wave-art
 - [ ] edward-lorenz | edward lorenz | lorenc | the man, the 1963 paper, the rounding error story

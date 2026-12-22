@@ -3677,6 +3677,95 @@ export const GUIDES: Guide[] = [
       { q: 'Is maths art suitable for a professional office?', a: 'Yes. Pictures drawn from real equations are abstract and quiet, and they start conversations without being loud or personal.' },
     ],
   },
+  {
+    slug: 'four-dimensional-art',
+    series: '',
+    shop: ['snop', 'dvojstvo', 'vrtlog', 'caura'],
+    title: '4D Art: How to See Four-Dimensional Geometry',
+    desc: '4D art shows shapes with four space dimensions through shadows, slices and projections. How each method works, with four posters drawn from the 3-sphere.',
+    h1: '4D art: how to see four-dimensional geometry',
+    kicker: 'Guide // 4D geometry',
+    lead: '4D art is a picture of an object that needs four space directions, brought down to a flat surface by projecting or slicing it. This page explains how that works, from the hypercube to the 3-sphere, and how to read four posters drawn this way.',
+    updated: '2026-12-22',
+    sections: [
+      {
+        h: 'What the fourth dimension means here',
+        p: [
+          'In physics the fourth dimension often means time. In geometry it usually means something else: a fourth direction at right angles to length, width and height. We cannot point to it, but we can write it down. A point gets four coordinates instead of three, and distance is measured by the same rule as before, with one more square under the root.',
+          'That is enough to define shapes, turn them and measure them exactly. The only hard part is looking at them. A screen or a sheet of paper has two directions, so every picture of a four-dimensional object has to give up two. The choice of what to give up is where the art begins.',
+        ],
+        f: 'r = √(x² + y² + z² + w²)',
+      },
+      {
+        h: 'Learning from one dimension down',
+        p: [
+          'The usual way in is by analogy. Edwin Abbott\'s book Flatland, from 1884, describes beings who live in a plane and cannot imagine "up". When a ball passes through their world, they see a dot that grows into a circle, shrinks and vanishes. They never see the ball, only its cross-sections.',
+          'We are in the same position one step higher. A four-dimensional ball passing through our space would appear as a small sphere that swells and then shrinks away. For a ball of radius 1, the slice at height w in the fourth direction is an ordinary sphere whose radius follows from the Pythagorean theorem.',
+        ],
+        f: 'x² + y² + z² = 1 − w²,   −1 ≤ w ≤ 1',
+      },
+      {
+        h: 'The hypercube',
+        p: [
+          'Move a point and it traces a segment. Move the segment sideways and you get a square. Lift the square and you get a cube. Move the cube in a fourth direction and the result is a hypercube, or tesseract, a word used by Charles Howard Hinton in 1888.',
+          'Each step doubles the corners and joins every old corner to its copy. That is why the counting stays simple even when the picture does not. A tesseract has 16 corners, 32 edges, 24 square faces and 8 cubes as its cells.',
+          'Salvador Dalí used an unfolded tesseract in his 1954 painting Crucifixion (Corpus Hypercubus). Eight cubes form a cross, the way six squares can be unfolded from a cube.',
+        ],
+        f: 'corners = 2ⁿ,   edges = n·2ⁿ⁻¹',
+      },
+      {
+        h: 'Projection: the shadow of a shape',
+        p: [
+          'A slice shows one thin part at a time. A projection shows the whole object at once, like a shadow. Hold a wire cube under a lamp and you can get a small square inside a large one, joined at the corners. The small square is the face farther from the lamp.',
+          'The same rule in four dimensions divides by the distance in the fourth direction. Cells that are near in w come out large and far ones small, so a tesseract appears as a cube inside a cube. The inner cube is not really smaller. It is only farther away in a direction we cannot see.',
+          'Every projection loses something. Edges seem to cross where the real object has no crossing, and equal lengths look unequal. Reading such a picture means remembering which distortions came from the method.',
+        ],
+        f: '(x, y, z, w) ↦ (x, y, z) · d / (d − w)',
+      },
+      {
+        h: 'The 3-sphere, ring by ring',
+        p: [
+          'Flat-faced solids are one family. The round one is the 3-sphere, all points at distance 1 from a centre in four dimensions. It can be filled with circles in a regular pattern called the Hopf fibration, which gives an artist something fine to draw: not a solid surface, but hundreds of separate lines.',
+          'Our piece Fiber shows this as nested tori, with between 100 and 320 circles in the drawing. Any two of them are linked, even where they look merely close. The Hopf fibration guide explains why, and how the circles are projected into ordinary space.',
+        ],
+        f: '|z₁| = cos η,   |z₂| = sin η,   0 ≤ η ≤ π/2',
+        piece: 'snop',
+        caption: 'Fiber: nested tori of linked circles, projected from the 3-sphere.',
+      },
+      {
+        h: 'Turning an object in four dimensions',
+        p: [
+          'In a plane you turn around a point, and in space around a line. In four dimensions a simple rotation leaves a whole plane fixed. You can also turn in two separate planes at once, each with its own angle, which has no counterpart in ordinary space.',
+          'This matters for pictures. A turn that mixes x with w before projecting can push an inner part outwards and pull an outer part in, so the shape seems to turn inside out. Nothing has stretched: the object is rigid, and only its shadow changes.',
+        ],
+        f: 'x\' = x·cos θ − w·sin θ\nw\' = x·sin θ + w·cos θ',
+        piece: 'dvojstvo',
+        caption: 'Duality: two vortices joined by one bundle of circles.',
+      },
+      {
+        h: 'How to look at a 4D picture',
+        p: [
+          'Start with one line and follow it all the way round. Then pick its neighbour and see where the two pass in front of and behind each other. After a few circles the flat drawing starts to read as depth.',
+          'Next, separate size from distance. A large ring in a projection may simply lie closer to the point the projection is made from. Finally, look for repetition: families of similar curves usually show a symmetry of the original object, which survives even when lengths do not.',
+        ],
+      },
+      {
+        h: 'Our 4D posters',
+        p: [
+          'Four pieces in our shop start from the 3-sphere: Fiber, Duality, Vortex and Cocoon. Vortex is a spiral of circles drawn into its own centre, and Cocoon stands upright as a shell of bright rings. All four use the same map with different choices of circles, so they sit well together as a set or a pair.',
+          'Each is written in JavaScript and drawn by a program from the equations, with every ring computed as one circle in four dimensions. The design is original, and what you see is exactly the print you get, fine art matte paper.',
+        ],
+        piece: 'vrtlog',
+        caption: 'Vortex: a spiral of circles from the 3-sphere.',
+      },
+    ],
+    faq: [
+      { q: 'What is 4D art?', a: 'In geometry, it is a picture of an object with four space dimensions, made by projecting or slicing it. The term is also used for works that add time, such as moving installations.' },
+      { q: 'Can humans visualize the fourth dimension?', a: 'Not directly, since we see in three-dimensional space. We can build a working sense of it from shadows, slices and analogies with lower dimensions.' },
+      { q: 'What is a tesseract?', a: 'It is the four-dimensional version of a cube, with 16 corners, 32 edges, 24 square faces and 8 cubic cells.' },
+      { q: 'What is a 3-sphere?', a: 'It is the set of all points at the same distance from a centre in four-dimensional space, the next step after a circle and an ordinary sphere.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

@@ -35,3 +35,4 @@
 2026-12-19 | lyapunov-exponent | Lyapunov Exponent Explained: Formula and Meaning | ~1,100 words | published
 2026-12-20 | rossler-attractor | Rössler Attractor: Equations and the c Parameter | ~1,000 words | published
 2026-12-21 | office-wall-art | Office Wall Art: Posters Drawn From Maths | ~1,050 words | published
+2026-12-22 | four-dimensional-art | 4D Art: How to See Four-Dimensional Geometry | ~1,200 words | published
