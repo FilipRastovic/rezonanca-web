@@ -230,7 +230,7 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
             <legend class="mono">{tp.size}</legend>
             <div class="pills">
               {shownSizes.map((s) => (
-                <label class="pill" data-formats={sizeFormats(s)}><input type="radio" name="size" value={s} checked={s === S0} /><span class="sz">{s.replace('x', ' × ')} cm{INCH[s] && <small class="in">{INCH[s]}</small>}{s === '28x35' && <small> · {tp.matNote}</small>}</span></label>
+                <label class="pill" data-formats={sizeFormats(s)}><input type="radio" name="size" value={s} checked={s === S0} /><span><em class="sz">{s.replace('x', ' × ')} cm{INCH[s] && <small class="in">{INCH[s]}</small>}{s === '28x35' && <small> · {tp.matNote}</small>}</em></span></label>
               ))}
             </div>
           </fieldset>
@@ -745,7 +745,7 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
   .chips a { padding: 11px 16px; border: 1px solid var(--line); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; }
   .chips a:hover { border-color: var(--cyan); color: var(--cyan); }
 
-  .sz { flex-direction: column; gap: 2px !important; line-height: 1.2; }
+  .sz { display: grid; justify-items: center; gap: 2px; font-style: normal; line-height: 1.2; }
   .sz .in { font-size: 0.8em; color: var(--muted); }
   .bar { display: none; }
   @media (max-width: 900px) {
