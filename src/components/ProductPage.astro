@@ -58,6 +58,7 @@ const mainFor = (look: string, k: string): { src: string; fit: string } | null =
   : look.startsWith('framed-') ? { src: `/framed/${k}-${look.slice(7)}.webp`, fit: 'framed' } // Gelato's own preview (scripts/gelato-previews.mjs)
   : null;
 const first = mainFor(lookOf(F0), p.slug);
+const INCH: Record<string, string> = { '30x40': '12 × 16 in', '45x60': '18 × 24 in', '60x80': '24 × 32 in' };
 const sizeFormats = (s: string) => ACTIVE_FORMATS.filter((f) => (FORMAT_SIZES[f] as string[]).includes(s)).join(' ');
 
 // One gallery per colourway ('' = original); the colour choice swaps the whole set.
@@ -186,7 +187,6 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
           {SALES_OPEN || PRICES_VISIBLE ? (
             <div class="price">
               <p class="eur"><strong id="pp-price">{formatPrice(PRICES[F0][S0 as keyof (typeof PRICES)[typeof F0]]!, lang)}</strong> <span id="pp-usd">{formatUsd(PRICES[F0][S0 as keyof (typeof PRICES)[typeof F0]]!)}</span></p>
-              {SALES_OPEN && <small id="pp-rsd"><span>{formatRsd(PRICES_RSD[F0][S0 as keyof (typeof PRICES_RSD)[typeof F0]]!)}</span> · {tp.rsdNote}</small>}
             </div>
           ) : (
             <div class="price soon">
@@ -230,7 +230,7 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
             <legend class="mono">{tp.size}</legend>
             <div class="pills">
               {shownSizes.map((s) => (
-                <label class="pill" data-formats={sizeFormats(s)}><input type="radio" name="size" value={s} checked={s === S0} /><span>{s.replace('x', ' × ')} cm{s === '28x35' && <small> · {tp.matNote}</small>}</span></label>
+                <label class="pill" data-formats={sizeFormats(s)}><input type="radio" name="size" value={s} checked={s === S0} /><span class="sz">{s.replace('x', ' × ')} cm{INCH[s] && <small class="in">{INCH[s]}</small>}{s === '28x35' && <small> · {tp.matNote}</small>}</span></label>
               ))}
             </div>
           </fieldset>
@@ -254,6 +254,13 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
               {T[lang].cart.add} <span class="arrow">→</span>
             </button>
           </div>
+
+          {SALES_OPEN && (
+            <div class="bar" id="pp-bar" aria-hidden="true">
+              <div class="bar-txt"><strong>{name}</strong><span><b id="pp-bar-price">{formatPrice(PRICES[F0][S0 as keyof (typeof PRICES)[typeof F0]]!, lang)}</b> <i id="pp-bar-what"></i></span></div>
+              <button type="button" class="btn btn--solid" id="pp-bar-add" tabindex="-1">{T[lang].cart.add}</button>
+            </div>
+          )}
 
           <div class="acc">
             <details>
@@ -377,6 +384,9 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
     figEl.dataset.look = look;
     if (changed) document.dispatchEvent(new CustomEvent('pp:look'));
     if (editionEl) editionEl.hidden = format !== 'edition';
+    const barP = document.getElementById('pp-bar-price'), barW = document.getElementById('pp-bar-what');
+    if (barP && priceEl) barP.textContent = priceEl.textContent;
+    if (barW) barW.textContent = `${form.querySelector<HTMLInputElement>('input[name="format"]:checked')?.closest('label')?.textContent?.trim() ?? ''} · ${size.replace('x', ' × ')} cm`;
     Object.assign(orderBtn.dataset, { format, size, frame: String(d.get('frame')), qty: String(qty), tone: String(d.get('tone') || '') });
   };
   form.addEventListener('change', update);
@@ -390,6 +400,20 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
     add({ slug: d.slug!, format: d.format!, size: d.size!, frame: d.frame, qty: +(d.qty || 1), ...(d.tone && d.tone !== 'orig' ? { tone: d.tone } : {}) });
     document.dispatchEvent(new CustomEvent('cart:open'));
   });
+  // Mobile buy bar: shown while the real Add to cart button is off screen (phones only, see CSS).
+  {
+    const bar = document.getElementById('pp-bar');
+    const buy = form.querySelector('.buy');
+    if (bar && buy) {
+      document.getElementById('pp-bar-add')!.addEventListener('click', () => orderBtn.click());
+      new IntersectionObserver(([e]) => {
+        const off = !e.isIntersecting; // real button above or below the screen
+        bar.classList.toggle('on', off);
+        document.documentElement.classList.toggle('pp-bar-on', off);
+      }).observe(buy);
+    }
+  }
+
   // Recently viewed: last pieces this visitor opened (localStorage), newest first, current one left out.
   {
     const sec = document.getElementById('pp-recent')!;
@@ -471,6 +495,18 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
   const wanted = new URLSearchParams(location.search).get('boja');
   const pre = wanted && form.querySelector<HTMLInputElement>(`input[name="tone"][value="${CSS.escape(wanted)}"]`);
   if (pre) { pre.checked = true; setTone(wanted!); update(); }
+  // ?view=room, or a click from a Meta ad (utm_source meta/facebook/instagram): open on the framed print
+  // and the room photo, the same thing the ad showed. Price and button follow (framed, smallest size).
+  const qs = new URLSearchParams(location.search);
+  const fromAd = qs.get('view') === 'room' || /^(meta|facebook|fb|instagram|ig)$/i.test(qs.get('utm_source') || '');
+  const framedIn = form.querySelector<HTMLInputElement>('input[name="format"][value="framed"]');
+  const roomAt = thumbs.findIndex((b) => b.dataset.fit === 'room');
+  const openRoom = () => {
+    if (!fromAd) return;
+    if (framedIn) { framedIn.checked = true; update(); }
+    if (roomAt > 0) show(roomAt);
+  };
+  openRoom();
   // Every visit starts on the first, cheapest option: the browser must not bring back
   // an earlier choice when the page is restored from back/forward.
   addEventListener('pageshow', (e) => {
@@ -479,6 +515,7 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
     if (pre) pre.checked = true;
     setTone(pre ? wanted! : 'orig');
     update();
+    openRoom();
   });
 
   // Full screen view: tap the image; arrows, swipe, Esc or tap outside to close.
@@ -708,6 +745,24 @@ const cfg = JSON.stringify({ prices: PRICES_VISIBLE ? PRICES : {}, rsd: SALES_OP
   .chips a { padding: 11px 16px; border: 1px solid var(--line); font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; }
   .chips a:hover { border-color: var(--cyan); color: var(--cyan); }
 
+  .sz { flex-direction: column; gap: 2px !important; line-height: 1.2; }
+  .sz .in { font-size: 0.8em; color: var(--muted); }
+  .bar { display: none; }
+  @media (max-width: 900px) {
+    /* Phones: art + buy bar fit the first screen (ad landings bounced when name, price and button were on screen 2). */
+    .product { padding-top: 106px; }
+    .crumbs { display: none; }
+    .main { width: min(100%, calc(54svh * 3 / 4)); margin-inline: auto; }
+    .bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(5, 8, 14, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line-strong); transform: translateY(110%); transition: transform 0.3s; }
+    .bar.on { transform: none; }
+    .bar-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .bar-txt strong { font: 700 var(--fs-body)/1.2 var(--f-display); color: var(--ice); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-txt span { font-size: var(--fs-2xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-txt b { color: var(--ice); font-weight: 600; }
+    .bar-txt i { font-style: normal; }
+    .bar .btn { flex: none; height: 46px; padding: 0 16px; font-size: var(--fs-2xs); white-space: nowrap; }
+    :global(html.pp-bar-on .consent) { bottom: 84px; }
+  }
   @media (max-width: 900px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
     .info { position: static; }

@@ -100,4 +100,10 @@ const on = !!(ANALYTICS.metaPixel || ANALYTICS.ga4 || ANALYTICS.clarity);
   .consent a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
   .acts { display: flex; gap: 10px; }
   .acts .btn { padding: 10px 16px; font-size: var(--fs-2xs); }
+  @media (max-width: 600px) {
+    .consent { left: 8px; right: 8px; bottom: 8px; gap: 10px 12px; padding: 10px 12px; flex-wrap: nowrap; }
+    .consent p { flex: 1 1 auto; font-size: 10px; line-height: 1.45; letter-spacing: 0.02em; }
+    .acts { flex-direction: column; gap: 6px; }
+    .acts .btn { padding: 7px 12px; font-size: 10px; justify-content: center; }
+  }
 </style>
