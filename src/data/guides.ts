@@ -3766,6 +3766,98 @@ export const GUIDES: Guide[] = [
       { q: 'What is a 3-sphere?', a: 'It is the set of all points at the same distance from a centre in four-dimensional space, the next step after a circle and an ordinary sphere.' },
     ],
   },
+  {
+    slug: 'stereographic-projection',
+    series: '',
+    shop: ['snop', 'dvojstvo', 'vrtlog', 'caura', 'inversion-2', 'inversion-1'],
+    title: 'Stereographic Projection: Formula and Properties',
+    desc: 'Stereographic projection maps a sphere onto a flat plane from one point. See the formula, why circles stay circles, and where the method is used.',
+    h1: 'Stereographic projection: formula and properties',
+    kicker: 'Guide // Geometry',
+    lead: 'Stereographic projection is a way of mapping a sphere onto a flat plane by drawing a straight line from one point of the sphere through every other point and marking where it meets the plane. This page gives the formula and its inverse, shows what the map keeps and what it distorts, and follows it into circle inversion and four dimensions.',
+    updated: '2026-12-23',
+    sections: [
+      {
+        h: 'A lamp at the north pole',
+        p: [
+          'Picture a clear globe with a flat sheet through its equator, and a tiny lamp at the north pole. Light travels from the lamp through a point of the globe and lands on the sheet. That landing spot is the image of the point. Some rays cross the globe first and then the sheet, others reach the sheet first and the globe afterwards, but each line meets both exactly once.',
+          'The south pole lands in the centre of the sheet. The equator is already on the sheet, so it does not move. The southern half of the globe fills the disc inside the equator, and the northern half covers everything outside it. The closer a point is to the lamp, the farther away its image falls. Only the north pole itself has no image, so mathematicians pair it with a single point at infinity.',
+        ],
+      },
+      {
+        h: 'The formula',
+        p: [
+          'Take the sphere of radius 1 centred at the origin, so that x² + y² + z² = 1, and project from the point (0, 0, 1) onto the plane z = 0. The line from the pole through (x, y, z) reaches height zero after being stretched by the factor 1/(1 − z). The first two coordinates, multiplied by that factor, are the answer.',
+          'A quick check: the south pole has z = −1 and x = y = 0, so it goes to the origin. A point on the equator has z = 0, so its factor is 1 and it stays where it is. As z approaches 1 the divisor approaches zero and the image runs off without limit.',
+        ],
+        f: '(X, Y) = ( x / (1 − z),  y / (1 − z) )',
+      },
+      {
+        h: 'Going back to the sphere',
+        p: [
+          'The map can be undone. Start with any point (X, Y) of the plane, draw the line back to the north pole and find where it pierces the sphere. Writing R² for X² + Y², the result is the formula below. Every point of the plane gives exactly one point of the sphere, and the only point never reached is the pole.',
+          'This is the idea behind the Riemann sphere. Read (X, Y) as a complex number, add one point called infinity, and the whole complex plane closes up into a ball. Functions that blow up to infinity then simply pass through the north pole.',
+        ],
+        f: '(x, y, z) = (2X, 2Y, R² − 1) / (R² + 1),   R² = X² + Y²',
+      },
+      {
+        h: 'Circles stay circles',
+        p: [
+          'A circle on the sphere is what you get by cutting it with a flat plane, ax + by + cz = d. Put the inverse formula into that equation and clear the denominator. What comes out is the equation below, which describes a circle on the sheet whenever c differs from d.',
+          'When c equals d the squared terms vanish and a straight line is left. That happens exactly when the cutting plane passes through the north pole. So circles that avoid the pole become circles, and circles through the pole become lines, which can be thought of as circles that close at infinity. The centre of a circle, however, is generally not sent to the centre of its image.',
+        ],
+        f: '(c − d)(X² + Y²) + 2aX + 2bY − (c + d) = 0',
+      },
+      {
+        h: 'True angles, false sizes',
+        p: [
+          'Two curves that cross on the sphere cross at the same angle on the plane. A map with this property is called conformal, and it means that very small shapes keep their form. Edmond Halley published a proof of it in the 1690s.',
+          'Sizes are another matter. Near a point whose image lies at distance R from the centre, lengths are multiplied by (1 + R²)/2. At the south pole the factor is one half, on the equator it is 1, and at height z = 0.8 it is 5, so a small patch there covers 25 times its area on the sphere. No flat map of a sphere can keep both all angles and all areas, so every map maker has to choose.',
+        ],
+        f: 'length factor = 1 / (1 − z) = (1 + R²) / 2',
+      },
+      {
+        h: 'From star charts to crystals',
+        p: [
+          'The method is ancient. Ptolemy described it in the second century in a work known as the Planisphaerium, and it is the geometry behind the astrolabe, where the circles of the sky have to be drawn on a flat brass plate. Circles that stay circles can be drawn with a compass, which is a great practical advantage. The name itself comes from François d\'Aguilon, who used it in 1613.',
+          'It is still in daily use. Maps of the polar regions are often drawn this way, with the opposite pole as the lamp. Crystallographers plot the directions of crystal faces on a flat net, and geologists use a similar net to read the orientation of faults and rock layers.',
+        ],
+      },
+      {
+        h: 'A close relative of circle inversion',
+        p: [
+          'The projection is a slice of a larger map. Take inversion in the three-dimensional sphere centred at the north pole with radius √2. It moves every point of our unit sphere, apart from the pole, to exactly the spot on the plane given by the formula above. That is why the two share their habits: angles survive, and circles become circles or lines.',
+          'There is a second link. Flip the sphere top to bottom, swapping north and south, and the picture on the plane is inverted in the unit circle: a point at distance R moves to distance 1/R along the same ray. The piece below is not a projection of a sphere. It repeats a fold and an inversion on a flat plane, and the circle inversion guide describes the method.',
+        ],
+        f: 'flip z → −z on the sphere   ⇔   R → 1/R on the plane',
+        piece: 'inversion-2',
+        caption: 'Eternity: repeated folding and inversion with s = 1.3, offset 0.2, 0.1, 14 repeats.',
+      },
+      {
+        h: 'One dimension higher',
+        p: [
+          'Nothing in the construction depends on having three coordinates. The 3-sphere lives in four dimensions, with points (x, y, z, w), and it can be projected from the point where w = 1 into ordinary space. The same division appears, now with w in place of z, and circles are still carried to circles or lines.',
+          'This is how the Hopf fibration, a filling of the 3-sphere by linked circles, becomes something we can look at. The result is a family of rings in space, which can then be viewed from any angle. The Hopf fibration guide explains where those circles come from.',
+        ],
+        f: 'p ↦ (x, y, z) / (1 − w)',
+        piece: 'snop',
+        caption: 'Fiber: between 100 and 320 circles of the 3-sphere, projected into ordinary space.',
+      },
+      {
+        h: 'Our posters and the projection',
+        p: [
+          'Four pieces in our shop use this step: Fiber, Duality, Vortex and Cocoon. A program written in JavaScript builds circles on the 3-sphere, projects them into three dimensions and draws them as fine lines. The inversion pieces, Flower and Eternity among them, are the flat relatives, made by inverting again and again.',
+          'When you look at the ring posters, remember the length factor: a large loop may just have passed close to the point of projection. The design is original, and what you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is stereographic projection in simple terms?', a: 'It is a way of flattening a sphere: from one point on it, draw a line through any other point and mark where the line hits a flat plane. The opposite side of the sphere lands near the centre and the area around the starting point spreads far outwards.' },
+      { q: 'What does this projection preserve?', a: 'It preserves angles and turns circles on the sphere into circles or straight lines on the plane. It does not preserve lengths or areas.' },
+      { q: 'What is the formula for projecting a unit sphere?', a: 'Projecting from the north pole onto the equatorial plane, a point (x, y, z) goes to (x/(1 − z), y/(1 − z)). Some books put the plane below the sphere instead, which doubles the result for a sphere of radius 1.' },
+      { q: 'Where is it used?', a: 'In astrolabes and star charts, maps of the polar regions, crystallography, structural geology and complex analysis, where it gives the Riemann sphere.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));
