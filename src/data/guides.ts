@@ -3858,6 +3858,99 @@ export const GUIDES: Guide[] = [
       { q: 'Where is it used?', a: 'In astrolabes and star charts, maps of the polar regions, crystallography, structural geology and complex analysis, where it gives the Riemann sphere.' },
     ],
   },
+  {
+    slug: 'fourier-transform',
+    series: '',
+    shop: ['metropola', 'tiha-oluja', 'orbitalni-grad', 'nulta-orbita', 'severni-signal', 'ponoc'],
+    title: 'Fourier Transform Explained: Sines That Add Up',
+    desc: 'How sine waves add up to build any repeating signal, what the Fourier series and its transform calculate, and why the fast version matters.',
+    h1: 'Fourier transform explained: sines that add up',
+    kicker: 'Guide // Signals',
+    lead: 'The Fourier transform is a calculation that takes a signal and tells you how much of each frequency is in it, as a list of sine waves with their strengths and starting points. This page builds the idea from adding two waves, moves through the Fourier series to the transform itself, and shows where sums of sines appear in our posters.',
+    updated: '2026-12-24',
+    sections: [
+      {
+        h: 'Adding two waves',
+        p: [
+          'Take a slow sine wave and a second one that wiggles three times as fast at a third of the height. At every moment, add the two values. The result is still periodic, repeating as often as the slow wave does, but it is no longer a sine: its rounded peaks have flattened and picked up a ripple.',
+          'This adding is called superposition, and it is what happens when two sounds reach your ear together: the air pressure changes simply sum. Going in this direction is easy. The interesting question runs backwards. Given only the bumpy total, can you find which waves went into it? That is the question Fourier analysis answers.',
+        ],
+        f: 'y(t) = sin(t) + (1/3)·sin(3t)',
+      },
+      {
+        h: 'Building a square wave',
+        p: [
+          'Keep going with the same pattern: add the fifth multiple at one fifth of the height, the seventh at one seventh, and so on through the odd numbers. The ripples get smaller and more crowded, the flanks get steeper, and the shape closes in on a square wave that jumps between −1 and 1.',
+          'Smooth curves can therefore add up to something with sharp steps, provided there are infinitely many of them. Close to each jump the partial sums always overshoot, by about 9% of the size of the jump. Adding more terms squeezes the overshoot into a narrower spike but does not remove it. This is known as the Gibbs phenomenon.',
+        ],
+        f: 'square(t) = (4/π)·(sin t + sin 3t/3 + sin 5t/5 + sin 7t/7 + …)',
+      },
+      {
+        h: 'The Fourier series',
+        p: [
+          'Joseph Fourier developed this idea while studying how heat spreads through solid bodies, and set it out in his book on the theory of heat in 1822. A function that repeats with period 2π, and is reasonably well behaved, can be written as a constant plus sines and cosines whose frequencies are whole numbers. That sum is its Fourier series.',
+          'Each coefficient is found by multiplying the function by the matching wave and averaging over one period. It works because two different waves from this family average to zero when multiplied together, while a wave multiplied by itself does not. Each multiplication therefore picks out one ingredient and ignores all the others.',
+        ],
+        f: 'aₙ = (1/π)·∫ f(t)·cos(n·t) dt,   bₙ = (1/π)·∫ f(t)·sin(n·t) dt',
+      },
+      {
+        h: 'From series to transform',
+        p: [
+          'A series needs a signal that repeats. For one that does not, such as a single clap, imagine the period growing longer and longer. The allowed frequencies crowd closer together until they form a continuum, and the sum turns into an integral. Its value at each frequency f is a complex number.',
+          'That complex number holds two facts. Its size says how strong that frequency is, and its angle, the phase, says where in its cycle the wave starts. Euler\'s formula is what packs a cosine and a sine into one exponential. Nothing is lost on the way: a second integral, nearly the same with the sign flipped, rebuilds the original signal from its frequencies.',
+        ],
+        f: 'e^(iθ) = cos θ + i·sin θ',
+      },
+      {
+        h: 'Samples and the fast version',
+        p: [
+          'A computer does not hold a continuous curve. It holds N samples, and it uses the discrete form of the transform, which returns N frequency values. Samples taken at a given rate can only describe frequencies up to half that rate. Audio on a CD is sampled 44,100 times a second, which covers frequencies up to 22,050 Hz.',
+          'Computed directly, the sum costs about N² operations. The fast Fourier transform, or FFT, splits the samples into smaller groups, reuses the partial results and needs about N·log₂N. For 1,024 samples that is roughly ten thousand steps instead of a million. Cooley and Tukey published the method in 1965, although Gauss had used a similar trick in unpublished work around 1805.',
+        ],
+        f: 'Xₖ = Σₙ xₙ·e^(−2πi·k·n/N),   k = 0 … N − 1',
+      },
+      {
+        h: 'Where it is used',
+        p: [
+          'Equalisers and noise filters think in frequencies: change the strength of some and rebuild the signal. Close relatives of the transform, built from cosines, sit inside JPEG pictures and MP3 audio, where small coefficients can be stored roughly or dropped. MRI scanners collect their data as spatial frequencies and use an inverse transform to get the image.',
+          'Cut a recording into short slices, transform each one and you have a spectrogram. There is a trade to make: a short slice tells you when something happened but blurs which frequency it was, and a long slice does the opposite. Our sound wave art guide covers waveforms and spectrograms as pictures.',
+        ],
+      },
+      {
+        h: 'A city made from sums of sines',
+        p: [
+          'Our Metropolis poster starts from the other end. No recording is analysed and no transform is run. Instead the signal is written down as a sum: four partials, with frequencies of about 5.80, 14.46, 12.19 and 14.07, shaped by three bell-shaped swells.',
+          'That one function is read twice, once along the frequency bands and once along the time slices, and the two values are multiplied, with a little noise mixed in. The result sets the height of each of 676 towers on a 26 × 26 grid. It has the layout of a spectrogram, built by putting waves together instead of taking them apart.',
+        ],
+        f: 's(t) = Σₖ aₖ·(½ + ½·sin(2π·fₖ·t + φₖ)) · Σⱼ bⱼ·e^(−((t − cⱼ)/wⱼ)²)',
+        piece: 'metropola',
+        caption: 'Metropolis: 26 × 26 grid, 676 towers, built from four partials and three swells.',
+      },
+      {
+        h: 'A hidden series in a storm',
+        p: [
+          'Silent Storm draws 62 lines, each carrying a sine with a carrier of 47.6. In the equation the absolute value of that sine is cubed. Folding the negative halves upwards makes the pattern repeat twice as often, so its own Fourier series contains a constant and even multiples of the carrier only.',
+          'This is a general habit of anything that bends a sine: clipping, squaring or folding it creates new frequencies. Guitar distortion relies on the same effect. In the poster the folded wave is further shaped by envelopes and noise, which spread its frequencies into bands.',
+        ],
+        f: 'g(t) = |sin(2π·f·t + φ)|³',
+        piece: 'tiha-oluja',
+        caption: 'Silent Storm: 62 lines, carrier 47.6, 37,262 samples.',
+      },
+      {
+        h: 'Our posters and sums of waves',
+        p: [
+          'Several of our series treat sound as something you write before you draw it. A program in JavaScript adds sines, shapes them with envelopes and turns the numbers into ridges, rings or towers. The equations and parameters are listed on each product page.',
+          'If you know a little signal processing, you can read the recipe and find it again in the lines. The design is original, and what you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What does Fourier analysis do in simple terms?', a: 'It takes a signal that changes over time and reports how much of each frequency it contains, and where in its cycle each one starts.' },
+      { q: 'What is the difference between a Fourier series and a Fourier integral?', a: 'A series writes a repeating signal as a sum of waves at whole multiples of one frequency. The integral form, or transform, handles signals that do not repeat, using a continuous range of frequencies.' },
+      { q: 'What is the FFT?', a: 'The FFT, or fast Fourier transform, is an efficient way to compute the discrete transform. It gives the same result as the direct sum, apart from rounding, in about N·log₂N steps instead of N².' },
+      { q: 'Why are sine waves used?', a: 'A linear system that does not change over time, such as an ideal filter, turns a sine into a sine of the same frequency, only stronger or weaker and shifted. That makes each frequency easy to treat on its own.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

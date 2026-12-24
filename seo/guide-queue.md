@@ -44,7 +44,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] office-wall-art | office wall art (Etsy), home office art | metropola, lorenc, svila | art for desks and video calls, size by wall - DONE 2026-12-21 https://rezonanca.art/guide/office-wall-art/
 - [x] four-dimensional-art | 4d art, 4d geometry art, 3-sphere | snop, dvojstvo, vrtlog, caura | seeing 4D through projections; link Hopf guide - DONE 2026-12-22 https://rezonanca.art/guide/four-dimensional-art/
 - [x] stereographic-projection | stereographic projection | snop, inversion-2 | the projection that maps a sphere to a plane, used in Hopf and inversion - DONE 2026-12-23 https://rezonanca.art/guide/stereographic-projection/
-- [ ] fourier-transform | fourier transform explained, fourier series | metropola, tiha-oluja | sine waves adding up; link sound-wave-art
+- [x] fourier-transform | fourier transform explained, fourier series | metropola, tiha-oluja | sine waves adding up; link sound-wave-art - DONE 2026-12-24 https://rezonanca.art/guide/fourier-transform/
 - [ ] edward-lorenz | edward lorenz | lorenc | the man, the 1963 paper, the rounding error story
 - [ ] chen-attractor | chen attractor | cen | dual of Lorenz
 - [ ] dadras-attractor | dadras attractor | dadras | (Search Console query, position 7)
