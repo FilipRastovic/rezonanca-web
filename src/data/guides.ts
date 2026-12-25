@@ -3951,6 +3951,90 @@ export const GUIDES: Guide[] = [
       { q: 'Why are sine waves used?', a: 'A linear system that does not change over time, such as an ideal filter, turns a sine into a sine of the same frequency, only stronger or weaker and shifted. That makes each frequency easy to treat on its own.' },
     ],
   },
+  {
+    slug: 'edward-lorenz',
+    series: '',
+    shop: ['lorenc', 'resler', 'halvorsen', 'aizava', 'tomas', 'cen'],
+    title: 'Edward Lorenz: The Man Who Found Chaos in Weather',
+    desc: 'Edward Lorenz (1917-2008) was the meteorologist behind the Lorenz system. His life, the rounding error story, the 1963 paper and the butterfly talk.',
+    h1: 'Edward Lorenz: the man who found chaos in weather',
+    kicker: 'Guide // Edward Lorenz',
+    lead: 'Edward Lorenz (1917-2008) was an American mathematician and meteorologist who showed that a system following exact rules can still be impossible to forecast far ahead. This page covers his training, the rounding error that caught his attention, the 1963 paper and what came after it.',
+    updated: '2026-12-25',
+    sections: [
+      {
+        h: 'From mathematics to weather',
+        p: [
+          'Lorenz was born on 23 May 1917 in West Hartford, Connecticut. He studied mathematics at Dartmouth College and then at Harvard. During the Second World War he worked as a weather forecaster for the United States Army Air Corps, and that turned a mathematician toward the atmosphere.',
+          'After the war he studied meteorology at the Massachusetts Institute of Technology, took his doctorate there in 1948 and stayed, later as a professor. His question was a practical one with a mathematical core: how far ahead can the weather be predicted, even in principle?',
+        ],
+      },
+      {
+        h: 'The rounding error story',
+        p: [
+          'Around 1961 Lorenz was running a small weather model with twelve variables on a Royal McBee LGP-30 computer. He wanted to look at one run for longer, so instead of starting again from the beginning he typed in numbers from the middle of an earlier printout and let the machine continue.',
+          'The new run followed the old one for a while and then drifted into entirely different weather. The computer was not faulty. It stored six decimal places but printed only three, so he had typed 0.506 where the machine had held 0.506127. The difference, a little over one part in ten thousand, had grown until it was as large as the signal itself.',
+        ],
+        f: '0.506127 − 0.506 = 0.000127',
+      },
+      {
+        h: 'Why a small error did not stay small',
+        p: [
+          'It is natural to expect a tiny error in the start to give a tiny error in the result. In a chaotic system the gap instead grows roughly exponentially, until it is as large as the range of the motion. The rate is called the largest Lyapunov exponent, λ.',
+          'For a feel of the scale, take the three-variable Lorenz system that came later, not his twelve-variable model. Our program measures λ = 0.907 for it. At that rate a gap of 0.000127 would grow to 1 after about ln(1 / 0.000127) / 0.907, close to 10 time units. This is an estimate of average growth, and single runs vary. The butterfly effect guide works through what this means for forecasts.',
+        ],
+        f: 't ≈ (1/λ) · ln( Δ / δ₀ )',
+      },
+      {
+        h: 'The 1963 paper: three equations',
+        p: [
+          'Lorenz wanted the smallest model that still behaved this way. Starting from work by Barry Saltzman on convection, a fluid heated from below, he kept just three variables. The result appeared in 1963 in the Journal of the Atmospheric Sciences under the title "Deterministic Nonperiodic Flow". He thanked Ellen Fetter for carrying out the numerical computations.',
+          'The title states the finding. The flow is deterministic, with no chance anywhere in it, and nonperiodic, never returning to repeat itself. The guide to the Lorenz attractor explains each term and parameter.',
+        ],
+        f: 'dx/dt = σ(y − x)\ndy/dt = x(ρ − z) − y\ndz/dt = xy − βz',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system with σ = 10, ρ = 28, β = 2.666667, started at −6.353, −4.015, 27.645 and followed for 260,000 steps.',
+      },
+      {
+        h: 'Finding order in the peaks',
+        p: [
+          'The paper did more than report disorder. Lorenz took each successive maximum of the variable z and plotted it against the next one. The points fell close to a single curve shaped like a tent, so one peak gives a good guess for the following peak.',
+          'That is short-range order inside long-range unpredictability. Because the curve is steep everywhere, a small error in one peak becomes a larger error in the next, and after enough peaks the guess is worthless. A three-variable flow had been reduced to a rule with one variable that can be studied step by step.',
+        ],
+        f: 'Mₙ₊₁ ≈ F(Mₙ),   |F′(Mₙ)| > 1\nMₙ = the n-th maximum of z',
+      },
+      {
+        h: 'The butterfly and wider attention',
+        p: [
+          'The work was published in a meteorology journal, and mathematicians and physicists took it up mainly from the 1970s, as the study of chaos grew. In 1972 Lorenz gave a talk to the American Association for the Advancement of Science titled "Predictability: Does the Flap of a Butterfly\'s Wings in Brazil Set Off a Tornado in Texas?". The title was suggested by the meteorologist Philip Merilees.',
+          'Others built on the idea of simple flows with complex paths. In 1976 Otto Rössler published a system with only one product of two variables, designed to be simpler than the Lorenz equations. The Rössler attractor has its own guide.',
+        ],
+        f: 'dx/dt = −y − z\ndy/dt = x + ay\ndz/dt = b + z(x − c)',
+        piece: 'resler',
+        caption: 'Resonance: the Rössler system with a = 0.2, b = 0.2, c = 5.7.',
+      },
+      {
+        h: 'Later honours and writing',
+        p: [
+          'Lorenz received the Crafoord Prize in 1983, shared with the oceanographer Henry Stommel, and the Kyoto Prize in 1991. In 1993 he published The Essence of Chaos, a book for general readers that tells the story of his computer runs in his own words.',
+          'He died on 16 April 2008 in Cambridge, Massachusetts, at the age of 90. His results did not say that forecasting is hopeless. They say that its useful range is limited, which is why modern forecasts are often run many times from slightly different starts to see how far the results spread.',
+        ],
+      },
+      {
+        h: 'Our posters and his equations',
+        p: [
+          'The poster Tightly Woven is the Lorenz system drawn by a program written in JavaScript. It takes 260,000 steps of dt = 0.004 with the fourth-order Runge-Kutta method, and the measured Lyapunov exponent is 0.907. The product page lists the equations and these values.',
+          'The design is original, made with code from the equations above. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Who was Edward Lorenz?', a: 'He was an American mathematician and meteorologist at MIT, born in 1917 and died in 2008. He is known as a founder of chaos theory.' },
+      { q: 'What did Lorenz discover?', a: 'He found that simple deterministic equations can give paths that never repeat and that depend very sensitively on where they start. This limits how far ahead such a system can be predicted.' },
+      { q: 'What was the rounding error Lorenz made?', a: 'He restarted a computer run using a printed value of 0.506 instead of the stored 0.506127. The two runs gradually became completely different.' },
+      { q: 'Did Lorenz coin the term butterfly effect?', a: 'The image comes from the title of his 1972 talk, which another meteorologist suggested. The idea of sensitive dependence is what his 1963 work demonstrated.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

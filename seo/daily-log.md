@@ -38,3 +38,4 @@
 2026-12-22 | four-dimensional-art | 4D Art: How to See Four-Dimensional Geometry | ~1,200 words | published
 2026-12-23 | stereographic-projection | Stereographic Projection: Formula and Properties | ~1,275 words | published
 2026-12-24 | fourier-transform | Fourier Transform Explained: Sines That Add Up | ~1,100 words | published
+2026-12-25 | edward-lorenz | Edward Lorenz: The Man Who Found Chaos in Weather | ~1,100 words | published
