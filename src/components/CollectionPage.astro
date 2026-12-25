@@ -47,6 +47,16 @@ const pink = flat.filter((p) => p.tones?.includes('roza'));
 // Header room shot per page (public/interiors/collection-hero-<key>-<w>.webp): the piece shown, framed in black.
 const HERO: Record<string, string> = { all: 'klifordov-veo', attractor: 'tomas', mandelbrot: 'vitica', flame: 'perje', structure: 'predajnik', flux: 'aurora',
   city: 'metropola', ridges: 'prvi-signal', orbit: 'nulta-orbita', hopf: 'snop', chaos: 'chaos-1', inversion: 'inversion-2', mandelbox: 'diskont-03-furnace', attractor3d: 'attractors3d-05-pentagon', object: 'stanica' };
+// Header text (Filip 2026-12-25, like Lucy Pittaway): title + one short line. The full description moves under the prints.
+const fullText: string[] = group ? group.lead : [current ? info!.desc : counts(t.collection.lead)];
+const intro = (() => {
+  const parts = fullText[0].split(/(?<=[.!?])\s+/);
+  let out = parts[0];
+  if (out.length < 90 && parts[1]) out += ' ' + parts[1];
+  return out;
+})();
+const aboutTitle = group ? `About ${group.name.toLowerCase()} prints` : current ? `About ${seriesShort(lang, current.key)}` : '';
+const showAbout = fullText.join(' ').trim() !== intro.trim();
 const heroKey = group ? group.hero : current ? current.key : 'all';
 const heroImg = (w: number) => `/interiors/collection-hero-${heroKey === 'all' ? '' : `${heroKey}-`}${w}.webp`;
 const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
@@ -64,10 +74,7 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
       </nav>
       <p class="label">{group ? group.label : current ? `${info!.code.split(' // ')[0]} // ${seriesShort(lang, current.key)}` : counts(t.collection.label)}</p>
       <h1>{group ? group.h1 : current ? info!.seo.h1 : t.seo.collectionH1}</h1>
-      <div class="desc" data-desc>
-        {group ? group.lead.map((x) => <p class="lead">{x}</p>) : <p class="lead">{current ? info!.desc : counts(t.collection.lead)}</p>}
-      </div>
-      <button type="button" class="more mono" data-desc-more hidden>More +</button>
+      <p class="lead">{intro}</p>
       {group && <nav class="glinks mono" aria-label={t.collection.filter.series}>
         {group.series.map((k) => <a href={collectionHref(lang, SERIES.find((s) => s.key === k)!.slug)}>{seriesShort(lang, k)} <i>{productsBySeries(k).length}</i></a>)}
       </nav>}
@@ -159,18 +166,15 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
       ))}
     </div>
   </section>}
+  {showAbout && <section class="about">
+    <div class="wrap about-in">
+      <h2>{aboutTitle}</h2>
+      <div>{fullText.map((x) => <p>{x}</p>)}</div>
+    </div>
+  </section>}
   {current && <SeriesMath lang={lang} series={current.key} />}
   {current && <History lang={lang} series={current.key} />}
 </Base>
-<script>
-  // Phones: the series description shows 3 lines, "More" opens the rest (Filip, 2026-12-04). Text stays in the HTML for search.
-  const desc = document.querySelector<HTMLElement>('[data-desc]');
-  const more = document.querySelector<HTMLButtonElement>('[data-desc-more]');
-  if (desc && more && desc.scrollHeight > desc.clientHeight + 2) {
-    more.hidden = false;
-    more.addEventListener('click', () => { desc.classList.add('open'); more.hidden = true; });
-  }
-</script>
 <script>
   const form = document.getElementById('fform') as HTMLFormElement | null;
   if (form) {
@@ -227,7 +231,7 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
     .pick .mono { font-size: var(--fs-2xs); letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--muted); }
     .pick select { width: 100%; padding: 14px 40px 14px 14px; font: 500 var(--fs-body)/1.2 var(--f-body); color: var(--ice); background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121417' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid var(--line-strong); border-radius: 0; appearance: none; }
   }
-  .top { padding: clamp(140px, 14vw, 200px) 0 var(--space-md); background-color: var(--bg-0); border-bottom: 1px solid var(--line); }
+  .top { padding: clamp(118px, 10vw, 150px) 0 clamp(40px, 5vw, 72px); background-color: var(--bg-0); border-bottom: 1px solid var(--line); }
   /* All-works header: a room shot bleeds off the right edge and fades in from the middle (text stays on the plain left half). */
   .top.art { position: relative; overflow: hidden; }
   .top.art .wrap { position: relative; }
@@ -237,6 +241,8 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
     position: absolute; top: 69px; right: 0; height: calc(100% - 69px); width: auto; aspect-ratio: 40 / 27; max-width: 62%; object-fit: cover; object-position: 72% 50%;
     -webkit-mask-image: var(--fade); mask-image: var(--fade); }
   @media (max-width: 900px) {
+    .top .crumbs, .top .label { display: none; }
+    .top h1 { margin-top: 0; }
     .top.art .wrap > * { max-width: none; }
     .top-art { display: none; }
   }
@@ -249,7 +255,12 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
   .guide:hover { color: var(--cyan); }
   .guide + .guide { margin-left: 28px; }
   @media (max-width: 600px) { .guide + .guide { margin-left: 0; display: block; } }
-  .lead + .lead { margin-top: 14px; }
+  .lead { max-width: 52ch; }
+  .about { background: var(--bg-0); border-top: 1px solid var(--line); padding-block: var(--space-md); }
+  .about-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px var(--gap-col); align-items: start; }
+  .about h2 { margin: 0; font-size: clamp(20px, 2vw, 28px); }
+  .about p { margin: 0 0 16px; max-width: 70ch; font-size: var(--fs-sm); line-height: 1.75; color: var(--text); }
+  @media (max-width: 900px) { .about-in { grid-template-columns: minmax(0, 1fr); } }
   .glinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
   .glinks a { display: inline-flex; gap: 10px; padding: 9px 14px; border: 1px solid var(--line); font-size: var(--fs-2xs); letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--text); }
   .glinks a:hover { border-color: var(--line-strong); color: var(--ice); }
@@ -312,8 +323,5 @@ const heroName = PRODUCTS.find((p) => p.slug === HERO[heroKey])?.name[lang];
   .showall { display: flex; justify-content: center; margin-top: var(--space-md); }
   .showall .btn[hidden] { display: none; }
   @media (max-width: 600px) {
-    .desc:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-    .desc:not(.open) .lead + .lead { display: none; }
-    .more { margin-top: 10px; padding: 6px 0; border: 0; background: none; color: var(--ice); font-size: var(--fs-2xs); letter-spacing: var(--track-ui); text-transform: uppercase; cursor: pointer; }
   }
 </style>
