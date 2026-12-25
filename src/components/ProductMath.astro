@@ -17,6 +17,8 @@ const stat = (k: string) => m?.stats?.find((s: [string, unknown]) => s[0] === k)
 const param = (k: string) => m?.params?.find((s: [string, unknown]) => s[0] === k)?.[1];
 
 let reading = '';
+// Julia sets (c fixed, z₀ = pixel): the window centre is a z, not a c, and there is no zoom to speak of.
+const julia = !!m && m.kind === 'mandelbrot' && m.equations.includes('z₀ = pixel');
 if (m) {
   if (m.kind === 'attractor') {
     const l = Number(stat('lyapunov'));
@@ -24,7 +26,8 @@ if (m) {
     else reading = t.interp.map(dec(l), dec(Math.exp(l), 2));
   } else if (m.kind === 'mandelbrot') {
     const inside = Number(stat('inside'));
-    reading = inside < 0.05
+    reading = julia ? t.interp.julia(dec(inside, 1), dec(Number(stat('meanEscape')), 0))
+      : inside < 0.05
       ? t.interp.mandelEdge(dec(Number(param('zoom')), 0), dec(Number(stat('meanEscape')), 0))
       : t.interp.mandel(dec(Number(param('zoom')), 0), dec(inside, 1), dec(Number(stat('meanEscape')), 0));
   } else if (param('partials')) {
@@ -32,7 +35,7 @@ if (m) {
   }
 }
 const usesNoise = !!m && T[lang].noise.uses.includes(m.style ?? style);
-const params = m ? [...(m.system ? [['system', m.system]] : []), ...m.params, ...(usesNoise ? [['noise', T[lang].noise.param]] : [])] : [];
+const params = m ? [...(m.system ? [['system', m.system]] : []), ...m.params.map(([k, v]: [string, unknown]) => [julia && (k === 're' || k === 'im') ? 'z' + k : k, v]).filter(([k]: [string]) => !(julia && k === 'zoom')), ...(usesNoise ? [['noise', T[lang].noise.param]] : [])] : [];
 ---
 {m && (
   <section class="pm grid-bg">

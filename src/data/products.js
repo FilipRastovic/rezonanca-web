@@ -129,6 +129,9 @@ export const PRODUCTS = [
   p('morska-zvezda', 'mandelbrot', 1, 'starfish', 'cyan', 'Морска звезда', 'Starfish',
     'Увеличано четиристо пута. Звезда од спирала, рођена из једне једначине.',
     'Magnified four hundred times. A star made of spirals, born from a single equation.'),
+  p('dvaput', 'mandelbrot', 1, 'julia-twice', 'violet', 'Двапут', 'Twice',
+    'Јулијин скуп за c = -0,8 + 0,156i. Исти облик, окренут око средине, два пута.',
+    'A Julia set for c = -0.8 + 0.156i. One shape, turned half a circle around its centre, so it appears twice.'),
 
   // ---- Гребени (first signals)
   p('prvi-signal', 'ridges', 3, 'classic', 'cyan', 'Први сигнал', 'First Signal',
@@ -319,6 +322,7 @@ const BOOST = {
   'nulta-orbita': 0.6, 'prsten-tisine': 0.85, magnetar: 0.7, pomracenje: 1.25, crvotocina: 1.2, oreol: 1.3,
   lorenc: 0.5, aizava: 0.55, tomas: 0.55, halvorsen: 0.5, 'klifordov-veo': 0.6, 'de-zong': 0.75,
   'mandelbrotov-skup': 0.6, 'dolina-morskih-konjica': 0.55, spirala: 0.55, 'mali-mandelbrot': 0.65, vitica: 0.6, 'morska-zvezda': 0.6,
+  dvaput: 0.55,
 };
 for (const x of PRODUCTS) x.boost = BOOST[x.slug] ?? 0.6;
 
@@ -334,7 +338,7 @@ const SYS = {
   lorenc: 'Lorenz Attractor', aizava: 'Aizawa Attractor', resler: 'Rössler Attractor', sprot: 'Sprott Attractor',
   'cetiri-krila': 'Four-Wing Attractor', dadras: 'Dadras Attractor', cen: 'Chen Attractor', rabinovic: 'Rabinovich-Fabrikant Attractor',
   'mandelbrotov-skup': 'Mandelbrot Set', spirala: 'Mandelbrot Spiral', 'mali-mandelbrot': 'Minibrot', vitica: 'Mandelbrot Tendril',
-  snop: 'Hopf Fibration',
+  snop: 'Hopf Fibration', dvaput: 'Julia Set',
 };
 for (const x of PRODUCTS) x.sys = SYS[x.slug];
 
@@ -371,6 +375,7 @@ export const URL_SLUG = {
   'cetiri-krila': 'four-wing-attractor',
   'mandelbrotov-skup': 'mandelbrot-set',
   'dolina-morskih-konjica': 'seahorse-valley',
+  dvaput: 'twice-julia-set',
   'spirala': 'mandelbrot-spiral',
   'mali-mandelbrot': 'minibrot',
   'vitica': 'mandelbrot-tendril',
