@@ -4035,6 +4035,92 @@ export const GUIDES: Guide[] = [
       { q: 'Did Lorenz coin the term butterfly effect?', a: 'The image comes from the title of his 1972 talk, which another meteorologist suggested. The idea of sensitive dependence is what his 1963 work demonstrated.' },
     ],
   },
+  {
+    slug: 'chen-attractor',
+    series: '',
+    shop: ['cen', 'lorenc', 'resler', 'halvorsen', 'aizava', 'cetiri-krila'],
+    title: 'Chen Attractor: Equations and the Lorenz Dual',
+    desc: 'The Chen attractor comes from three equations close to the Lorenz system. See the parameters, the fixed points and why the two systems are called dual.',
+    h1: 'Chen attractor: equations and the Lorenz dual',
+    kicker: 'Guide // Strange attractors',
+    lead: 'The Chen attractor is the chaotic shape traced by three differential equations that look much like the Lorenz system, with two wings that the path winds around and switches between. This page writes out the equations, finds the fixed points, explains in what sense the two systems are dual and gives the numbers behind our poster.',
+    updated: '2026-12-26',
+    sections: [
+      {
+        h: 'The three equations',
+        p: [
+          'Guanrong Chen and Tetsushi Ueta published the system in 1999. It has three variables and three parameters, a, b and c. The equations give the velocity of a point (x, y, z) at every position in space, and the path the point follows is the picture.',
+          'The usual chaotic values are a = 35, b = 3 and c = 28. With these numbers the factor c − a in the second equation equals −7. There are two nonlinear terms, the products xz and xy, and everything else is linear.',
+        ],
+        f: 'dx/dt = a(y − x)\ndy/dt = (c − a)x − xz + cy\ndz/dt = xy − bz',
+      },
+      {
+        h: 'What changes from Lorenz',
+        p: [
+          'The first and third equations have the same form as in the Lorenz system, with a in the place of σ and b in the place of β. The difference is in the second one. Lorenz has ρx − xz − y, so y always damps itself. Here the term is +cy, so y feeds its own growth, and the coefficient of x is negative.',
+          'The Lorenz attractor guide explains σ, ρ and β one by one, and the strange attractor guide covers what makes such a shape strange.',
+        ],
+        f: 'Lorenz: dy/dt = ρx − xz − y\nChen: dy/dt = (c − a)x − xz + cy',
+        piece: 'lorenc',
+        caption: 'Tightly Woven: the Lorenz system with σ = 10, ρ = 28 and β = 2.667, 260,000 RK4 steps.',
+      },
+      {
+        h: 'Why it is called the dual',
+        p: [
+          'One way to sort systems of this family is to look at the linear part of the first two equations. Write its four coefficients as a₁₁, a₁₂, a₂₁ and a₂₂, and take the product of the two that couple x and y. This test comes from the work of Vaněček and Čelikovský on such systems.',
+          'For Lorenz with its classic values the product is σρ = 280, which is positive. For Chen it is a(c − a) = −245, which is negative. The two sit on opposite sides of zero, and that is the sense in which they are called dual. The Lü system, described in 2002, lies on the boundary where the product is zero.',
+        ],
+        f: 'Lorenz: a₁₂·a₂₁ = σρ > 0\nChen: a₁₂·a₂₁ = a(c − a) < 0',
+      },
+      {
+        h: 'A hidden link between the two',
+        p: [
+          'The duality does not mean the systems are unrelated. Run time backwards by setting τ = −ct, and rescale all three variables by x = −cX, y = −cY and z = −cZ. The Chen equations then turn into the Lorenz equations exactly, but with unusual parameters.',
+          'For a = 35, b = 3 and c = 28 this gives σ = −1.25, ρ = 0.25 and β = −3/28. Negative values of σ and β are far outside the range Lorenz studied as a model of convection. So the Chen system can be read as a part of the Lorenz family seen with the clock reversed.',
+        ],
+        f: 'σ = −a/c,   ρ = (a − c)/c,   β = −b/c',
+      },
+      {
+        h: 'Three fixed points',
+        p: [
+          'A fixed point is a place where all three velocities are zero. The origin is one. The other two have x = y = ±√(b(2c − a)) and z = 2c − a, which for the usual values are about (7.94, 7.94, 21) and (−7.94, −7.94, 21). They exist because 2c is larger than a.',
+          'The two outer points are the centres of the wings. The equations do not change when x and y both flip sign, so the two wings mirror each other through a half turn about the z axis.',
+        ],
+        f: 'x = y = ±√(b(2c − a)) = ±√63\nz = 2c − a = 21',
+      },
+      {
+        h: 'Fast spirals around each wing',
+        p: [
+          'Near a wing centre the motion is described by the eigenvalues of the linearised system. They are about −18.4 and 4.2 ± 14.9i. The negative one pulls the path quickly onto a sheet, and the complex pair makes it spiral outward on that sheet.',
+          'The spiral opens fast: in one turn the distance from the centre grows about sixfold. The same calculation for the classic Lorenz values gives a growth of only about 6 percent per turn. This estimate holds close to the centre, and it shows why the two paths are wound so differently there.',
+        ],
+        f: 'λ³ + (a + b − c)λ² + bcλ + 2ab(2c − a) = 0\nλ³ + 10λ² + 84λ + 4410 = 0',
+        piece: 'cen',
+        caption: 'Tears: the Chen system with a = 35, b = 3 and c = 28, integrated with RK4 for 340,000 steps from seed 2.',
+      },
+      {
+        h: 'Shrinking volume',
+        p: [
+          'The divergence of the flow, the sum of the three diagonal derivatives, is −a + c − b. With the usual values it is −10 everywhere. A small blob of starting points therefore loses volume at a constant rate, while it is stretched in one direction and folded back.',
+          'That is why the long path settles onto a set of zero volume. It stays in a bounded region, never settles into a loop in the chaotic regime, and two starts that are very close drift apart until their positions have nothing in common. The butterfly effect guide describes this sensitivity in plain words.',
+        ],
+        f: 'div = −a + c − b = −35 + 28 − 3 = −10',
+      },
+      {
+        h: 'Our poster and the code behind it',
+        p: [
+          'Tears is our poster of this system, drawn by a program written in JavaScript. It uses the three equations above with a = 35, b = 3 and c = 28, follows the path with the fourth-order Runge-Kutta method for 340,000 steps and draws the result as a glowing line. You can try a strange attractor live on /play/.',
+          'The attractor series also has pieces drawn from the Lorenz, Rössler, Halvorsen, Aizawa and four-wing systems, so related shapes can hang side by side. What you see is exactly the print you get, fine art matte paper.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What are the Chen system equations?', a: 'They are dx/dt = a(y − x), dy/dt = (c − a)x − xz + cy and dz/dt = xy − bz, usually with a = 35, b = 3 and c = 28.' },
+      { q: 'What is the difference between the Chen and Lorenz systems?', a: 'The main difference is the second equation. The product of the coefficients that couple x and y is negative for Chen and positive for Lorenz.' },
+      { q: 'Who discovered the Chen system?', a: 'Guanrong Chen and Tetsushi Ueta published it in 1999.' },
+      { q: 'Is the Chen system chaotic?', a: 'Yes, for the usual values a = 35, b = 3 and c = 28. Nearby starting points separate quickly while both paths stay in the same bounded region.' },
+    ],
+  },
 ];
 
 export const guideFor = (series: string) => GUIDES.find((g) => (g.series && g.series === series) || g.also?.includes(series));

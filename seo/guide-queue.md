@@ -46,7 +46,7 @@ Claude may add new lines at the end from Search Console queries (positions 5-30 
 - [x] stereographic-projection | stereographic projection | snop, inversion-2 | the projection that maps a sphere to a plane, used in Hopf and inversion - DONE 2026-12-23 https://rezonanca.art/guide/stereographic-projection/
 - [x] fourier-transform | fourier transform explained, fourier series | metropola, tiha-oluja | sine waves adding up; link sound-wave-art - DONE 2026-12-24 https://rezonanca.art/guide/fourier-transform/
 - [x] edward-lorenz | edward lorenz | lorenc | the man, the 1963 paper, the rounding error story - DONE 2026-12-25 https://rezonanca.art/guide/edward-lorenz/
-- [ ] chen-attractor | chen attractor | cen | dual of Lorenz
+- [x] chen-attractor | chen attractor | cen | dual of Lorenz - DONE 2026-12-26 https://rezonanca.art/guide/chen-attractor/
 - [ ] dadras-attractor | dadras attractor | dadras | (Search Console query, position 7)
 - [ ] sprott-attractor | sprott attractor | sprot | Sprott's search for the simplest chaotic flows
 - [ ] rabinovich-fabrikant | rabinovich fabrikant equations | rabinovic | plasma waves model

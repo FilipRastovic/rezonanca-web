@@ -39,3 +39,4 @@
 2026-12-23 | stereographic-projection | Stereographic Projection: Formula and Properties | ~1,275 words | published
 2026-12-24 | fourier-transform | Fourier Transform Explained: Sines That Add Up | ~1,100 words | published
 2026-12-25 | edward-lorenz | Edward Lorenz: The Man Who Found Chaos in Weather | ~1,100 words | published
+2026-12-26 | chen-attractor | Chen Attractor: Equations and the Lorenz Dual | ~1,160 words | published
